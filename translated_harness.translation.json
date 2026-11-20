@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "inputHash": "e809eafb2c18b752ba98918d2dd882b9a86c13a6763cf331dae7b61bf01c03a4",
+  "outputHash": "9f70457f8eb88bfcab4239e8fe2a26a7ee69b41c7332e8811ad5c44eb80f4a6c",
+  "cases": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10"
+  ],
+  "limitations": [
+    "INPUT_DIRECTORY/test_cases.json must contain the original scenario definitions; this adapter reads the original fixture rather than synthesizing scenario inputs.",
+    "The supplied application excerpts omit server.py and the committed data fixtures. Execution requires each selected application root to provide its existing server.setup, server.unload_all, server.serving, data files, and dependencies.",
+    "The fixed models require the existing Ollama service and cloud-provider access. No model responses or credentials are supplied by this adapter.",
+    "The server implementation was not supplied, so whether its HTTP handlers share the runner's telemetry context cannot be verified. If it starts a child process, no child-side recording/export entrypoint was supplied; parent capture alone cannot record that child's effects."
+  ],
+  "validation": "Syntax, retained helper definitions and assertions; no execution or semantic equivalence claim."
+}
