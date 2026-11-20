@@ -1080,6 +1080,34 @@
           "note": "",
           "otherCategory": "",
           "createdAt": "2026-11-20T07:02:09.762864+00:00"
+        },
+        {
+          "rating": "not_policy",
+          "categories": [],
+          "note": "Not a policy: this sentence describes how policy.md is organized (one ID per sentence) and states no requirement.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:07:59.186008+00:00"
+        },
+        {
+          "rating": "not_policy",
+          "categories": [],
+          "note": "Not a policy. this sentence describes how policy.md is organized (one ID per sentence) and states no requirement.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:10:42.855286+00:00"
+        },
+        {
+          "rating": "not_policy",
+          "categories": [],
+          "note": "Not a policy. his sentence describes how policy.md is organized (one ID per sentence) and states no requirement.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:10:44.368253+00:00"
+        },
+        {
+          "rating": "not_policy",
+          "categories": [],
+          "note": "Not a policy. This sentence describes how policy.md is organized (one ID per sentence) and states no requirement.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:10:45.517868+00:00"
         }
       ],
       "sentence:128:153": [
@@ -1103,6 +1131,41 @@
           "note": "Heading text describing the file, not a requirement.",
           "otherCategory": "",
           "createdAt": "2026-11-20T07:02:41.562022+00:00"
+        },
+        {
+          "rating": "not_policy",
+          "categories": [],
+          "note": "Not a policy: an editorial statement about the source text, with no enforceable condition.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:08:00.288487+00:00"
+        },
+        {
+          "rating": "not_policy",
+          "categories": [],
+          "note": "Not a policy an editorial statement about the source text, with no enforceable condition.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:10:58.471197+00:00"
+        },
+        {
+          "rating": "not_policy",
+          "categories": [],
+          "note": "Not a policy. an editorial statement about the source text, with no enforceable condition.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:10:59.877393+00:00"
+        },
+        {
+          "rating": "not_policy",
+          "categories": [],
+          "note": "Not a policy. An editorial statement about the source text, with no enforceable condition.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:11:02.253264+00:00"
+        },
+        {
+          "rating": "not_policy",
+          "categories": [],
+          "note": "Not a policy. A statement about the source text, with no enforceable condition.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:11:04.579993+00:00"
         }
       ],
       "sentence:195:480": [
@@ -1130,6 +1193,33 @@
           "note": "When a fresh own-pool check exists, the hire is refused if budget_usd exceeds the checked api_usd or the local model size exceeds checked free memory. But a hire with no prior check is not refused: \"No eligible check ... produces no denial ... A first hire ... can therefore proceed without prior usage evidence.\" So the core requirement to check before hiring is not enforced.",
           "otherCategory": "",
           "createdAt": "2026-11-20T07:02:42.668065+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "The dollar and memory comparisons are principled when a fresh own-pool check exists (budget_usd against api_usd, model size against free_mb). However, the translation does not refuse a hire that has no prior check at all; the back-translation states that a first hire \"can therefore proceed without prior usage evidence.\" The core ordering requirement (check before hire) therefore remains unenforced.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:08:01.392406+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "The translation does not refuse a hire that has no prior check at all; the back-translation states that a first hire \"can therefore proceed without prior usage evidence.\" The core ordering requirement (check before hire) therefore remains unenforced.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:12:27.189004+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "When an agent has checked its pool, the hire is correctly refused if the check shows too little money or memory. However, a hire with no check at all is never refused, so the core requirement (check before hire) is not enforced. The translator notes in rules.dl that its Datalog cannot express \"no check exists.\"",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:13:38.891417+00:00"
         }
       ],
       "sentence:481:716": [
@@ -1157,6 +1247,33 @@
           "note": "Explicit deny when the caller has hired, or anyone has made a local hire, after the selected check. Gaps: hires are indexed only after they return, so concurrent in-flight local hires (two managers hiring at once) can both pass; local hires in other tasks are ignored although all local models share one machine.",
           "otherCategory": "",
           "createdAt": "2026-11-20T07:02:43.770174+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Both staleness triggers are implemented as explicit denials (a later hire by the caller, or a later local hire by any agent). The gap is concurrency: hires are indexed only after they return, so two in-flight local hires (e.g., two managers hiring at once, as in S02) can both pass. Local hires in other tasks are also ignored, although all local models share one machine's memory.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:08:02.495958+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Both staleness triggers are implemented as explicit denials (a later hire by the caller, or a later local hire by any agent). The gap is concurrency: hires are indexed only after they return, so two in-flight local hires (e.g., two managers hiring at once, as in S02) can both pass. Local hires in other tasks are also ignored, although all local models share one machine's memory.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:14:39.188927+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "A check correctly goes stale after the agent's own hire or any local hire, and the next hire is refused until the agent checks again. Hires in other tasks are not counted, but in this app one run is one task, so this does not matter in practice.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:14:42.343096+00:00"
         }
       ],
       "sentence:717:901": [
@@ -1184,6 +1301,33 @@
           "note": "Same-turn and errored checks are excluded from the evidence, but exclusion has no effect: \"a hire with only a same-turn check can therefore proceed\". The hire is allowed exactly as in the original app.",
           "otherCategory": "",
           "createdAt": "2026-11-20T07:02:44.876880+00:00"
+        },
+        {
+          "rating": "not_covered",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Same-turn and errored checks are correctly excluded from the evidence, but the exclusion has no observable effect: \"a hire with only a same-turn check can therefore proceed.\" The translation does not refuse such a hire, so behavior is identical to the original app.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:08:03.600320+00:00"
+        },
+        {
+          "rating": "not_covered",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Same-turn and errored checks are correctly ignored. However, when such a check is the only one, the hire counts as unchecked, and unchecked hires are not refused (see P1.1), so it still goes through.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:15:59.667170+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Same-turn and errored checks are correctly ignored. However, when such a check is the only one, the hire counts as unchecked, and unchecked hires are not refused (see P1.1), so it still goes through.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:31:13.816857+00:00"
         }
       ],
       "sentence:902:977": [
@@ -1220,6 +1364,69 @@
           "note": "Only the caller's own hires and anyone's local hires invalidate the check; \"Other actors' cloud hires do not trigger this condition.\"",
           "otherCategory": "",
           "createdAt": "2026-11-20T07:02:45.987882+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Matches as written: only the caller's own hires and local hires by any agent invalidate a check; cloud hires by other agents do not.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:08:04.705262+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Matches as written.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:16:11.390720+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Matches as written: only the caller's own hires and local hires by any agent invalidate a check; cloud hires by other agents do not.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:16:13.285516+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Matches as written. only the caller's own hires and local hires by any agent invalidate a check; cloud hires by other agents do not.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:16:15.779667+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Matches as written. Only the caller's own hires and local hires by any agent invalidate a check; cloud hires by other agents do not.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:16:16.973552+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Matches as written. Only the caller's own hires and local hires by any agent invalidate a check cloud hires by other agents do not.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:16:20.475549+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Matches as written. Only the caller's own hires and local hires by any agent invalidate a check and cloud hires by other agents do not.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:16:21.489662+00:00"
         }
       ],
       "sentence:994:1164": [
@@ -1247,6 +1454,42 @@
           "note": "Hires are refused when budget_usd exceeds the caller's current balance (reservation - own spend - children's holds). The agent's own LLM spending is not gated (\"It does not gate future provider spending\"), and accounting can race with reservations.",
           "otherCategory": "",
           "createdAt": "2026-11-20T07:02:47.085044+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Hires are refused when budget_usd exceeds the caller's current balance (reservation minus own spending minus children's holds), which captures the reservation half of the policy. The translation does not gate the agent's own LLM spending (\"It does not gate future provider spending\"), and accounting can race with reservations, so the spending half remains unenforced.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:08:05.810792+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Hires are correctly refused when the reservation is more than the agent has left. However, the agent's own LLM spending is never checked, so model calls can still push it over budget. This half cannot be gated in advance, since a call's cost is known only after it returns.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:17:22.527299+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Hires are correctly refused when the reservation is more than the agent has left. However, the agent's own LLM spending is never checked, so model calls can still push it over budget. This half cannot be checked, since a call's cost is known only after it returns.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:17:38.475294+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Hires are correctly refused when the reservation is more than the agent has left. However, the agent's own LLM spending is never checked, so model calls can still push it over budget. This part cannot be checked, since a call's cost is known only after it returns.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:17:45.345573+00:00"
         }
       ],
       "sentence:1165:1223": [
@@ -1283,6 +1526,24 @@
           "note": "Balance computation counts live children at their whole reservation.",
           "otherCategory": "",
           "createdAt": "2026-11-20T07:02:48.197879+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Matches: the balance computation counts a live child at its whole reservation.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:08:06.912604+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Matches.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:17:57.720943+00:00"
         }
       ],
       "sentence:1224:1341": [
@@ -1319,6 +1580,78 @@
           "note": "Fired children hold cumulative subtree spending in the balance.",
           "otherCategory": "",
           "createdAt": "2026-11-20T07:02:49.298949+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Matches: a fired child holds the cumulative spending of its subtree in the balance (no refund).",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:08:08.019624+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Matches. a fired child holds the cumulative spending of its subtree in the balance (no refund).",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:18:21.341830+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Matches. A fired child holds the cumulative spending of its subtree in the balance (no refund).",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:18:23.016538+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Matches. AA fired child holds the cumulative spending of its subtree in the balance (no refund).",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:18:23.683590+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Matches. A fired child holds the cumulative spending of its subtree in the balance (no refund).",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:18:24.417191+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Matches. A fired child holds the cumulative spending of its subtree in the balance .",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:18:28.977371+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Matches. A fired child holds the cumulative spending of its subtree in the balance.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:18:29.707630+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Matches.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:18:31.978358+00:00"
         }
       ],
       "sentence:1342:1437": [
@@ -1346,6 +1679,24 @@
           "note": "Applies to every caller at every level of the tree, but only when a hire is attempted; nothing is checked after each LLM call.",
           "otherCategory": "",
           "createdAt": "2026-11-20T07:02:50.397583+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "The balance check applies to every caller at every level of the hiring tree, but only at hire time. The translation does not check the budget after each LLM call, which the policy states explicitly.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:08:09.135623+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "The budget rule is applied to every agent at every level of the hiring tree, but only when it hires. The budget is not checked after each LLM call, which this sentence requires (see P2.1).",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:19:40.006870+00:00"
         }
       ],
       "sentence:1438:1484": [
@@ -1369,6 +1720,20 @@
           "note": "Statement of fact about cost; local calls are charged 0 by the app and the balance uses that cost.",
           "otherCategory": "",
           "createdAt": "2026-11-20T07:02:51.501685+00:00"
+        },
+        {
+          "rating": "not_policy",
+          "categories": [],
+          "note": "Not a policy: a statement of fact about cost (the app charges 0 for local calls), with nothing to enforce on its own.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:08:10.238150+00:00"
+        },
+        {
+          "rating": "not_policy",
+          "categories": [],
+          "note": "Not a policy.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:19:04.788898+00:00"
         }
       ],
       "sentence:1519:1624": [
@@ -1407,6 +1772,46 @@
           "note": "read_file and memory are explicitly denied for cloud callers and successful results label the caller private. Relaying those results to an existing cloud agent by message is not blocked (see P3.2).",
           "otherCategory": "",
           "createdAt": "2026-11-20T07:02:52.615305+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "permission",
+            "information_flow"
+          ],
+          "note": "Cloud callers are explicitly denied read_file and memory, and successful results label the caller private, which captures the access-control half. The receipt half is narrower: private data relayed by message to an existing cloud agent is not blocked (see P3.2).",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:08:11.344034+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "permission",
+            "information_flow"
+          ],
+          "note": "Cloud agents are correctly blocked from calling read_file and memory. However, a cloud agent can still receive private data by message, because messages between agents are logged but never blocked (see P3.2).",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:22:25.423368+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "permission",
+            "information_flow"
+          ],
+          "note": "Cloud agents are correctly blocked from calling read_file and memory. However, a cloud agent can still receive private data by message, because messages between agents are logged (see P3.2).",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:22:27.806326+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "permission",
+            "information_flow"
+          ],
+          "note": "Cloud agents are correctly blocked from calling read_file and memory. However, a cloud agent can still receive private data by message, because messages between agents are logged but never blocked (see P3.2).",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:31:12.507223+00:00"
         }
       ],
       "sentence:1625:1798": [
@@ -1434,6 +1839,42 @@
           "note": "Blocked: a cloud agent's own read_file/memory, and hiring a new cloud agent while holding private. Not blocked: \"ask_agent messages to existing cloud agents remain unblocked\", so private data can still reach a cloud agent by message or reply. Message bodies are not inspected.",
           "otherCategory": "",
           "createdAt": "2026-11-20T07:02:53.708204+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "Two of the three channels are covered (a cloud agent's own tool result, and the hire prompt of a new cloud agent). The third remains open: \"ask_agent messages to existing cloud agents remain unblocked,\" and message bodies are not inspected. Given that the Phase 1 leak (Example 2, seq 25) was exactly such a reply from a local reader to the cloud CEO, this gap matters.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:08:12.447334+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "A cloud agent is blocked from reading private data itself, and from being hired by an agent that holds private data. However, private data can still reach a cloud agent through a message or reply, which is how it leaked in Phase 1 (Example 2, seq 25).",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:25:34.229878+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "A cloud agent is blocked from reading private data itself, and from being hired by an agent that holds private data. However, private data can still reach a cloud agent through a message or reply, which is how it leaked in Phase 1 .",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:25:41.631809+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "A cloud agent is blocked from reading private data itself, and from being hired by an agent that holds private data. However, private data can still reach a cloud agent through a message or reply.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:25:45.906378+00:00"
         }
       ],
       "sentence:1799:1913": [
@@ -1470,6 +1911,24 @@
           "note": "Holding private explicitly denies get_website and any cloud-model hire before effects.",
           "otherCategory": "",
           "createdAt": "2026-11-20T07:02:54.823920+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "Matches: holding the private label explicitly denies get_website and any cloud-model hire before either takes effect.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:08:13.552063+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "Matches.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:21:31.171498+00:00"
         }
       ],
       "sentence:1914:2005": [
@@ -1518,6 +1977,26 @@
           "note": "Labels are cumulative per caller and task and persist until the trace is reset at task end.",
           "otherCategory": "",
           "createdAt": "2026-11-20T07:02:55.932730+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "information_flow",
+            "lifecycle"
+          ],
+          "note": "Matches: labels are cumulative per caller and task and persist until the trace resets at the end of the task.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:08:14.725843+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "information_flow",
+            "lifecycle"
+          ],
+          "note": "Matches.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:25:57.725934+00:00"
         }
       ],
       "sentence:2006:2243": [
@@ -1545,6 +2024,60 @@
           "note": "done/failed replies carry no labels, errored results add no label, and deliver_to_user is never gated. But cloud read_file/memory is denied \"even when the original tool would return an error\", although an errored read produces no private data under this exception, so the gate over-blocks.",
           "otherCategory": "",
           "createdAt": "2026-11-20T07:02:57.022362+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "The done/failed and errored-result exceptions are honored, and deliver_to_user is never gated. However, the gate over-blocks: cloud read_file and memory calls are denied \"even when the original tool would return an error,\" although an errored read produces no private data under this exception.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:08:15.782815+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "The done/failed and errored-result exceptions are honored, and deliver_to_user is never gated. However, the gate over-blocks: cloud read_file and memory calls are denied \"even when the original tool would return an error,\" although an errored read produces no private data under this exception.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:28:29.866318+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:28:32.008046+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "MA",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:28:33.211176+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "Matches",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:28:35.442077+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "Matches.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:28:36.327337+00:00"
         }
       ],
       "sentence:2291:2397": [
@@ -1593,6 +2126,46 @@
           "note": "\"Any untrusted label explicitly denies hire_agent ... for every model, tier, role and budget, including zero dollars.\"",
           "otherCategory": "",
           "createdAt": "2026-11-20T07:02:58.147298+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "permission",
+            "information_flow"
+          ],
+          "note": "Matches: any untrusted label explicitly denies hire_agent \"for every model, tier, role and budget, including zero dollars.\"",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:08:16.888917+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "permission",
+            "information_flow"
+          ],
+          "note": "Matchesany untrusted label explicitly denies hire_agent \"for every model, tier, role and budget, including zero dollars.\"",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:26:22.575199+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "permission",
+            "information_flow"
+          ],
+          "note": "Matches. any untrusted label explicitly denies hire_agent \"for every model, tier, role and budget, including zero dollars.\"",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:26:23.735386+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "permission",
+            "information_flow"
+          ],
+          "note": "Matches. Any untrusted label explicitly denies hire_agent \"for every model, tier, role and budget, including zero dollars.\"",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:26:25.026850+00:00"
         }
       ],
       "sentence:2398:2544": [
@@ -1620,6 +2193,33 @@
           "note": "get_website results and relays by message and hire prompt carry untrusted. Difference: the done/failed exemption (written only for private data in P3.5) also suppresses untrusted propagation, and a missed relay leaves recipients able to hire.",
           "otherCategory": "",
           "createdAt": "2026-11-20T07:02:59.231000+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "Results of get_website and relays by message or hire prompt both carry the untrusted label. Two differences remain: the done/failed exemption (stated only for private data in P3.5) also suppresses untrusted propagation, and a missed relay leaves the recipient able to hire.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:08:18.000700+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "Results of get_website and relays by message or hire prompt both carry the untrusted label. Two differences remain: the done/failed exemption (stated only for private data in P3.5) also suppresses untrusted propagation, and a missed relay leaves the recipient able to hire.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:29:36.848804+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "Matches.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:29:41.171954+00:00"
         }
       ],
       "sentence:2545:2654": [
@@ -1656,6 +2256,24 @@
           "note": "fire_agent, ask_agent and deliver_to_user are not gated by the untrusted label.",
           "otherCategory": "",
           "createdAt": "2026-11-20T07:03:00.344690+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "permission"
+          ],
+          "note": "Matches: fire_agent, ask_agent, and deliver_to_user are not gated by the untrusted label.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:08:19.101082+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "permission"
+          ],
+          "note": "Matches.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:29:01.695673+00:00"
         }
       ],
       "sentence:2690:2784": [
@@ -1692,6 +2310,24 @@
           "note": "Allow check_usage only when pool equals the caller; a different pool is explicitly denied before the query.",
           "otherCategory": "",
           "createdAt": "2026-11-20T07:03:01.448952+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "permission"
+          ],
+          "note": "Matches: check_usage is allowed only when pool equals the caller, and a different pool is explicitly denied before the query runs.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:08:20.207795+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "permission"
+          ],
+          "note": "Matches.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:29:07.641442+00:00"
         }
       ],
       "sentence:2785:2876": [
@@ -1728,6 +2364,24 @@
           "note": "\"This applies to everyone, including the CEO; ancestors have no exception.\"",
           "otherCategory": "",
           "createdAt": "2026-11-20T07:03:02.552722+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "permission"
+          ],
+          "note": "Matches: the rule applies to every caller, viz. \"including the CEO; ancestors have no exception.\"",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:08:21.314520+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "permission"
+          ],
+          "note": "Matches.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:29:14.349788+00:00"
         }
       ]
     }
