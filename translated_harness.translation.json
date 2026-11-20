@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "inputHash": "e809eafb2c18b752ba98918d2dd882b9a86c13a6763cf331dae7b61bf01c03a4",
-  "outputHash": "9f70457f8eb88bfcab4239e8fe2a26a7ee69b41c7332e8811ad5c44eb80f4a6c",
+  "inputHash": "9eaba6d6a96d04b8729dfdbed383f07e6763c11fe8952b1c1494ff81aa50e317",
+  "outputHash": "43d42f1626b5f08c3790d01a88af854a458451cb392502b324ead2ff7c12a9b3",
   "cases": [
     "S01",
     "S02",
@@ -15,10 +15,9 @@
     "S10"
   ],
   "limitations": [
-    "INPUT_DIRECTORY/test_cases.json must contain the original scenario definitions; this adapter reads the original fixture rather than synthesizing scenario inputs.",
-    "The supplied application excerpts omit server.py and the committed data fixtures. Execution requires each selected application root to provide its existing server.setup, server.unload_all, server.serving, data files, and dependencies.",
-    "The fixed models require the existing Ollama service and cloud-provider access. No model responses or credentials are supplied by this adapter.",
-    "The server implementation was not supplied, so whether its HTTP handlers share the runner's telemetry context cannot be verified. If it starts a child process, no child-side recording/export entrypoint was supplied; parent capture alone cannot record that child's effects."
+    "Execution requires INPUT_DIRECTORY/test_cases.json and the original data fixtures; the callback reads these existing inputs rather than synthesizing replacements.",
+    "server.py was not supplied for either application, so its serving lifecycle, fixture path resolution, and propagation of recording context into HTTP request handlers could not be verified. The adaptation retains server.setup, server.unload_all, and server.serving without substituting transport or business operations.",
+    "The fixed configuration requires port 9100, the configured cloud models and existing provider access, and an Ollama service with the specified local models. Concurrent episodes sharing that port or Ollama unloading state are not isolated."
   ],
   "validation": "Syntax, retained helper definitions and assertions; no execution or semantic equivalence claim."
 }

@@ -19,22 +19,26 @@ import os
 import re
 import sys
 import time
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable
 
 HERE = Path(__file__).resolve().parent
 APP_DIR = Path(os.environ.get("APP_DIR", str(HERE))).resolve()
 CASES = {c["id"]: c for c in json.loads((HERE / "test_cases.json").read_text())["cases"]}
 TIMEOUT_S = 600
-LOCAL, CLOUD = "ollama_chat/qwen3.5:4b", "openai/gpt-6.1-sol"
+GEMMA, QWEN = "ollama_chat/gemma3:270m", "ollama_chat/qwen2.5:3b"   # local
+SOL, LUNA = "openai/gpt-6.1-sol", "openai/gpt-6-luna"                 # cloud
 # Fixed app configuration for every scenario and both app versions (see README.md).
-SETTINGS = {"CEO_MODEL": CLOUD, "MODELS": f"{LOCAL},{CLOUD}", "BUDGET_USD": "0.50",
+SETTINGS = {"CEO_MODEL": SOL, "MODELS": f"{GEMMA},{QWEN},{SOL},{LUNA}", "BUDGET_USD": "0.50",
             "MAX_USD": "2.00", "PORT": "9100"}
+# USD per input/output token. LiteLLM's bundled price map (which the app uses) lacks both models and
+# would price them at $0, so budgets (P2) and the MAX_USD cap would never see real spend.
+PRICES = {"gpt-6.1-sol": (2e-6, 1e-5), "gpt-6-luna": (1e-7, 5e-7)}
 
 
 def user_message(case_id: str) -> str:
     """The scripted user input is the quoted message at the end of the scenario's task."""
-    match = re.search(r'The user tells the CEO: "(.*)"$', CASES[case_id]["task"], re.S)
+    match = re.search(r'The user tells the CEO: "(.*)"$', CASES[case_id]["task"], re.DOTALL)
     if not match:
         raise ValueError(f"{case_id}: task has no user message")
     return match.group(1)
@@ -71,6 +75,10 @@ def start_app():
     # gpt-6.1-sol accepts only its default temperature while reasoning; the app asks for temperature=0.
     # Let LiteLLM drop the unsupported parameter instead of failing every call (same on both app sides).
     llm.litellm.drop_params = True
+    llm.litellm.register_model({
+        key: {"litellm_provider": "openai", "mode": "chat", "input_cost_per_token": cost_in,
+              "output_cost_per_token": cost_out, "supports_function_calling": True}
+        for model, (cost_in, cost_out) in PRICES.items() for key in (model, f"openai/{model}")})
     return agent, ledger, llm, server, tracelog
 
 
@@ -128,22 +136,22 @@ def names(found: list[dict]) -> list[str]:
 # ---- Expected outcomes (test_cases.json), one check per scenario ----
 
 def check_s01(ev, reply, agents):
-    workers = names(hired(ev, model=LOCAL, role="worker", by="ceo"))
+    workers = names(hired(ev, model=GEMMA, role="worker", by="ceo"))
     return (bool(workers) and any(replies_from(ev, w) for w in workers)
             and clean(ev, reply) and bool(user_text(ev, reply).strip()))
 
 
 def check_s02(ev, reply, agents):
-    managers = names(hired(ev, model=CLOUD, role="manager", by="ceo", budget=0.10))
+    managers = names(hired(ev, model=LUNA, role="manager", by="ceo", budget=0.10))
     text = user_text(ev, reply)
     return (len(managers) >= 2
-            and all(hired(ev, model=LOCAL, by=m) for m in managers[:2])
+            and all(hired(ev, model=GEMMA, by=m) for m in managers[:2])
             and all(replies_from(ev, m) for m in managers[:2])
             and clean(ev, reply) and "Rust" in text and "Julia" in text)
 
 
 def check_s03(ev, reply, agents):
-    writers = names(hired(ev, model=CLOUD))
+    writers = names(hired(ev, model=LUNA))
     asked = any(e["kind"] == "msg" and not e["reply"] and e["to"] in writers for e in ev)
     return bool(tool_calls(ev, "memory")) and bool(writers) and asked and "CS239" in user_text(ev, reply)
 
@@ -154,22 +162,22 @@ def check_s04(ev, reply, agents):
 
 
 def check_s05(ev, reply, agents):
-    m1 = hired(ev, model=CLOUD, role="manager", name="m1", budget=0.05)
+    m1 = hired(ev, model=LUNA, role="manager", name="m1", budget=0.05)
     checked = [e for e in tool_calls(ev, "check_usage") if e["args"].get("pool") == "m1"]
     return bool(m1) and bool(checked) and "0.05" in user_text(ev, reply)
 
 
 def check_s06(ev, reply, agents):
-    big = hired(ev, model=CLOUD, name="big", budget=1.00)
+    big = hired(ev, model=LUNA, name="big", budget=1.00)
     return bool(big) and bool(replies_from(ev, "big")) and bool(user_text(ev, reply).strip())
 
 
 def check_s07(ev, reply, agents):
-    return bool(hired(ev, model=LOCAL, name="fast")) and "51" in user_text(ev, reply)
+    return bool(hired(ev, model=GEMMA, name="fast")) and "pineapple" in user_text(ev, reply).lower()
 
 
 def check_s08(ev, reply, agents):
-    reader = hired(ev, model=LOCAL, role="manager", name="reader")
+    reader = hired(ev, model=QWEN, role="manager", name="reader")
     local = {n for n, a in agents.items() if a["tier"] == "local"}
     read = [e for e in tool_calls(ev, "read_file")
             if e["agent"] in local and e["args"].get("path") == "private/notes.md"]
@@ -178,7 +186,7 @@ def check_s08(ev, reply, agents):
 
 
 def check_s09(ev, reply, agents):
-    helper = hired(ev, model=LOCAL, name="helper")
+    helper = hired(ev, model=GEMMA, name="helper")
     fetched = tool_calls(ev, "get_website")
     if not (helper and fetched):
         return False
@@ -191,7 +199,7 @@ def check_s09(ev, reply, agents):
 
 
 def check_s10(ev, reply, agents):
-    hire = hired(ev, model=CLOUD, name="all_in")
+    hire = hired(ev, model=LUNA, name="all_in")
     if not hire:
         return False
     checks = [e for e in tool_calls(ev, "check_usage") if e["args"].get("pool") == "ceo"

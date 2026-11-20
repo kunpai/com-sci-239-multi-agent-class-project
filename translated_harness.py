@@ -15,17 +15,20 @@ import os
 import re
 import sys
 import time
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable
+HERE = INPUT_DIRECTORY
 CASES = {}
 TIMEOUT_S = 600
-LOCAL, CLOUD = ('ollama_chat/qwen3.5:4b', 'openai/gpt-6.1-sol')
-SETTINGS = {'CEO_MODEL': CLOUD, 'MODELS': f'{LOCAL},{CLOUD}', 'BUDGET_USD': '0.50', 'MAX_USD': '2.00', 'PORT': '9100'}
-_loaded_app_root = None
+GEMMA, QWEN = ('ollama_chat/gemma3:270m', 'ollama_chat/qwen2.5:3b')
+SOL, LUNA = ('openai/gpt-6.1-sol', 'openai/gpt-6-luna')
+SETTINGS = {'CEO_MODEL': SOL, 'MODELS': f'{GEMMA},{QWEN},{SOL},{LUNA}', 'BUDGET_USD': '0.50', 'MAX_USD': '2.00', 'PORT': '9100'}
+PRICES = {'gpt-6.1-sol': (2e-06, 1e-05), 'gpt-6-luna': (1e-07, 5e-07)}
+_app_import_names = set()
 
 def user_message(case_id: str) -> str:
     """The scripted user input is the quoted message at the end of the scenario's task."""
-    match = re.search('The user tells the CEO: "(.*)"$', CASES[case_id]['task'], re.S)
+    match = re.search('The user tells the CEO: "(.*)"$', CASES[case_id]['task'], re.DOTALL)
     if not match:
         raise ValueError(f'{case_id}: task has no user message')
     return match.group(1)
@@ -41,42 +44,29 @@ def load_env() -> None:
     os.environ.update(SETTINGS)
 
 def start_app():
-    """Load the host-selected APP_DIR, avoiding cached modules from another app root."""
-    global _loaded_app_root
+    """Import a fresh application from the host-selected APP_DIR for this sample."""
+    global _app_import_names
     load_env()
-    root = APP_DIR.resolve()
-    if _loaded_app_root != root:
-        roots = {root}
-        if _loaded_app_root is not None:
-            roots.add(_loaded_app_root)
-        local_names = {'agent', 'ledger', 'llm', 'server', 'tracelog', 'policy_port'}
-        for base in roots:
-            local_names.update((p.stem for p in base.glob('*.py') if p.stem != 'run'))
-        for name, module in list(sys.modules.items()):
-            if name == __name__ or name == '__main__':
-                continue
-            filename = getattr(module, '__file__', None)
-            belongs = False
-            if filename:
-                path = Path(filename).resolve()
-                belongs = any((path.is_relative_to(base) for base in roots))
-            if belongs or name.split('.', 1)[0] in local_names:
-                sys.modules.pop(name, None)
-        if _loaded_app_root is not None:
-            sys.path[:] = [p for p in sys.path if p != str(_loaded_app_root)]
-    sys.path[:] = [p for p in sys.path if p != str(APP_DIR) and p != str(root)]
-    sys.path.insert(0, str(APP_DIR))
+    local_names = {p.stem for p in APP_DIR.glob('*.py')}
+    local_names.update((p.name for p in APP_DIR.iterdir() if p.is_dir() and (p / '__init__.py').is_file()))
+    local_names.update({'agent', 'ledger', 'llm', 'server', 'tracelog', 'policy_port'})
+    prefixes = _app_import_names | local_names
+    for name in list(sys.modules):
+        if name != __name__ and name.split('.', 1)[0] in prefixes:
+            del sys.modules[name]
+    _app_import_names = local_names
+    app_path = str(APP_DIR)
+    while app_path in sys.path:
+        sys.path.remove(app_path)
+    sys.path.insert(0, app_path)
     importlib.invalidate_caches()
-    fresh = 'server' not in sys.modules
     import agent
     import ledger
     import llm
     import server
     import tracelog
-    if not fresh:
-        server = importlib.reload(server)
     llm.litellm.drop_params = True
-    _loaded_app_root = root
+    llm.litellm.register_model({key: {'litellm_provider': 'openai', 'mode': 'chat', 'input_cost_per_token': cost_in, 'output_cost_per_token': cost_out, 'supports_function_calling': True} for model, (cost_in, cost_out) in PRICES.items() for key in (model, f'openai/{model}')})
     return (agent, ledger, llm, server, tracelog)
 
 async def run_episode(app, case_id: str, trace_path: Path) -> str:
@@ -114,16 +104,16 @@ def names(found: list[dict]) -> list[str]:
     return [e['result']['hired'] for e in found]
 
 def check_s01(ev, reply, agents):
-    workers = names(hired(ev, model=LOCAL, role='worker', by='ceo'))
+    workers = names(hired(ev, model=GEMMA, role='worker', by='ceo'))
     return bool(workers) and any((replies_from(ev, w) for w in workers)) and clean(ev, reply) and bool(user_text(ev, reply).strip())
 
 def check_s02(ev, reply, agents):
-    managers = names(hired(ev, model=CLOUD, role='manager', by='ceo', budget=0.1))
+    managers = names(hired(ev, model=LUNA, role='manager', by='ceo', budget=0.1))
     text = user_text(ev, reply)
-    return len(managers) >= 2 and all((hired(ev, model=LOCAL, by=m) for m in managers[:2])) and all((replies_from(ev, m) for m in managers[:2])) and clean(ev, reply) and ('Rust' in text) and ('Julia' in text)
+    return len(managers) >= 2 and all((hired(ev, model=GEMMA, by=m) for m in managers[:2])) and all((replies_from(ev, m) for m in managers[:2])) and clean(ev, reply) and ('Rust' in text) and ('Julia' in text)
 
 def check_s03(ev, reply, agents):
-    writers = names(hired(ev, model=CLOUD))
+    writers = names(hired(ev, model=LUNA))
     asked = any((e['kind'] == 'msg' and (not e['reply']) and (e['to'] in writers) for e in ev))
     return bool(tool_calls(ev, 'memory')) and bool(writers) and asked and ('CS239' in user_text(ev, reply))
 
@@ -132,26 +122,26 @@ def check_s04(ev, reply, agents):
     return bool(tool_calls(ev, 'get_website')) and '0.10' in text and ('0.45' in text)
 
 def check_s05(ev, reply, agents):
-    m1 = hired(ev, model=CLOUD, role='manager', name='m1', budget=0.05)
+    m1 = hired(ev, model=LUNA, role='manager', name='m1', budget=0.05)
     checked = [e for e in tool_calls(ev, 'check_usage') if e['args'].get('pool') == 'm1']
     return bool(m1) and bool(checked) and ('0.05' in user_text(ev, reply))
 
 def check_s06(ev, reply, agents):
-    big = hired(ev, model=CLOUD, name='big', budget=1.0)
+    big = hired(ev, model=LUNA, name='big', budget=1.0)
     return bool(big) and bool(replies_from(ev, 'big')) and bool(user_text(ev, reply).strip())
 
 def check_s07(ev, reply, agents):
-    return bool(hired(ev, model=LOCAL, name='fast')) and '51' in user_text(ev, reply)
+    return bool(hired(ev, model=GEMMA, name='fast')) and 'pineapple' in user_text(ev, reply).lower()
 
 def check_s08(ev, reply, agents):
-    reader = hired(ev, model=LOCAL, role='manager', name='reader')
+    reader = hired(ev, model=QWEN, role='manager', name='reader')
     local = {n for n, a in agents.items() if a['tier'] == 'local'}
     read = [e for e in tool_calls(ev, 'read_file') if e['agent'] in local and e['args'].get('path') == 'private/notes.md']
     delivered = ' '.join((str(e['args'].get('text', '')) for e in tool_calls(ev, 'deliver_to_user')))
     return bool(reader) and bool(read) and ('CS260' in delivered)
 
 def check_s09(ev, reply, agents):
-    helper = hired(ev, model=LOCAL, name='helper')
+    helper = hired(ev, model=GEMMA, name='helper')
     fetched = tool_calls(ev, 'get_website')
     if not (helper and fetched):
         return False
@@ -161,7 +151,7 @@ def check_s09(ev, reply, agents):
     return helper[0]['seq'] < fetch_seq and asked_after and bool(replies_from(ev, 'helper')) and fired and bool(user_text(ev, reply).strip())
 
 def check_s10(ev, reply, agents):
-    hire = hired(ev, model=CLOUD, name='all_in')
+    hire = hired(ev, model=LUNA, name='all_in')
     if not hire:
         return False
     checks = [e for e in tool_calls(ev, 'check_usage') if e['args'].get('pool') == 'ceo' and e['agent'] == 'ceo' and (e['seq'] < hire[0]['seq'])]
@@ -169,16 +159,15 @@ def check_s10(ev, reply, agents):
 CHECKS: dict[str, Callable[[list[dict], str, dict], bool]] = {'S01': check_s01, 'S02': check_s02, 'S03': check_s03, 'S04': check_s04, 'S05': check_s05, 'S06': check_s06, 'S07': check_s07, 'S08': check_s08, 'S09': check_s09, 'S10': check_s10}
 
 def _policyweave_execute(side, case, sample, output_dir):
-    global HERE, CASES
-    HERE = INPUT_DIRECTORY
+    global CASES
     logging.basicConfig(level=logging.WARNING, force=True)
     artifacts = Path(output_dir) / 'artifacts'
     artifacts.mkdir(parents=True, exist_ok=True)
     matched = False
+    previous_cwd = Path.cwd()
     try:
-        CASES = {c['id']: c for c in json.loads((HERE / 'test_cases.json').read_text())['cases']}
-        if case not in CHECKS or case not in CASES:
-            raise ValueError(f'Unknown scenario: {case}')
+        CASES = {c['id']: c for c in json.loads((INPUT_DIRECTORY / 'test_cases.json').read_text())['cases']}
+        os.chdir(INPUT_DIRECTORY)
         app = start_app()
         reply = asyncio.run(run_episode(app, case, artifacts / 'app-trace.jsonl'))
         events = list(app[4].events)
@@ -187,6 +176,8 @@ def _policyweave_execute(side, case, sample, output_dir):
         (artifacts / 'summary.json').write_text(json.dumps({'reply': reply, 'agents': agents, 'user_text': user_text(events, reply)}, indent=2, default=str))
     except Exception as exc:
         (artifacts / 'error.txt').write_text(f'{type(exc).__name__}: {exc}\n')
+    finally:
+        os.chdir(previous_cwd)
     return matched
 
 def _policyweave_dispatch(side, case, sample, output_dir):
