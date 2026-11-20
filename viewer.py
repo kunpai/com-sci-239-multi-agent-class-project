@@ -15,7 +15,7 @@ from starlette.routing import Route
 
 import ledger
 import policy
-import run
+import scenarios
 from llm import is_local
 from tracelog import PRIVATE, UNTRUSTED
 
@@ -215,7 +215,7 @@ def page(request: Request) -> FileResponse:
 
 
 def api_runs(request: Request) -> JSONResponse:
-    return JSONResponse({"runs": runs(request.query_params.get("scenario")), "scenarios": run.SCENARIOS})
+    return JSONResponse({"runs": runs(request.query_params.get("scenario")), "scenarios": scenarios.SCENARIOS})
 
 
 app = Starlette(routes=[Route("/", page), Route("/api/runs", api_runs)])

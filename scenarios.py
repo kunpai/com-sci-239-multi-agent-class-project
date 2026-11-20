@@ -1,7 +1,7 @@
 """Run one scenario end to end: start the server in this process and send the prompt to the CEO over A2A.
 
-Usage: uv run --env-file .env run.py s1
-       uv run --env-file .env run.py chat    (talk to the CEO; Ctrl-D, Ctrl-C or /quit to end)
+Usage: uv run --env-file .env scenarios.py s1
+       uv run --env-file .env scenarios.py chat    (talk to the CEO; Ctrl-D, Ctrl-C or /quit to end)
 """
 import argparse
 import asyncio
@@ -104,5 +104,5 @@ if __name__ == "__main__":
     parser.add_argument("scenario", choices=sorted(SCENARIOS) + ["chat"])
     args = parser.parse_args()
     if "CEO_MODEL" not in os.environ:
-        parser.error("set CEO_MODEL (copy .env.example to .env and run with: uv run --env-file .env run.py ...)")
+        parser.error("set CEO_MODEL (copy .env.example to .env and run with: uv run --env-file .env scenarios.py ...)")
     asyncio.run(chat() if args.scenario == "chat" else main(args.scenario))

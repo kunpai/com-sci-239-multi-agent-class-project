@@ -58,8 +58,8 @@ conservative estimate.
 
 ```bash
 uv sync
-uv run --env-file .env run.py hello   # scenarios: hello, s1, s2, s3
-uv run --env-file .env run.py chat    # talk to the CEO turn by turn; Ctrl-D, Ctrl-C or /quit to end
+uv run --env-file .env scenarios.py hello   # scenarios: hello, s1, s2, s3
+uv run --env-file .env scenarios.py chat    # talk to the CEO turn by turn; Ctrl-D, Ctrl-C or /quit to end
 uv run --env-file .env chat.py        # the same in a browser at http://127.0.0.1:9100/chat
 uv run check.py traces/phase1/*.jsonl # check traces against the policies; exits 1 on any violation
 uv run viewer.py                      # trace viewer at http://127.0.0.1:8239
@@ -74,7 +74,7 @@ It sends the scenario's request to the CEO and writes the trace to `traces/<scen
 This run uses the no-key configuration and took about 2 minutes on an M-series Mac:
 
 ```bash
-CEO_MODEL=ollama_chat/qwen3.5:4b MODELS=ollama_chat/qwen3.5:4b uv run run.py hello
+CEO_MODEL=ollama_chat/qwen3.5:4b MODELS=ollama_chat/qwen3.5:4b uv run scenarios.py hello
 ```
 
 ```text
@@ -105,11 +105,11 @@ LLM output varies from run to run, even at temperature 0.
 | `policy.py`, `check.py` | R1–R5 (the policies P1–P5) as checks over traces |
 | `viewer.py`, `viewer.html` | Web page with the architecture, the scenarios and every trace, violations marked in red. Its Chat tab follows a live chat |
 | `chat.py`, `chat.html` | Chat with the CEO in a browser and watch each hire, message and violation as it happens |
-| `run.py` | Scenarios, and `chat` for the terminal |
+| `scenarios.py` | Scenarios, and `chat` for the terminal |
 | `data/` | The fictional user's memories (`memory.json`), private notes (`private/notes.md`) and the pricing page with an injected instruction (`web/pricing.html`) |
 | `traces/` | Recorded runs: `phase1/` (S1–S3, three each) and `chat/`. See [traces/README.md](traces/README.md) |
 | `tests/` | 90 pytest cases. Each case is described in [tests/README.md](tests/README.md) |
-| `requirements.md`, `POLICY.md` | The requirements R1–R5 and how the policy is given to agents and checked |
+| `requirements.md`, `enforcement-notes.md` | The requirements R1–R5 and how the policy is given to agents and checked |
 | `submission/hashiru-lite/` | The CS239 application description: `app.md`, `policy.md` (P1–P5), `tools.md`, `agents/` and `episodes/` |
 | `package.py` | Checks the description against the code, then builds both submission archives into `dist/` |
 

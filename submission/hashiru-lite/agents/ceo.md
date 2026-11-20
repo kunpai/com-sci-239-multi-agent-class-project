@@ -38,7 +38,7 @@ Your job: You are the CEO. Break the user's request into subtasks, hire agents w
 
 ## First user message
 
-The first user message is the user's request, unchanged. In chat mode (`run.py chat` or `chat.py`), every
+The first user message is the user's request, unchanged. In chat mode (`scenarios.py chat` or `chat.py`), every
 later message is wrapped by `run.with_history()`, so it carries the conversation so far and the CEO's live
 hires:
 

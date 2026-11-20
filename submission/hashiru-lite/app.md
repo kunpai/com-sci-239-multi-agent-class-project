@@ -36,8 +36,8 @@ to them, and answers the user.
   - Each agent is its own A2A service at `/agents/{name}/`, and agents message each other with `ask_agent`
     over A2A.
 - **Entry point.** The CEO is the only entry point:
-  - `run.py <scenario>` sends it one fixed request.
-  - `run.py chat` (terminal) and `chat.py` (browser) let the user chat with it.
+  - `scenarios.py <scenario>` sends it one fixed request.
+  - `scenarios.py chat` (terminal) and `chat.py` (browser) let the user chat with it.
 - **Trace.** Every LLM call, tool call and message passes through `agent.py`, which writes it to a JSONL
   trace.
   - The trace also records labels: `memory` and `read_file` results are `private`, and `get_website` results

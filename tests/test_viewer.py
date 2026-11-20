@@ -2,7 +2,7 @@ import json
 
 from starlette.testclient import TestClient
 
-import run
+import scenarios
 import viewer
 
 START = {"seq": 0, "ts": 0.0, "kind": "start", "budget_usd": 1.0, "agents": {"ceo": {"tier": "cloud", "depth": 0}}}
@@ -92,7 +92,7 @@ def test_server_serves_the_page_and_every_trace(tmp_path, monkeypatch):
     body = client.get("/api/runs").json()
     assert [(r["phase"], r["name"], r["outcome"]) for r in body["runs"]] == [
         ("phase1", "s1-20260101-000000", "answered in text"), ("new", "s4-20260102-000000", "no reply")]
-    assert body["scenarios"] == run.SCENARIOS
+    assert body["scenarios"] == scenarios.SCENARIOS
     assert client.get("/nope").status_code == 404
     assert [r["name"] for r in client.get("/api/runs?scenario=s4").json()["runs"]] == ["s4-20260102-000000"]
 

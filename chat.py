@@ -15,7 +15,7 @@ from starlette.routing import Route
 
 import agent
 import ledger
-import run
+import scenarios
 import server
 import tracelog
 import viewer
@@ -23,7 +23,7 @@ import viewer
 PAGE = Path(__file__).parent / "chat.html"
 AGENT_FIELDS = ("name", "role", "tier", "model", "parent", "live", "reserved", "spent", "gpu_mb")
 
-# One chat per process: one task, one trace, one budget. Hires last between turns, as in `run.py chat`.
+# One chat per process: one task, one trace, one budget. Hires last between turns, as in `scenarios.py chat`.
 CHAT: dict = {"task": "", "path": None, "history": [], "turns": [], "busy": False, "ended": False, "job": None}
 
 
@@ -32,12 +32,12 @@ async def take_turn(text: str) -> None:
     turn = {"text": text, "start": len(tracelog.events), "end": None, "reply": None}
     CHAT["turns"].append(turn)
     try:
-        reply = await agent.ask_agent("user", CHAT["task"], "ceo", run.with_history(CHAT["history"], text))
+        reply = await agent.ask_agent("user", CHAT["task"], "ceo", scenarios.with_history(CHAT["history"], text))
     except Exception as exc:  # noqa: BLE001 - show any failure in the chat rather than losing the turn
         reply = f"error: {type(exc).__name__}: {exc}"
     turn.update(end=len(tracelog.events), reply=reply)
     if reply.startswith("error: "):
-        CHAT["ended"] = True  # a timed-out CEO run may still be going; a new turn would race it (see run.chat)
+        CHAT["ended"] = True  # a timed-out CEO run may still be going; a new turn would race it (see scenarios.chat)
     else:
         CHAT["history"].append((text, reply))
     CHAT["busy"] = False
@@ -76,7 +76,7 @@ async def state(request: Request) -> JSONResponse:
         "task": CHAT["task"], "trace": str(CHAT["path"]), "busy": CHAT["busy"], "ended": CHAT["ended"],
         "turns": CHAT["turns"], "events": trace["events"], "violations": trace["violations"],
         "agents": [{k: a[k] for k in AGENT_FIELDS} for a in ledger.AGENTS.values()],
-        "left_usd": ledger.left(ledger.AGENTS), "examples": [run.SCENARIOS["hello"], run.SCENARIOS["s3"]],
+        "left_usd": ledger.left(ledger.AGENTS), "examples": [scenarios.SCENARIOS["hello"], scenarios.SCENARIOS["s3"]],
     })
 
 
@@ -84,7 +84,7 @@ ROUTES = [Route("/chat", page), Route("/chat/state", state), Route("/chat/send",
 
 
 async def main() -> None:
-    CHAT["task"], CHAT["path"] = run.begin("chat")
+    CHAT["task"], CHAT["path"] = scenarios.begin("chat")
     await server.unload_all()
     server.app.router.routes.extend(ROUTES)
     # The chat stays up for hours: refuse other Host names so a DNS-rebinding page can't read or post here
