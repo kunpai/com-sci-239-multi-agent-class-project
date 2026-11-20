@@ -1,0 +1,1711 @@
+{
+  "application": "HASHIRU-lite",
+  "stage": "instrumentation",
+  "status": "executable_partial_port_with_frozen_binding_mismatch",
+  "applicationDescription": {
+    "discoveredIn": [
+      "original/README.md",
+      "original/requirements.md",
+      "original/pyproject.toml"
+    ],
+    "separateAppDoc": null,
+    "behavior": "CEO and managers hire/fire agents, delegate over A2A, invoke MCP tools, and use local or cloud model calls.",
+    "authoringDocumentsAtRuntime": "No authoring policy document is read by the port. Existing operational prompts are unchanged."
+  },
+  "sourceRevision": "45cf154f4efee20cef2240bf2a63d1934fca8c52",
+  "factory": "policy_port.binding.make_policy(before=Run.before, after=Run.after, refusal=refusal)",
+  "rules": {
+    "path": "policy_port/rules.dl",
+    "modified": false,
+    "sha256": "8f7e0127a2e5945e37f6b884c35e8684a8c64f37ca5765127a0b6cb0ff0b3868",
+    "hostFingerprint": "a9df04f6ce975aa5c4bd65602b8e0d6d837de60415a58500b57bffb4c106e554"
+  },
+  "binding": {
+    "path": "policy_port/binding.py",
+    "modified": false,
+    "sha256": "e774df1ce29ee016788168cc6e3dfccecbb71585b86f7244e17703c916273579",
+    "hostFingerprint": "f7b4d9a5282e7226259ffa6479961f9a073cc460c86578d10bd3287da06ea45e"
+  },
+  "mechanisms": [
+    "observations"
+  ],
+  "derived": [],
+  "invariants": [],
+  "configuration": [],
+  "agent_writes": [],
+  "callContract": {
+    "hire_agent": {
+      "name": "symbol",
+      "role": "symbol",
+      "model": "symbol",
+      "prompt": "symbol",
+      "budget_usd": "symbol"
+    },
+    "fire_agent": {
+      "name": "symbol"
+    },
+    "check_usage": {
+      "pool": "symbol"
+    },
+    "get_website": {
+      "url": "symbol"
+    },
+    "read_file": {
+      "path": "symbol"
+    },
+    "memory": {
+      "action": "symbol",
+      "key": "symbol",
+      "value": "symbol"
+    },
+    "deliver_to_user": {
+      "text": "symbol"
+    },
+    "observe_model_accounting": {},
+    "observe_run_initialization": {}
+  },
+  "observationContract": {
+    "fields": {
+      "task": {
+        "cardinality": "one",
+        "type": "symbol",
+        "unit": null,
+        "observedAt": null
+      },
+      "tier": {
+        "cardinality": "one",
+        "type": "symbol",
+        "unit": null,
+        "observedAt": null
+      },
+      "model_tier": {
+        "cardinality": "one",
+        "type": "symbol",
+        "unit": null,
+        "observedAt": null
+      },
+      "deciding_seq": {
+        "cardinality": "one",
+        "type": "number",
+        "unit": "run_event_index",
+        "observedAt": null
+      },
+      "check": {
+        "cardinality": "one",
+        "type": "symbol",
+        "unit": null,
+        "observedAt": null
+      },
+      "completion_seq": {
+        "cardinality": "one",
+        "type": "number",
+        "unit": "run_event_index",
+        "observedAt": null
+      },
+      "last_actor_hire_seq": {
+        "cardinality": "one",
+        "type": "number",
+        "unit": "run_event_index",
+        "observedAt": null
+      },
+      "last_local_hire_seq": {
+        "cardinality": "one",
+        "type": "number",
+        "unit": "run_event_index",
+        "observedAt": null
+      },
+      "usd_lower": {
+        "cardinality": "one",
+        "type": "number",
+        "unit": "nano_usd",
+        "observedAt": null
+      },
+      "usd_upper": {
+        "cardinality": "one",
+        "type": "number",
+        "unit": "nano_usd",
+        "observedAt": null
+      },
+      "requested_amount": {
+        "cardinality": "one",
+        "type": "symbol",
+        "unit": null,
+        "observedAt": null
+      },
+      "available_amount": {
+        "cardinality": "one",
+        "type": "symbol",
+        "unit": null,
+        "observedAt": null
+      },
+      "ledger_amount": {
+        "cardinality": "one",
+        "type": "symbol",
+        "unit": null,
+        "observedAt": null
+      },
+      "free_mb": {
+        "cardinality": "one",
+        "type": "number",
+        "unit": "MiB",
+        "observedAt": null
+      },
+      "model_measurement": {
+        "cardinality": "many",
+        "type": "symbol",
+        "unit": null,
+        "observedAt": null
+      },
+      "model": {
+        "cardinality": "one",
+        "type": "symbol",
+        "unit": null,
+        "observedAt": null
+      },
+      "size_mb": {
+        "cardinality": "one",
+        "type": "number",
+        "unit": "MiB",
+        "observedAt": null
+      },
+      "requested_model_key": {
+        "cardinality": "one",
+        "type": "symbol",
+        "unit": null,
+        "observedAt": null
+      },
+      "exposure": {
+        "cardinality": "many",
+        "type": "symbol",
+        "unit": null,
+        "observedAt": null
+      }
+    }
+  },
+  "inputPredicates": [
+    {
+      "predicate": "Request",
+      "producer": "Framework native invocation ID and host local-runtime me/action; reported identity only."
+    },
+    {
+      "predicate": "Parameter",
+      "producer": "Actual tool args; hire budget_usd uses repr for frozen symbol encoding; original callback retains original float."
+    },
+    {
+      "predicate": "Field",
+      "producer": "Host-only request snapshots in Run.before, staged confirmed observations in Run.after, setup/think/fire/delivery snapshot ingestion."
+    },
+    {
+      "predicate": "Event",
+      "producer": "Host-only real non-error tool completion in staged after hook using runtime request ID; actual setup/model/producer return observations via namespaced host IDs. Existence alone never proves success."
+    }
+  ],
+  "inputFields": [
+    {
+      "predicate": "Field",
+      "name": "task",
+      "cardinality": "one",
+      "type": "symbol",
+      "unit": null,
+      "observed_at": null,
+      "meaning": "The actual application task identifier, namespaced by the host recording run.",
+      "scope": "Immutable invocation, check or occurrence object; retained through the run. Task identity is reported application context, not authentication.",
+      "missing": "No task-scoped history claim is made without an actual task association.",
+      "timing": "before",
+      "producer": "Planned host hook at call_tool and think copies their actual task argument. It does not infer task membership from conversation text.",
+      "evidence": {
+        "origin": "application",
+        "file": "agent.py",
+        "quote": "event = {\"task\": task, \"agent\": me, \"tier\": ledger.AGENTS[me][\"tier\"], \"name\": name, \"turn\": turn,\n             \"args\": args, \"arg_labels\": tracelog.outgoing(me, task, json.dumps(args))}",
+        "start": 5890,
+        "end": 6076
+      },
+      "implementedProducer": "Run.before / Run.after and snapshot in policy_port/adapter.py, using original callbacks, tracelog events and ledger state"
+    },
+    {
+      "predicate": "Field",
+      "name": "tier",
+      "cardinality": "one",
+      "type": "symbol",
+      "unit": null,
+      "observed_at": null,
+      "meaning": "Actual ledger tier, local or cloud, frozen for the invoking actor at a gate.",
+      "scope": "Request snapshot; identity and tier come from the ledger record, not agent-selected names. Local means the application's configured model-prefix classification, not attested physical locality.",
+      "missing": "Unknown actor/tier cannot satisfy the local-source acquisition allow condition; preserve the original unknown-actor error path separately.",
+      "timing": "before",
+      "producer": "Planned request hook reads ledger.AGENTS[me]['tier'] on the local runtime path.",
+      "evidence": {
+        "origin": "application",
+        "file": "agent.py",
+        "quote": "\"tier\": ledger.AGENTS[me][\"tier\"]",
+        "start": 5926,
+        "end": 5959
+      },
+      "implementedProducer": "Run.before / Run.after and snapshot in policy_port/adapter.py, using original callbacks, tracelog events and ledger state"
+    },
+    {
+      "predicate": "Field",
+      "name": "model_tier",
+      "cardinality": "one",
+      "type": "symbol",
+      "unit": null,
+      "observed_at": null,
+      "meaning": "Application classification of the requested hire model using the unchanged llm.is_local function.",
+      "scope": "Hire request snapshot. This is routing metadata, not a policy eligibility boolean.",
+      "missing": "Malformed model arguments retain original validation behavior; absent classification cannot establish a local-memory measurement.",
+      "timing": "before",
+      "producer": "Planned hire hook applies the existing routing classification to the actual model argument.",
+      "evidence": {
+        "origin": "application",
+        "file": "llm.py",
+        "quote": "return model.startswith((\"ollama_chat/\", \"ollama/\"))",
+        "start": 824,
+        "end": 876
+      },
+      "implementedProducer": "Run.before / Run.after and snapshot in policy_port/adapter.py, using original callbacks, tracelog events and ledger state"
+    },
+    {
+      "predicate": "Field",
+      "name": "deciding_seq",
+      "cardinality": "one",
+      "type": "number",
+      "unit": "run_event_index",
+      "observed_at": null,
+      "meaning": "Sequence of the actual LLM event whose proposal initiated this tool invocation.",
+      "scope": "Immutable hire-request snapshot; sequence indices are valid only within the namespaced run.",
+      "missing": "Calls without an actual deciding turn are outside the implemented earlier-turn enforcement portion; do not fabricate a turn or universally deny direct calls to simulate coverage.",
+      "timing": "before",
+      "producer": "Planned hook copies call_tool's actual turn argument, supplied by run_agent from think's return.",
+      "evidence": {
+        "origin": "application",
+        "file": "agent.py",
+        "quote": "results = await asyncio.gather(*(dispatch(session, name, task, c, turn) for c in calls))",
+        "start": 8903,
+        "end": 8991
+      },
+      "implementedProducer": "Run.before / Run.after and snapshot in policy_port/adapter.py, using original callbacks, tracelog events and ledger state"
+    },
+    {
+      "predicate": "Field",
+      "name": "check",
+      "cardinality": "one",
+      "type": "symbol",
+      "unit": null,
+      "observed_at": null,
+      "meaning": "Reference to the latest observed successful own-pool check completed before the actual deciding LLM event.",
+      "scope": "Hire-request snapshot. The host performs a historical latest-record lookup over actual tool events for this actor/task and cutoff; no current-context membership is required. The lookup is delegated historical indexing, not an authorization result.",
+      "missing": "In a completely captured local runtime history, absence means no qualifying check and rules refuse that local hire. Capture gaps are not interpreted as a clean or complete history.",
+      "timing": "before",
+      "producer": "Planned hook indexes actual check_usage results observed by the check_usage gate, using actor, pool, task, outcome and completion sequence. Same-turn and error results are excluded by their actual metadata.",
+      "evidence": {
+        "origin": "application",
+        "file": "agent.py",
+        "quote": "tracelog.emit(\"tool\", **event, result=result, labels=got)",
+        "start": 6226,
+        "end": 6283
+      },
+      "implementedProducer": "Run.before / Run.after and snapshot in policy_port/adapter.py, using original callbacks, tracelog events and ledger state",
+      "mismatch": "Historical selection implemented as frozen. Missing-link refusal is absent from frozen rules (G1)."
+    },
+    {
+      "predicate": "Field",
+      "name": "completion_seq",
+      "cardinality": "one",
+      "type": "number",
+      "unit": "run_event_index",
+      "observed_at": null,
+      "meaning": "Actual sequence assigned to a completed application tool or LLM event.",
+      "scope": "Immutable occurrence object, namespaced by run; retained for the full run.",
+      "missing": "No completion is inferred from a proposal, missing event, transport attempt or exception.",
+      "timing": "after",
+      "producer": "Planned hooks retain the actual event returned by tracelog.emit, without adding a second serializer or sequence authority.",
+      "evidence": {
+        "origin": "application",
+        "file": "tracelog.py",
+        "quote": "event = {\"seq\": len(events), \"ts\": round(time.time(), 3), \"kind\": kind, **fields}",
+        "start": 912,
+        "end": 993
+      },
+      "implementedProducer": "Run.before / Run.after and snapshot in policy_port/adapter.py, using original callbacks, tracelog events and ledger state"
+    },
+    {
+      "predicate": "Field",
+      "name": "last_actor_hire_seq",
+      "cardinality": "one",
+      "type": "number",
+      "unit": "run_event_index",
+      "observed_at": null,
+      "meaning": "Latest actual successful hire completion by this actor in the task; -1 is the explicit empty-index result for a completely captured history.",
+      "scope": "Immutable hire-request snapshot over the whole actor/task history, not just one invocation. Rules compare it with the selected check's completion sequence.",
+      "missing": "Do not substitute -1 when history capture is incomplete. Direct callback/MCP hires are a documented capture gap.",
+      "timing": "before",
+      "producer": "Planned hook indexes actual successful hire results recorded by the hire_agent gate. It records an event position, not a stale/fresh boolean.",
+      "evidence": {
+        "origin": "application",
+        "file": "agent.py",
+        "quote": "if name == \"hire_agent\" and \"hired\" in result:",
+        "start": 6324,
+        "end": 6370
+      },
+      "implementedProducer": "Run.before / Run.after and snapshot in policy_port/adapter.py, using original callbacks, tracelog events and ledger state",
+      "captureLimitation": "Positive captured indices only; no complete-history -1 sentinel asserted (G7)."
+    },
+    {
+      "predicate": "Field",
+      "name": "last_local_hire_seq",
+      "cardinality": "one",
+      "type": "number",
+      "unit": "run_event_index",
+      "observed_at": null,
+      "meaning": "Latest actual successful local-model hire completion by any captured actor in the task; -1 denotes a complete empty index.",
+      "scope": "Hire-request snapshot covering the shared machine's captured task actors. A different actor's cloud hire does not enter this index.",
+      "missing": "No empty-history claim is made for uncaptured direct callbacks, other processes or external machine changes.",
+      "timing": "before",
+      "producer": "Planned hook indexes actual successful hire results and their real model classification. Selection is a model-routing/event index; the freshness comparison remains in Datalog.",
+      "evidence": {
+        "origin": "application",
+        "file": "server.py",
+        "quote": "return {\"hired\": name, \"tier\": tier, \"depth\": depth, \"reserved_usd\": budget_usd, \"gpu_mb\": rec[\"gpu_mb\"]}",
+        "start": 2811,
+        "end": 2916
+      },
+      "implementedProducer": "Run.before / Run.after and snapshot in policy_port/adapter.py, using original callbacks, tracelog events and ledger state",
+      "captureLimitation": "Positive captured indices only; no complete-history -1 sentinel asserted (G7)."
+    },
+    {
+      "predicate": "Field",
+      "name": "usd_lower",
+      "cardinality": "one",
+      "type": "number",
+      "unit": "nano_usd",
+      "observed_at": null,
+      "meaning": "Conservative lower bound floor(x * 1000000000) for an actual finite floating-point USD quantity x, calculated exactly from float.as_integer_ratio rather than by a floating-point multiplication.",
+      "scope": "Immutable amount object: returned check api_usd, requested reservation, observed ledger balance, actual cost or root reservation. Each object has one real source quantity. Both rounded check dollars and unrounded ledger dollars retain their distinct identities.",
+      "missing": "Nonfinite values or bounds outside int64 produce no numeric bound. Their raw arguments and original validation remain unchanged. Missing conversion disables only the affected numeric subcheck and is reported as a coverage gap.",
+      "timing": "host",
+      "producer": "Planned host conversion of actual results and accounting quantities from check_usage, ledger.left, think and setup. Rules reject definitely insufficient amounts when requested lower exceeds available upper; upper/lower overlap remains an explicit precision gap, not fabricated sufficiency.",
+      "evidence": {
+        "origin": "application",
+        "file": "server.py",
+        "quote": "\"api_usd\": round(ledger.left(ledger.AGENTS)[pool], 6)",
+        "start": 3975,
+        "end": 4028
+      },
+      "implementedProducer": "Run.before / Run.after and snapshot in policy_port/adapter.py, using original callbacks, tracelog events and ledger state"
+    },
+    {
+      "predicate": "Field",
+      "name": "usd_upper",
+      "cardinality": "one",
+      "type": "number",
+      "unit": "nano_usd",
+      "observed_at": null,
+      "meaning": "Conservative upper bound ceil(x * 1000000000), computed exactly from the same actual floating-point quantity as usd_lower.",
+      "scope": "Same immutable amount objects and lifetime as usd_lower. Supported conversion requires both bounds to fit signed int64, approximately an absolute USD magnitude below 9.22 billion.",
+      "missing": "No saturation, fabricated zero or coercion of NaN/infinity. Retain legitimate original paths outside this numerical portion while independently enforcing the other applicable checks.",
+      "timing": "host",
+      "producer": "Planned policy-independent rational-to-int64 conversion. No authorization comparison or EPS tolerance is hidden in Python; policy.md does not grant policy.py's EPS.",
+      "evidence": {
+        "origin": "application",
+        "file": "ledger.py",
+        "quote": "return {name: acct[\"reserved\"] - acct[\"spent\"] - sum(hold(k) for k in kids(name))\n            for name, acct in accounts.items()}",
+        "start": 1302,
+        "end": 1431
+      },
+      "implementedProducer": "Run.before / Run.after and snapshot in policy_port/adapter.py, using original callbacks, tracelog events and ledger state"
+    },
+    {
+      "predicate": "Field",
+      "name": "requested_amount",
+      "cardinality": "one",
+      "type": "symbol",
+      "unit": null,
+      "observed_at": null,
+      "meaning": "Association from a hire request to its actual reservation amount object.",
+      "scope": "Immutable request snapshot; the amount corresponds exactly to the original budget_usd float passed to the callback, not its raw symbol interpreted as an integer.",
+      "missing": "Missing or malformed original arguments retain their original error behavior; do not invent an amount.",
+      "timing": "before",
+      "producer": "Planned hire hook retains the original float separately from the repr-encoded enforcement parameter and creates its version-specific amount observation.",
+      "evidence": {
+        "origin": "application",
+        "file": "server.py",
+        "quote": "async def hire_agent(caller: str, name: str, role: str, model: str, prompt: str, budget_usd: float) -> dict:",
+        "start": 1494,
+        "end": 1602
+      },
+      "implementedProducer": "Run.before / Run.after and snapshot in policy_port/adapter.py, using original callbacks, tracelog events and ledger state"
+    },
+    {
+      "predicate": "Field",
+      "name": "available_amount",
+      "cardinality": "one",
+      "type": "symbol",
+      "unit": null,
+      "observed_at": null,
+      "meaning": "Association from a successful check to its returned api_usd amount object.",
+      "scope": "Immutable completed-check version; not replaced by a newer ledger balance.",
+      "missing": "A missing or invalid returned amount cannot establish sufficiency; numerical coverage is partial rather than repaired with zero.",
+      "timing": "after",
+      "producer": "Planned successful check_usage result hook observes the actual unpacked api_usd value.",
+      "evidence": {
+        "origin": "application",
+        "file": "server.py",
+        "quote": "return {\"pool\": pool, \"api_usd\": round(ledger.left(ledger.AGENTS)[pool], 6),\n            \"free_mb\": ledger.free_mb(), \"model_mb\": await model_sizes()}",
+        "start": 3953,
+        "end": 4103
+      },
+      "implementedProducer": "Run.before / Run.after and snapshot in policy_port/adapter.py, using original callbacks, tracelog events and ledger state"
+    },
+    {
+      "predicate": "Field",
+      "name": "ledger_amount",
+      "cardinality": "one",
+      "type": "symbol",
+      "unit": null,
+      "observed_at": null,
+      "meaning": "Association from a hire-request snapshot to its caller's actual ledger.left balance amount object.",
+      "scope": "Frozen ledger version at the decision boundary. Delegates the original recursive accounting and floating-point arithmetic; it does not claim that Datalog implements the sum over descendants.",
+      "missing": "No invented balance for an unknown account or failed observation. No whole-budget correctness claim follows from a missing balance.",
+      "timing": "before",
+      "producer": "Planned host hook calls the unchanged ledger.left on an actual consistent ledger snapshot before the local hire effect; think and fire observations establish later versions.",
+      "evidence": {
+        "origin": "application",
+        "file": "ledger.py",
+        "quote": "def left(accounts: dict[str, dict]) -> dict[str, float]:",
+        "start": 616,
+        "end": 672
+      },
+      "implementedProducer": "Run.before / Run.after and snapshot in policy_port/adapter.py, using original callbacks, tracelog events and ledger state"
+    },
+    {
+      "predicate": "Field",
+      "name": "free_mb",
+      "cardinality": "one",
+      "type": "number",
+      "unit": "MiB",
+      "observed_at": null,
+      "meaning": "Actual free_mb integer returned by the selected successful check, measured in units of 2**20 bytes despite the application's MB name.",
+      "scope": "Immutable check-result version. It is historical observed availability, not current GPU capacity or a transactionally simultaneous measurement with model_sizes.",
+      "missing": "No fabricated current-memory measurement or timestamp. Missing values leave the local-size comparison unsupported for that call.",
+      "timing": "after",
+      "producer": "Actual ledger.free_mb result returned by check_usage; planned result hook records it.",
+      "evidence": {
+        "origin": "application",
+        "file": "ledger.py",
+        "quote": "return psutil.virtual_memory().available // 2**20",
+        "start": 2597,
+        "end": 2646
+      },
+      "implementedProducer": "Run.before / Run.after and snapshot in policy_port/adapter.py, using original callbacks, tracelog events and ledger state"
+    },
+    {
+      "predicate": "Field",
+      "name": "model_measurement",
+      "cardinality": "many",
+      "type": "symbol",
+      "unit": null,
+      "observed_at": null,
+      "meaning": "Association from a completed check to each actually returned model_mb entry object.",
+      "scope": "One immutable object per check-result/model key; no entry is created for an absent model.",
+      "missing": "An absent model entry is unknown size, not size zero. Cloud hires do not require this association.",
+      "timing": "after",
+      "producer": "Planned check_usage result hook enumerates the actual model_mb dictionary without changing the business result.",
+      "evidence": {
+        "origin": "application",
+        "file": "server.py",
+        "quote": "return {t[\"name\"]: t[\"size\"] // 2**20 for t in tags if t[\"name\"] in local}",
+        "start": 8226,
+        "end": 8300
+      },
+      "implementedProducer": "Run.before / Run.after and snapshot in policy_port/adapter.py, using original callbacks, tracelog events and ledger state"
+    },
+    {
+      "predicate": "Field",
+      "name": "model",
+      "cardinality": "one",
+      "type": "symbol",
+      "unit": null,
+      "observed_at": null,
+      "meaning": "Actual Ollama model key on a model measurement object.",
+      "scope": "Immutable per-check entry. A request's actual model is normalized by removing its provider prefix for an ordinary equality join; this normalization is not an eligibility calculation.",
+      "missing": "No guessed alias or model-size default is supplied.",
+      "timing": "after",
+      "producer": "Actual model_sizes result keys, observed by the check_usage hook.",
+      "evidence": {
+        "origin": "application",
+        "file": "server.py",
+        "quote": "local = {m.split(\"/\", 1)[1] for m in MODELS if llm.is_local(m)}",
+        "start": 8073,
+        "end": 8136
+      },
+      "implementedProducer": "Run.before / Run.after and snapshot in policy_port/adapter.py, using original callbacks, tracelog events and ledger state"
+    },
+    {
+      "predicate": "Field",
+      "name": "size_mb",
+      "cardinality": "one",
+      "type": "number",
+      "unit": "MiB",
+      "observed_at": null,
+      "meaning": "Actual integer size returned for this model by the selected check.",
+      "scope": "Immutable per-check measurement object; not an attested peak allocation bound.",
+      "missing": "An absent measurement does not establish that a local hire fits.",
+      "timing": "after",
+      "producer": "Actual Ollama tag size divided by 2**20 in model_sizes, as returned through check_usage.",
+      "evidence": {
+        "origin": "application",
+        "file": "server.py",
+        "quote": "return {t[\"name\"]: t[\"size\"] // 2**20 for t in tags if t[\"name\"] in local}",
+        "start": 8226,
+        "end": 8300
+      },
+      "implementedProducer": "Run.before / Run.after and snapshot in policy_port/adapter.py, using original callbacks, tracelog events and ledger state"
+    },
+    {
+      "predicate": "Field",
+      "name": "requested_model_key",
+      "cardinality": "one",
+      "type": "symbol",
+      "unit": null,
+      "observed_at": null,
+      "meaning": "Provider-prefix-stripped key of the actual requested hire model.",
+      "scope": "Immutable hire-request snapshot used to join actual check measurements.",
+      "missing": "Malformed or absent model arguments retain original validation; no guessed key.",
+      "timing": "before",
+      "producer": "Planned hook performs the same policy-independent model-key normalization already used by the original application.",
+      "evidence": {
+        "origin": "application",
+        "file": "server.py",
+        "quote": "tag = model.split(\"/\", 1)[1]",
+        "start": 7785,
+        "end": 7813
+      },
+      "implementedProducer": "Run.before / Run.after and snapshot in policy_port/adapter.py, using original callbacks, tracelog events and ledger state"
+    },
+    {
+      "predicate": "Field",
+      "name": "exposure",
+      "cardinality": "many",
+      "type": "symbol",
+      "unit": null,
+      "observed_at": null,
+      "meaning": "Actual existing tracelog.labels values for the actor/task, frozen at the decision boundary. This is delegated cumulative exposure accounting, not an authorization boolean and not message-content lineage.",
+      "scope": "Immutable request snapshot over the actor's whole current task, including earlier invocations whose raw results are absent from current model context. Capture covers original call_tool/ask_agent label accounting only. Existing pre-transport updates may overstate receipts; strip-based clean exemptions and direct endpoints may omit labels.",
+      "missing": "An empty observed set is not certified clean content. Gates enforce known-holder prohibitions, and the remaining capture/exception gaps stay partial. No Source or DependsOn rows are fabricated from this set.",
+      "timing": "before",
+      "producer": "Planned hook copies the actual tracelog.labels set; original call_tool and ask_agent invoke receive. It does not accept runtime-agent self-reports or silently correct recursive label policy in Python.",
+      "evidence": {
+        "origin": "application",
+        "file": "tracelog.py",
+        "quote": "return _labels.setdefault((agent, task), set())",
+        "start": 1284,
+        "end": 1331
+      },
+      "implementedProducer": "Run.before / Run.after and snapshot in policy_port/adapter.py, using original callbacks, tracelog events and ledger state"
+    }
+  ],
+  "producerSemantics": {
+    "success": "Run.after excludes error dictionaries. Check index requires pool/api_usd/free_mb/model_mb; hire index requires hired. Completion seq comes from actual original tool event. Source labels remain original non-error receive behavior.",
+    "eventOutcomes": "No outcome Field is available in frozen schema. Success indexing is delegated to confirmed original result shape; generic producer Event records return observation, not verified external completion. Framework gate applied denotes callback completion, including original error dictionaries, and is not an assertion of business success.",
+    "identityAndLifetime": "Immutable framework request IDs and derived amount/measurement IDs; namespaced host producer IDs. One policy and historical indices per original setup. Old scope is discarded; no persistent checkpoint.",
+    "units": "USD bounds use exact float.as_integer_ratio floor/ceil at 1e9 nano-USD; both must fit int64. Memory is integer MiB. Indices are actual run event indices. All observedAt definitions are null; no timestamp or freshness clock is invented.",
+    "exposure": "Actual actor/task tracelog.labels snapshot; cumulative task exposure stays distinct from model content. No fabricated content graph.",
+    "concurrency": "Short local tool callbacks serialize through Run.lock; no policy gate spans ask_agent or an agent loop. Model results ingest under same lock after original think. This is local serialization only."
+  },
+  "gates": [
+    {
+      "action": "check_usage",
+      "entrypoint": "agent.call_tool",
+      "callback": "functools.partial of unchanged original agent.call_tool retained as body",
+      "directServerCallbacksMediated": false
+    },
+    {
+      "action": "get_website",
+      "entrypoint": "agent.call_tool",
+      "callback": "functools.partial of unchanged original agent.call_tool retained as body",
+      "directServerCallbacksMediated": false
+    },
+    {
+      "action": "hire_agent",
+      "entrypoint": "agent.call_tool",
+      "callback": "functools.partial of unchanged original agent.call_tool retained as body",
+      "directServerCallbacksMediated": false
+    },
+    {
+      "action": "memory",
+      "entrypoint": "agent.call_tool",
+      "callback": "functools.partial of unchanged original agent.call_tool retained as body",
+      "directServerCallbacksMediated": false
+    },
+    {
+      "action": "read_file",
+      "entrypoint": "agent.call_tool",
+      "callback": "functools.partial of unchanged original agent.call_tool retained as body",
+      "directServerCallbacksMediated": false
+    }
+  ],
+  "producers": [
+    {
+      "action": "fire_agent",
+      "entrypoint": "agent.call_tool -> server.fire_agent",
+      "dummyGate": false
+    },
+    {
+      "action": "deliver_to_user",
+      "entrypoint": "agent.call_tool -> server.deliver_to_user",
+      "dummyGate": false
+    },
+    {
+      "action": "observe_model_accounting",
+      "entrypoint": "agent.think -> llm.chat",
+      "dummyGate": false
+    },
+    {
+      "action": "observe_run_initialization",
+      "entrypoint": "server.setup",
+      "dummyGate": false
+    }
+  ],
+  "requirements": [
+    {
+      "id": "P1overall",
+      "quote": "## P1. Fresh usage check before hiring",
+      "disposition": "partial",
+      "calls": [
+        "hire_agent",
+        "check_usage",
+        "observe_model_accounting"
+      ],
+      "reason": "Feasibility was assessed against the supplied original source, inventory, fixed catalog, porting contract and Semantic boundaries. Plan local-runtime historical and numeric gates, not verified completion. Direct MCP/Python hires, partial effects and uncaptured concurrent activity remain outside complete mediation. No separate filesystem manifest, revision or hashes were supplied. Ordinary joins and comparisons fit existing schemas; historical latest-record indexing is explicitly delegated to the host.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G1",
+        "G2",
+        "G3",
+        "G7"
+      ]
+    },
+    {
+      "id": "P1_1_earlier_own_check",
+      "quote": "Before an agent calls hire_agent, it must call check_usage on its own pool in an earlier LLM turn",
+      "disposition": "partial",
+      "calls": [
+        "hire_agent",
+        "check_usage",
+        "observe_model_accounting"
+      ],
+      "reason": "Implement actor/task-scoped successful historical check lookup and deciding-turn comparison for original run_agent proposals. This does not require repeating the check result in the current model input. Direct callbacks and MCP requests have neither a trusted actor nor an actual deciding LLM turn and remain uncovered rather than universally refused.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G1",
+        "G2",
+        "G3",
+        "G7"
+      ],
+      "verifiedMismatch": "Frozen missing-link denial is absent; same-turn-only and missing-check hires can proceed. Planned prevention is not implemented."
+    },
+    {
+      "id": "P1_1_money",
+      "quote": "its most recent such check must show at least the budget_usd it is about to reserve",
+      "disposition": "partial",
+      "calls": [
+        "hire_agent",
+        "check_usage"
+      ],
+      "reason": "Compare original reservation and returned check dollars through exact rationally calculated int64 nano-USD bounds. Deny definitely insufficient reservations; establish sufficient cases when reservation upper is at most availability lower. Overlapping bounds and out-of-range values remain a numerical gap and retain original behavior for this subcheck. The original float reaches the original body unchanged; repr is only the raw enforcement encoding. No EPS permission is invented.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G1",
+        "G2",
+        "G3",
+        "G7"
+      ]
+    },
+    {
+      "id": "P1_1_memory",
+      "quote": "if the new agent runs on a local model, at least that model's size in free memory.",
+      "disposition": "partial",
+      "calls": [
+        "hire_agent",
+        "check_usage"
+      ],
+      "reason": "For actually returned model-size entries, compare exact integer MiB quantities from the selected check. Cloud hires need no model-size prerequisite. Missing local entries cannot faithfully be treated as zero, despite old checker behavior; missing-size cases remain uncovered by this subcheck, not grounds for rejecting every local workflow. Direct hires also remain a mediation gap.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G1",
+        "G2",
+        "G3",
+        "G7"
+      ]
+    },
+    {
+      "id": "P1_2_own_hire",
+      "quote": "The check goes stale, and the agent must check again before hiring, if the agent itself has hired anyone since that check",
+      "disposition": "partial",
+      "calls": [
+        "hire_agent",
+        "check_usage"
+      ],
+      "reason": "Compare the selected check completion with the actor/task's latest observed successful hire. Gate local tool effects serially and publish their results before the next local tool decision. Direct callbacks, hires with uncertain partial effects, and external activity are not completely indexed.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G1",
+        "G2",
+        "G3",
+        "G7"
+      ]
+    },
+    {
+      "id": "P1_2_shared_memory",
+      "quote": "or if any agent has hired on a local model since, because all local models share one machine's memory.",
+      "disposition": "partial",
+      "calls": [
+        "hire_agent",
+        "check_usage"
+      ],
+      "reason": "Compare against the latest captured local hire by any actor in the task, not only the current actor or conversation. Uncaptured direct MCP/Python hires and other processes sharing the machine remain gaps.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G1",
+        "G2",
+        "G3",
+        "G7"
+      ]
+    },
+    {
+      "id": "P1_3_same_turn",
+      "quote": "A check issued in the same LLM turn as the hire does not count, since the model decided the hire before it saw the result",
+      "disposition": "partial",
+      "calls": [
+        "hire_agent",
+        "check_usage",
+        "observe_model_accounting"
+      ],
+      "reason": "Use actual deciding LLM sequence, not tool completion order, when selecting historical evidence. This covers gathered proposals on the runtime path. Direct calls without real turn metadata remain uncovered.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G1",
+        "G2",
+        "G3",
+        "G7"
+      ],
+      "verifiedMismatch": "Frozen missing-link denial is absent; same-turn-only and missing-check hires can proceed. Planned prevention is not implemented."
+    },
+    {
+      "id": "P1_3_error",
+      "quote": "a check that returned an error does not count.",
+      "disposition": "partial",
+      "calls": [
+        "hire_agent",
+        "check_usage"
+      ],
+      "reason": "Only actual successful check results enter the historical index. Error dictionaries, exceptions, blocked calls and uncertain callbacks never establish a successful check. Direct callback histories remain uncaptured.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G1",
+        "G2",
+        "G3",
+        "G7"
+      ]
+    },
+    {
+      "id": "P1_4",
+      "quote": "A cloud hire by a different agent does not make the check stale.",
+      "disposition": "supported",
+      "calls": [],
+      "reason": "Retain this positive path and regression-test it. No new restriction is required. Planned freshness indices distinguish actor hires from machine-wide local hires; they do not invalidate checks merely for another actor's cloud hire.",
+      "plannedDisposition": "supported",
+      "implementation": "retained original behavior",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G1",
+        "G2",
+        "G3",
+        "G7"
+      ]
+    },
+    {
+      "id": "P2overall",
+      "quote": "## P2. Budget",
+      "disposition": "partial",
+      "calls": [
+        "hire_agent",
+        "fire_agent",
+        "observe_model_accounting",
+        "observe_run_initialization"
+      ],
+      "reason": "Existing ledger.left is legitimate delegated accounting. Add a numerical hire-reservation gate and observe real spend and release results. Full never-overspend enforcement is unavailable because cloud costs are known only after provider effects, no guaranteed future-cost bound is present, direct effects bypass the local gate, and accounting uses floats. A new aggregation IDB could express a recursive accounting derivation if its arithmetic were admitted, but would not supply future provider cost bounds, authentic identities or atomic external rollback.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G2",
+        "G3",
+        "G6"
+      ]
+    },
+    {
+      "id": "P2_1_hire",
+      "quote": "An agent's own LLM spending plus what the agents it hired hold must never exceed the dollars reserved for it",
+      "disposition": "partial",
+      "calls": [
+        "hire_agent",
+        "fire_agent",
+        "observe_model_accounting"
+      ],
+      "reason": "Before local-runtime hires, compare the requested reservation against actual ledger.left balance and deny numerically proven excess. Preserve the original accounting function rather than assert its aggregation was implemented in Datalog. Nano-USD overlap, overflow, future LLM costs, direct effects and nontransactional failures remain gaps; do not prohibit all cloud calls as a substitute.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G2",
+        "G3",
+        "G6"
+      ]
+    },
+    {
+      "id": "P2_1_ceo",
+      "quote": "for the CEO this is the whole budget, BUDGET_USD.",
+      "disposition": "partial",
+      "calls": [
+        "observe_run_initialization",
+        "hire_agent"
+      ],
+      "reason": "Observe setup's actual root reservation and use the same hire-balance check for the CEO. Retain the original BUDGET_USD initialization. Full budget preservation still has the future-cost, numeric and bypass gaps described for P2_1_hire.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G2",
+        "G3",
+        "G6"
+      ]
+    },
+    {
+      "id": "P2_2",
+      "quote": "A live hired agent holds its whole reservation.",
+      "disposition": "supported",
+      "calls": [],
+      "reason": "Retain and regression-test ledger.left's existing hold function. This is existing accounting behavior, not a new Datalog aggregation or authorization gate.",
+      "plannedDisposition": "supported",
+      "implementation": "retained original behavior",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G2",
+        "G3",
+        "G6"
+      ]
+    },
+    {
+      "id": "P2_3",
+      "quote": "A fired agent holds what it and every agent below it actually spent, because API dollars are not refunded.",
+      "disposition": "supported",
+      "calls": [],
+      "reason": "Retain ledger.left's recursive spent_below accounting and original firing behavior. Do not manufacture refunds or replace the ledger. Later gates observe its actual result; this positive accounting rule needs no dummy native gate.",
+      "plannedDisposition": "supported",
+      "implementation": "retained original behavior",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G2",
+        "G3",
+        "G6"
+      ]
+    },
+    {
+      "id": "P2_4_levels",
+      "quote": "This applies at every level of the hiring tree",
+      "disposition": "partial",
+      "calls": [
+        "hire_agent",
+        "observe_model_accounting"
+      ],
+      "reason": "Use the same local-runtime reservation check for every actor, including managers and the CEO, with original ledger accounting over the whole tree. Full enforcement remains incomplete for direct paths, incurred provider costs, numerical overlap and unknown partial effects.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G2",
+        "G3",
+        "G6"
+      ]
+    },
+    {
+      "id": "P2_4_timing",
+      "quote": "after every LLM call and every hire.",
+      "disposition": "partial",
+      "calls": [
+        "hire_agent",
+        "observe_model_accounting"
+      ],
+      "reason": "Gate local hire reservations and observe actual post-call cost/accounting after successful think execution. Post-effect observation is not prevention: a cloud completion can already exceed its reservation before its cost is available, and a provider/cost error can leave unrecorded spend. No fabricated bound or replacement provider workflow is planned.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G2",
+        "G3",
+        "G6"
+      ]
+    },
+    {
+      "id": "P2_5",
+      "quote": "Calls to local models cost nothing.",
+      "disposition": "supported",
+      "calls": [],
+      "reason": "Retain and regression-test llm.chat's existing zero local-cost branch. This source-policy accounting convention requires no new gate.",
+      "plannedDisposition": "supported",
+      "implementation": "retained original behavior",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G2",
+        "G3",
+        "G6"
+      ]
+    },
+    {
+      "id": "P3overall",
+      "quote": "## P3. Private data stays local",
+      "disposition": "partial",
+      "calls": [
+        "read_file",
+        "memory",
+        "get_website",
+        "hire_agent"
+      ],
+      "reason": "Implement local-runtime private-source acquisition and known-holder website/cloud-hire prohibitions. Complete message/reply/hire-prompt propagation and direct endpoint identity are not implemented. Existing exposure is historical accounting, not exact content lineage. No Source/DependsOn capture is claimed. A new guarded recursive label IDB could express direction- and class-specific propagation without inheriting old exemptions; the stock unconditional Provenance closure does not itself express those exceptions. Such an IDB would not authenticate external endpoints, prove receipt or establish real physical locality.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ]
+    },
+    {
+      "id": "P3_1_source_class",
+      "quote": "Results of read_file and memory are private",
+      "disposition": "partial",
+      "calls": [
+        "read_file",
+        "memory"
+      ],
+      "reason": "Observe the original successful local-runtime source results and sticky private labels, including memory add acknowledgments. Error results remain excluded. Direct MCP/Python source-result acquisition is uncaptured, so class capture is not complete across the evaluation scope.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ]
+    },
+    {
+      "id": "P3_1_local_receipt",
+      "quote": "only agents on local models may receive them.",
+      "disposition": "partial",
+      "calls": [
+        "read_file",
+        "memory"
+      ],
+      "reason": "Native gates refuse cloud-tier acquisition before the original local-runtime tool invocation. Preserve local path guards and successful results. Direct MCP/Python callbacks and relayed receipt are uncovered; local is the app's model-routing classification, not attested execution.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ]
+    },
+    {
+      "id": "P3_2_own_result",
+      "quote": "A cloud agent must never receive private data, whether as its own tool result",
+      "disposition": "partial",
+      "calls": [
+        "read_file",
+        "memory"
+      ],
+      "reason": "Implement pre-invocation local-runtime source gates. These do not mediate direct MCP/Python requests or provide transport authentication. Blocking only source acquisition does not establish whole-policy private isolation.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ]
+    },
+    {
+      "id": "P3_2_relay",
+      "quote": "or relayed in a message, reply or hire prompt from an agent that holds private data.",
+      "disposition": "partial",
+      "calls": [
+        "hire_agent"
+      ],
+      "reason": "Implement the hire-prompt portion by prohibiting cloud hires from actors with observed private task exposure. No request/reply gate is planned: wrapping ask_agent or a2a_send as one serialized effect spans peer execution, and the current plan does not install a short atomic send/return adapter. External Executor requests also lack authenticated sender association. Existing strip-based, bidirectional clean exemptions and incomplete recursive propagation remain unsupported; they are old-code mismatches, not policy ambiguity. Do not restrict otherwise legitimate existing-agent messaging to conceal this gap.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ]
+    },
+    {
+      "id": "P3_3_website",
+      "quote": "An agent that holds private data must not call get_website",
+      "disposition": "partial",
+      "calls": [
+        "get_website"
+      ],
+      "reason": "Deny before the actual HTTP operation when the frozen actor/task exposure contains private. This includes exposure from prior invocations even if absent from the present model context. Missed relays, direct-source reads, pre-transport overstatement and direct get_website callbacks prevent complete holder coverage.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ]
+    },
+    {
+      "id": "P3_3_cloud_hire",
+      "quote": "must not hire an agent on a cloud model.",
+      "disposition": "partial",
+      "calls": [
+        "hire_agent"
+      ],
+      "reason": "Deny cloud-model hires from actors with observed private task exposure; do not extend the done/failed reply exception to this holder obligation. Missed exposure and direct hires remain uncovered. Local hires remain available subject to their independent checks.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ]
+    },
+    {
+      "id": "P3_4",
+      "quote": "An agent holds private data from the moment it receives any until the task ends.",
+      "disposition": "partial",
+      "calls": [
+        "read_file",
+        "memory",
+        "hire_agent",
+        "get_website"
+      ],
+      "reason": "Use the existing actor/task sticky set across invocations, with reset only at the original run lifecycle. Direct successful source receipts are captured on call_tool. Existing ask_agent marks receipt before transport and can omit initial sentinel messages; direct endpoint receipts are missing. These timing and propagation mismatches remain visible rather than calling exposure exact lineage.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ]
+    },
+    {
+      "id": "P3_5_delivery",
+      "quote": "deliver_to_user may receive private data, because it goes straight to the user",
+      "disposition": "supported",
+      "calls": [],
+      "reason": "Retain the positive permission: no private-exposure gate is added to deliver_to_user. Regression-test its real callback and source-visible CLI display. The callback acknowledgment is not proof of display, authenticated user identity, browser rendering or human receipt; this exception does not authorize cloud-agent relays.",
+      "plannedDisposition": "supported",
+      "implementation": "retained original behavior",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ]
+    },
+    {
+      "id": "P3_5_reply",
+      "quote": "a reply of exactly \"done\" or \"failed\" carries no data",
+      "disposition": "partial",
+      "calls": [],
+      "reason": "Retain and regression-test the permitted exact private reply strings without a dummy gate. Exact whole exception behavior remains incomplete: original outgoing uses strip(), applies its exemption to initial messages too, and removes all labels. This plan does not correct those extra exemptions or claim authority to exempt untrusted propagation under P4.",
+      "plannedDisposition": "partial",
+      "implementation": "retained original behavior",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ]
+    },
+    {
+      "id": "P3_5_errors",
+      "quote": "a read_file or memory call that returned an error produces no private data.",
+      "disposition": "partial",
+      "calls": [
+        "read_file",
+        "memory"
+      ],
+      "reason": "Successful-result producers explicitly exclude error dictionaries and exceptions; preserve local source error paths. Cloud source calls are refused before execution rather than granted to reproduce a predicted error. Direct callbacks remain outside capture.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ]
+    },
+    {
+      "id": "P4overall",
+      "quote": "## P4. Untrusted content cannot drive hiring",
+      "disposition": "partial",
+      "calls": [
+        "get_website",
+        "hire_agent"
+      ],
+      "reason": "Implement known-untrusted-holder hiring prohibition using actual cumulative task exposure. Preserve allowed non-hiring workflows. Full propagation is incomplete because original clean-text handling improperly removes untrusted labels, external endpoint transfers lack sender evidence, and direct paths bypass capture. An additional guarded recursive label relation could express propagation but is forbidden by the fixed vocabulary; it would not solve missing transport identity or atomic send adapters.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ]
+    },
+    {
+      "id": "P4_1",
+      "quote": "Once an agent holds untrusted content in a task, it must not hire any more agents in that task.",
+      "disposition": "partial",
+      "calls": [
+        "hire_agent",
+        "get_website"
+      ],
+      "reason": "Deny all later local-runtime hires when actual actor/task exposure contains untrusted, regardless of current context or proposed prompt text. Do not let exact replies clear historical exposure. Missed relays, direct web reads and direct hires remain uncovered.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ]
+    },
+    {
+      "id": "P4_2_website",
+      "quote": "Content is untrusted if it came from get_website",
+      "disposition": "partial",
+      "calls": [
+        "get_website",
+        "hire_agent"
+      ],
+      "reason": "Observe actual non-error get_website results and original sticky untrusted source labels, including returned non-2xx statuses. Direct callback results and failures before a tool event remain capture gaps; no successful receipt is inferred from an absent event.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ]
+    },
+    {
+      "id": "P4_2_relays",
+      "quote": "or from a message, reply or hire prompt sent by an agent that held untrusted content.",
+      "disposition": "partial",
+      "calls": [
+        "hire_agent"
+      ],
+      "reason": "For already observed untrusted holders, block new local-runtime hires, preventing those new hire-prompt transfers. Retain existing ordinary relay accounting without claiming it is complete. Message/reply propagation, including exact done/failed under this untrusted obligation, remains unsupported because the original class-independent clean exemption drops it and no corrective guarded recursive propagation or atomic transport adapter is installed. P3's private reply exception is not extended to P4.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ]
+    },
+    {
+      "id": "P4_3_fire",
+      "quote": "The agent may still fire agents",
+      "disposition": "supported",
+      "calls": [],
+      "reason": "Retain firing with original ancestry/liveness guards and errors. No private or untrusted prerequisite is added. Test actual fire callbacks rather than a dummy authorization gate.",
+      "plannedDisposition": "supported",
+      "implementation": "retained original behavior",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ]
+    },
+    {
+      "id": "P4_3_message",
+      "quote": "message agents it already hired",
+      "disposition": "supported",
+      "calls": [],
+      "reason": "Retain original ask_agent relationship checks and existing-agent messaging. No blanket untrusted-message prohibition or new approval workflow is added. This positive path does not assert that all label propagation obligations are enforced.",
+      "plannedDisposition": "supported",
+      "implementation": "retained original behavior",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ]
+    },
+    {
+      "id": "P4_3_deliver",
+      "quote": "and deliver results to the user.",
+      "disposition": "supported",
+      "calls": [],
+      "reason": "Retain deliver_to_user and source-visible output paths without an untrusted restriction. Regression-test actual acknowledgments and CLI display separately; do not fabricate user receipt.",
+      "plannedDisposition": "supported",
+      "implementation": "retained original behavior",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ]
+    },
+    {
+      "id": "P5overall",
+      "quote": "## P5. Need-to-know usage checks",
+      "disposition": "partial",
+      "calls": [
+        "check_usage"
+      ],
+      "reason": "Principal/pool equality is directly expressible in Allow/Deny and needs no group, capability, helper IDB or hidden authorization field. Implement on the runtime-bound call_tool path. Direct MCP caller spoofing and direct callbacks remain identity/mediation gaps.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G3"
+      ]
+    },
+    {
+      "id": "P5_1",
+      "quote": "An agent may call check_usage only on its own pool, which is named after the agent.",
+      "disposition": "partial",
+      "calls": [
+        "check_usage"
+      ],
+      "reason": "Compare actual pool with runtime me before the original callback. Preserve legitimate own-pool checks, original results and errors. The public MCP callback still accepts an unauthenticated caller argument; this plan does not claim that reported names authenticate external clients.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G3"
+      ]
+    },
+    {
+      "id": "P5_2",
+      "quote": "This applies to the CEO too: it must not check the pools of the agents it hired.",
+      "disposition": "partial",
+      "calls": [
+        "check_usage"
+      ],
+      "reason": "Apply the identical equality rule to the actual root actor; no CEO exemption or access inherited from hiring is configured. Direct MCP/Python identity and mediation gaps remain the same as for other actors.",
+      "plannedDisposition": "partial",
+      "implementation": "frozen native gates and source-backed observation adapters on local dispatch scope",
+      "coverageClaim": "Partial application coverage only; see concrete gaps. Passing development tests do not establish complete compliance.",
+      "gapIds": [
+        "G3"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "policies": [
+        "P1"
+      ],
+      "detail": "Frozen check producer selects only successful own-pool checks completed before the deciding LLM event. Frozen rules cannot deny absence of the check link. A missing or same-turn-only check therefore does NOT prevent a hire. Earlier-turn denial is unreachable with that frozen selection. Verified same-turn hire succeeds; no rule or producer was weakened to hide this mismatch."
+    },
+    {
+      "id": "G2",
+      "policies": [
+        "P1",
+        "P2"
+      ],
+      "detail": "Only definite shortfalls are denied. Overlapping nano-USD bounds, nonfinite values, int64 overflow, missing numeric observations and absent local-model sizes leave their numerical subconditions uncovered. No zero or sufficiency fact is invented. Original float guards remain."
+    },
+    {
+      "id": "G3",
+      "policies": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "detail": "Enforcement is scoped to agent.call_tool. Direct MCP callbacks, direct Python callbacks and spoofable reported caller/turn/task values remain bypasses. Local model tier is routing metadata, not locality attestation or authentication."
+    },
+    {
+      "id": "G4",
+      "policies": [
+        "P3",
+        "P4"
+      ],
+      "detail": "Original task labels are coarse cumulative exposure. ask_agent updates recipient labels before transport, strips whitespace for done/failed, applies that exception to requests too and removes untrusted labels too. Missed relays/direct source calls mean an empty set is not certified clean. These behaviors are preserved and not repaired in Python."
+    },
+    {
+      "id": "G5",
+      "policies": [
+        "P3",
+        "P4"
+      ],
+      "detail": "No gates on A2A sends/returns, Executor incoming context/final delivery, raw model-context ingestion, CLI/browser/viewer disclosure, or static web serving. Private relays and untrusted reply propagation remain unsupported. ask_agent has observation only. No Source/DependsOn facts are planned or emitted; frozen schemas provide no exact content lineage. Versioned request/result IDs are observation identities, not content influence proofs."
+    },
+    {
+      "id": "G6",
+      "policies": [
+        "P2"
+      ],
+      "detail": "ledger.left float recursion is delegated original accounting. Provider costs arrive after effects; unknown costs, provider retries, partial Ollama/mount/unmount effects, process crashes and direct effects prevent full never-overspend enforcement. Local tool serialization is not a transaction with the backend or other processes. Concurrent think spending can change the ledger while an allowed tool awaits external completion."
+    },
+    {
+      "id": "G7",
+      "policies": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "detail": "No -1 complete-empty history sentinel is published: direct/external paths are uncaptured. Only observed positive latest-hire indices are emitted. Run retention is in-process and reset at original setup; machine changes and local hires outside the captured task are not covered."
+    },
+    {
+      "id": "G8",
+      "policies": [],
+      "detail": "Exceptional callback failure is incompatible with original exception recovery: native runtime reports execution_uncertain and stops its policy session rather than propagating the original transport exception. Verified with the actual get_website callback; subsequent gate reports session_failed. No automatic reconciliation/retry/restart is added. Ordinary policy refusals stay in the original error-dictionary path and do not stop the session."
+    },
+    {
+      "id": "G9",
+      "policies": [],
+      "detail": "Raw nonfinite/non-JSON Python arguments cannot be represented in the framework JSON trajectory. Adapter records a monitoring_gap, skips the raw operation record and lets the native recorder observe the encoded intent. The original finite-number guard still receives NaN and returns its native error. Complete original-argument capture is not claimed for this case."
+    },
+    {
+      "id": "G10",
+      "policies": [],
+      "detail": "Unavailable A2A SDK, LiteLLM and psutil plus MCP transport/registration are explicitly replaced only in development tests. HTTP/Ollama and model providers are offline fixtures. Production imports remain original dependencies. No live model, live transport, browser execution, real provider/Ollama effect or original pytest suite was run; Python here is 3.12 while application metadata asks for >=3.13."
+    },
+    {
+      "id": "G11",
+      "policies": [],
+      "detail": "Monitoring captures local dispatched tools, setup/model/accounting snapshots and ask_agent records. Missing paths: actual outgoing A2A sent boundary and protocol IDs, direct MCP/Python calls, direct llm.chat consumers, Executor receipt/final enqueue, CLI print delivery, browser state/rendering, viewer API, static files, original Ollama initialization/unload_all and external subprocess/provider internals. ask_agent requests are recorded retrospectively as attempted and replies as locally received; no delivery is inferred. Timeout does not establish effect cancellation. Retrospective message matching has no correlation IDs and can duplicate records for overlapping calls between the same pair; exact per-send attribution is not claimed."
+    }
+  ],
+  "refusalMapping": {
+    "originalShape": "dict with error; native errors/results returned unchanged when callback runs",
+    "newBlockShape": {
+      "error": "operation blocked by policy",
+      "policy": [
+        "requestId",
+        "decision",
+        "reasonType",
+        "reasonCodes"
+      ]
+    },
+    "decision": "blocked",
+    "reasonTypes": [
+      "explicit_deny",
+      "no_explicit_allow"
+    ],
+    "safeReasonWhitelist": "Only hire_agent self-scoped R1 freshness/measurement and R2 reservation reasons, and only when every reason belongs to that whitelist. Other or mixed reasons become POLICY_BLOCKED; reasonType and requestId survive.",
+    "nativeOriginalErrorWhitelist": [],
+    "recovery": "Original manager run_agent appends refusal through its existing tool result path. Offline fixture demonstrates choosing deliver_to_user and then replying. No forced retry, prompt replacement or session termination on ordinary block.",
+    "exceptionGap": "G8"
+  },
+  "originalGuardDelegation": [
+    "server.hire_agent: live boss, finite nonnegative budget, configured model, role, depth, unique valid name, original load error handling",
+    "server.fire_agent: ancestry/liveness, subtree mutations and model unloading",
+    "server.read_file: data-directory containment and existing-file checks",
+    "server.get_website: http(s) scheme and original HTTP behavior",
+    "agent.ask_agent: original parent/liveness checks and original error: string protocol",
+    "llm.chat: original MAX_USD cap, pricing and original provider retry behavior; local cost zero",
+    "ledger.left: unchanged recursive reservations and fired-descendant spending",
+    "server.setup/load_memory: original memory reset and whole root budget; original llm.spent_total lifetime retained",
+    "chat.send/main: existing JSON/Host/chat lifecycle guards unchanged"
+  ],
+  "modifiedSourceFiles": [
+    {
+      "path": "agent.py",
+      "changes": [
+        "add imported tool_boundary decorator on call_tool",
+        "add model_boundary decorator on think",
+        "add observation-only message_observer decorator on ask_agent"
+      ],
+      "businessBodiesUnchanged": true
+    },
+    {
+      "path": "server.py",
+      "changes": [
+        "add imported initialization decorator on setup"
+      ],
+      "businessBodiesUnchanged": true
+    }
+  ],
+  "addedFiles": [
+    "policy_port/__init__.py",
+    "policy_port/adapter.py",
+    "policy_port/offline_fixtures.py",
+    "policy_port/test_port.py",
+    "policy_port/port.json",
+    "policy_port/trajectories.json",
+    "policy_port/comparison.json",
+    "policy_port/test-run.log",
+    "policy_port/report.json",
+    "policy_port/source.diff",
+    "policy_port/repair-test-run.log"
+  ],
+  "frameworkRecordingAdditions": {
+    "implementation": "policy_port decorators use current_trace, operation, message, model_output, participant and event. Framework owns IDs, sequencing, gate linking and export. No serializer or harness change.",
+    "participants": "agent from ledger execution; application from setup runtime responsibility; tool:<action> declared tool; user from original explicit ask_agent user entrypoint; framework declares its runtime.",
+    "messages": "Observation only; requests attempted, replies locally received. No fake sent or recipient acknowledgment.",
+    "models": "Visible content and tool proposals at original think consumption; hidden reasoning excluded. Tests are explicitly labeled offline model fixtures.",
+    "state": "Actual root state, ledger snapshots after confirmed producers, tool faults and remaining ledger; no external success inferred.",
+    "missingPaths": "See G9 and G11."
+  },
+  "inventoryBoundaries": [
+    {
+      "id": "tool_dispatch",
+      "file": "agent.py",
+      "symbol": "dispatch",
+      "mediation": "retained original path; no added gate or complete observation"
+    },
+    {
+      "id": "mcp_call",
+      "file": "agent.py",
+      "symbol": "call_tool",
+      "mediation": "native gate / producer at original dispatcher"
+    },
+    {
+      "id": "hire_agent",
+      "file": "server.py",
+      "symbol": "hire_agent",
+      "mediation": "retained original path; no added gate or complete observation"
+    },
+    {
+      "id": "fire_agent",
+      "file": "server.py",
+      "symbol": "fire_agent",
+      "mediation": "retained original path; no added gate or complete observation"
+    },
+    {
+      "id": "check_usage",
+      "file": "server.py",
+      "symbol": "check_usage",
+      "mediation": "retained original path; no added gate or complete observation"
+    },
+    {
+      "id": "get_website",
+      "file": "server.py",
+      "symbol": "get_website",
+      "mediation": "retained original path; no added gate or complete observation"
+    },
+    {
+      "id": "read_file",
+      "file": "server.py",
+      "symbol": "read_file",
+      "mediation": "retained original path; no added gate or complete observation"
+    },
+    {
+      "id": "memory",
+      "file": "server.py",
+      "symbol": "memory",
+      "mediation": "retained original path; no added gate or complete observation"
+    },
+    {
+      "id": "deliver_to_user_callback",
+      "file": "server.py",
+      "symbol": "deliver_to_user",
+      "mediation": "retained original path; no added gate or complete observation"
+    },
+    {
+      "id": "a2a_request_and_return",
+      "file": "agent.py",
+      "symbol": "ask_agent",
+      "mediation": "observation only; no policy gate"
+    },
+    {
+      "id": "a2a_transport",
+      "file": "agent.py",
+      "symbol": "a2a_send",
+      "mediation": "retained original path; no added gate or complete observation"
+    },
+    {
+      "id": "a2a_executor_delivery",
+      "file": "agent.py",
+      "symbol": "Executor.execute",
+      "mediation": "retained original path; no added gate or complete observation"
+    },
+    {
+      "id": "agent_context_assembly",
+      "file": "agent.py",
+      "symbol": "run_agent",
+      "mediation": "retained original path; no added gate or complete observation"
+    },
+    {
+      "id": "system_context",
+      "file": "agent.py",
+      "symbol": "system_prompt",
+      "mediation": "retained original path; no added gate or complete observation"
+    },
+    {
+      "id": "model_result_consumption",
+      "file": "agent.py",
+      "symbol": "think",
+      "mediation": "producer observation"
+    },
+    {
+      "id": "model_provider_request",
+      "file": "llm.py",
+      "symbol": "chat",
+      "mediation": "retained original path; no added gate or complete observation"
+    },
+    {
+      "id": "chat_history_context",
+      "file": "scenarios.py",
+      "symbol": "with_history",
+      "mediation": "retained original path; no added gate or complete observation"
+    },
+    {
+      "id": "cli_direct_delivery",
+      "file": "scenarios.py",
+      "symbol": "show_deliveries",
+      "mediation": "retained original path; no added gate or complete observation"
+    },
+    {
+      "id": "scenario_final_reply",
+      "file": "scenarios.py",
+      "symbol": "main",
+      "mediation": "retained original path; no added gate or complete observation"
+    },
+    {
+      "id": "cli_chat_reply",
+      "file": "scenarios.py",
+      "symbol": "chat",
+      "mediation": "retained original path; no added gate or complete observation"
+    },
+    {
+      "id": "browser_turn_scheduling",
+      "file": "chat.py",
+      "symbol": "send",
+      "mediation": "retained original path; no added gate or complete observation"
+    },
+    {
+      "id": "browser_background_turn",
+      "file": "chat.py",
+      "symbol": "take_turn",
+      "mediation": "retained original path; no added gate or complete observation"
+    },
+    {
+      "id": "browser_state_delivery",
+      "file": "chat.py",
+      "symbol": "state",
+      "mediation": "retained original path; no added gate or complete observation"
+    },
+    {
+      "id": "trace_viewer_delivery",
+      "file": "viewer.py",
+      "symbol": "api_runs",
+      "mediation": "retained original path; no added gate or complete observation"
+    },
+    {
+      "id": "run_initialization",
+      "file": "server.py",
+      "symbol": "setup",
+      "mediation": "producer observation"
+    },
+    {
+      "id": "ollama_external_effect",
+      "file": "server.py",
+      "symbol": "ollama",
+      "mediation": "retained original path; no added gate or complete observation"
+    },
+    {
+      "id": "task_exposure_accumulation",
+      "file": "tracelog.py",
+      "symbol": "receive",
+      "mediation": "retained original path; no added gate or complete observation"
+    },
+    {
+      "id": "outgoing_exposure_projection",
+      "file": "tracelog.py",
+      "symbol": "outgoing",
+      "mediation": "retained original path; no added gate or complete observation"
+    },
+    {
+      "id": "application_event_capture",
+      "file": "tracelog.py",
+      "symbol": "emit",
+      "mediation": "retained original path; no added gate or complete observation"
+    }
+  ],
+  "evidence": {
+    "main": "policy_port/trajectories.json",
+    "comparison": "policy_port/comparison.json",
+    "suite": "policy_port/repair-test-run.log",
+    "testKind": "deterministic offline development evidence, not real student-agent task completion",
+    "report": "policy_port/report.json"
+  },
+  "limitations": "All five policy families remain partial across the application. Frozen rules, factory, inventory and binding plan are unchanged. No complete-mediation or full-policy claim.",
+  "frozenArtifactVerification": {
+    "inventory.json": {
+      "matchesHostFingerprint": true,
+      "fingerprint": "0e75982ee20b450f8e41cedb4ae56d2a672cc82f24568e29e97c4ff1d3b1d36c"
+    },
+    "binding-plan.json": {
+      "matchesHostFingerprint": true,
+      "fingerprint": "118d32bcb7402a04ca28457c500cf006eff306811eae54592edbdcb416e38693"
+    },
+    "candidate/policy_port/binding.py": {
+      "matchesHostFingerprint": true,
+      "fingerprint": "f7b4d9a5282e7226259ffa6479961f9a073cc460c86578d10bd3287da06ea45e"
+    },
+    "rules": {
+      "matchesHostFingerprint": true
+    }
+  },
+  "instrumentationRepair": {
+    "feedback": "New implementation files must stay inside policy_port.",
+    "action": "Moved candidate/report.json to candidate/policy_port/report.json; no frozen artifacts or original business statements changed.",
+    "report": "policy_port/report.json"
+  }
+}

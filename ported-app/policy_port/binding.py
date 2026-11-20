@@ -1,0 +1,14 @@
+"""Host-generated fixed policy factory. Do not edit."""
+from pathlib import Path
+from policyweave.enforcement import Policy as _Policy
+
+CONTRACT = {'fields': {'task': {'cardinality': 'one', 'type': 'symbol', 'unit': None, 'observedAt': None}, 'tier': {'cardinality': 'one', 'type': 'symbol', 'unit': None, 'observedAt': None}, 'model_tier': {'cardinality': 'one', 'type': 'symbol', 'unit': None, 'observedAt': None}, 'deciding_seq': {'cardinality': 'one', 'type': 'number', 'unit': 'run_event_index', 'observedAt': None}, 'check': {'cardinality': 'one', 'type': 'symbol', 'unit': None, 'observedAt': None}, 'completion_seq': {'cardinality': 'one', 'type': 'number', 'unit': 'run_event_index', 'observedAt': None}, 'last_actor_hire_seq': {'cardinality': 'one', 'type': 'number', 'unit': 'run_event_index', 'observedAt': None}, 'last_local_hire_seq': {'cardinality': 'one', 'type': 'number', 'unit': 'run_event_index', 'observedAt': None}, 'usd_lower': {'cardinality': 'one', 'type': 'number', 'unit': 'nano_usd', 'observedAt': None}, 'usd_upper': {'cardinality': 'one', 'type': 'number', 'unit': 'nano_usd', 'observedAt': None}, 'requested_amount': {'cardinality': 'one', 'type': 'symbol', 'unit': None, 'observedAt': None}, 'available_amount': {'cardinality': 'one', 'type': 'symbol', 'unit': None, 'observedAt': None}, 'ledger_amount': {'cardinality': 'one', 'type': 'symbol', 'unit': None, 'observedAt': None}, 'free_mb': {'cardinality': 'one', 'type': 'number', 'unit': 'MiB', 'observedAt': None}, 'model_measurement': {'cardinality': 'many', 'type': 'symbol', 'unit': None, 'observedAt': None}, 'model': {'cardinality': 'one', 'type': 'symbol', 'unit': None, 'observedAt': None}, 'size_mb': {'cardinality': 'one', 'type': 'number', 'unit': 'MiB', 'observedAt': None}, 'requested_model_key': {'cardinality': 'one', 'type': 'symbol', 'unit': None, 'observedAt': None}, 'exposure': {'cardinality': 'many', 'type': 'symbol', 'unit': None, 'observedAt': None}}}
+CALLS = {'hire_agent': {'name': 'symbol', 'role': 'symbol', 'model': 'symbol', 'prompt': 'symbol', 'budget_usd': 'symbol'}, 'fire_agent': {'name': 'symbol'}, 'check_usage': {'pool': 'symbol'}, 'get_website': {'url': 'symbol'}, 'read_file': {'path': 'symbol'}, 'memory': {'action': 'symbol', 'key': 'symbol', 'value': 'symbol'}, 'deliver_to_user': {'text': 'symbol'}, 'observe_model_accounting': {}, 'observe_run_initialization': {}}
+MECHANISMS = ('observations',)
+INVARIANTS = ()
+
+def make_policy(**options):
+    if {'bundle', 'mechanisms', 'invariants', 'observation_contract', 'call_contract'} & options.keys():
+        raise ValueError('Cannot override the frozen policy binding.')
+    return _Policy(Path(__file__).with_name('rules.dl'), mechanisms=MECHANISMS,
+                   invariants=INVARIANTS, observation_contract=CONTRACT, call_contract=CALLS, **options)

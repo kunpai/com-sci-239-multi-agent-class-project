@@ -1,0 +1,213 @@
+{
+  "status": "executable_partial_port_verified_with_offline_development_tests",
+  "command": "PATH=/opt/souffle/usr/bin:$PATH PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/framework:$PWD python -m unittest discover -s policy_port -p test_port.py -t . -v",
+  "cwd": "/work/candidate",
+  "lastRun": {
+    "tests": 12,
+    "seconds": 45.822,
+    "result": "OK",
+    "exitCode": 0,
+    "log": "policy_port/repair-test-run.log",
+    "nativeGates": true,
+    "liveModel": false
+  },
+  "attempts": [
+    {
+      "tests": 0,
+      "result": "NO TESTS RAN",
+      "exitCode": 5,
+      "cause": "Initial file-creation command used candidate/ paths from inside candidate; files were not created. Corrected paths before actual execution."
+    },
+    {
+      "tests": 9,
+      "result": "FAILED (errors=1)",
+      "seconds": 39.174,
+      "cause": "Framework JSON recorder rejected NaN in trace.operation before original finite-budget guard. Inspected full traceback; repaired adapter by explicitly reporting this raw-argument monitoring gap and recording encoded intent while retaining original callback argument."
+    },
+    {
+      "tests": 1,
+      "result": "OK",
+      "seconds": 5.169,
+      "test": "test_budget_original_effect_comparison_and_validation"
+    },
+    {
+      "tests": 1,
+      "result": "OK",
+      "seconds": 1.582,
+      "test": "test_original_manager_loop_receives_refusal_and_chooses_next_step"
+    },
+    {
+      "tests": 11,
+      "result": "OK",
+      "seconds": 44.842
+    },
+    {
+      "tests": 11,
+      "result": "OK",
+      "note": "Added permitted existing-peer messaging under untrusted exposure; completed before final expanded run."
+    },
+    {
+      "tests": 12,
+      "seconds": 46.542,
+      "result": "OK",
+      "note": "Final suite includes actual exceptional-callback/session-stop mismatch."
+    },
+    {
+      "tests": 12,
+      "seconds": 45.822,
+      "result": "OK",
+      "exitCode": 0,
+      "log": "policy_port/repair-test-run.log",
+      "nativeGates": true,
+      "liveModel": false,
+      "note": "Repair rerun after moving report into policy_port to satisfy instrumentation artifact boundary. Earlier entries retained from the prior report."
+    }
+  ],
+  "nativeInitialization": {
+    "factory": "policy_port.binding.make_policy",
+    "result": "constructed and executed successfully",
+    "policyHash": "09a8520283e34165e46dc1100ae8cff7dcd135d27f97c9f6499488c5c494dafa",
+    "nativeExecutable": "/opt/souffle/usr/bin/souffle",
+    "compileFailuresObserved": [],
+    "alternativeEvaluator": false
+  },
+  "checks": {
+    "originalFunctionBodiesAndSignaturesPreserved": {
+      "server.py": true,
+      "agent.py": true
+    },
+    "onlyModifiedExistingFiles": [
+      "server.py",
+      "agent.py"
+    ],
+    "unchangedExistingFiles": [
+      "package.py",
+      "scenarios.py",
+      "requirements.md",
+      "viewer.py",
+      "check.py",
+      "prices.json",
+      "pyproject.toml",
+      "policy.py",
+      "ledger.py",
+      "llm.py",
+      "README.md",
+      "tracelog.py",
+      "chat.py",
+      "viewer.html",
+      "policy.md",
+      "enforcement-notes.md",
+      "chat.html",
+      "traces/README.md",
+      "plan/2026-10-15-hashiru-lite-plan.md",
+      "plan/2026-10-15-hashiru-lite-design.md",
+      "plan/2026-10-27-submission-plan.md",
+      "tests/test_agent.py",
+      "tests/test_llm.py",
+      "tests/test_smoke.py",
+      "tests/README.md",
+      "tests/test_server.py",
+      "tests/test_trace.py",
+      "tests/test_chat.py",
+      "tests/test_viewer.py",
+      "tests/test_scenarios.py",
+      "tests/test_policy.py",
+      "tests/test_ledger.py",
+      "data/memory.json",
+      "traces/phase1/check.txt",
+      "data/web/pricing.html",
+      "data/private/notes.md"
+    ],
+    "frameworkSourceHashesMatch": true,
+    "frozenArtifacts": {
+      "inventory.json": {
+        "matchesHostFingerprint": true,
+        "fingerprint": "0e75982ee20b450f8e41cedb4ae56d2a672cc82f24568e29e97c4ff1d3b1d36c"
+      },
+      "binding-plan.json": {
+        "matchesHostFingerprint": true,
+        "fingerprint": "118d32bcb7402a04ca28457c500cf006eff306811eae54592edbdcb416e38693"
+      },
+      "candidate/policy_port/binding.py": {
+        "matchesHostFingerprint": true,
+        "fingerprint": "f7b4d9a5282e7226259ffa6479961f9a073cc460c86578d10bd3287da06ea45e"
+      },
+      "rules": {
+        "matchesHostFingerprint": true
+      }
+    },
+    "policyAndDocumentationUnchanged": true,
+    "existingTestsUnchanged": true,
+    "newFilesOutsidePolicyPort": []
+  },
+  "testCases": [
+    "test_recorded_legitimate_original_callbacks_and_model",
+    "test_own_pool_ceo_denial_and_recovery",
+    "test_private_acquisition_path_errors_and_task_isolation",
+    "test_cloud_private_blocked_without_effect_and_local_memory_add",
+    "test_untrusted_sticky_unrelated_context_allowed_fire",
+    "test_budget_original_effect_comparison_and_validation",
+    "test_stale_own_hire_and_shared_local_memory",
+    "test_other_actor_cloud_hire_and_fired_recursive_accounting",
+    "test_exact_private_reply_exceptions_and_original_unknown_identity",
+    "test_original_manager_loop_receives_refusal_and_chooses_next_step",
+    "test_real_callback_exception_unknown_outcome_recovery_gap",
+    "test_measurements_and_frozen_same_turn_missing_check_gap"
+  ],
+  "evidence": [
+    "policy_port/trajectories.json",
+    "policy_port/comparison.json",
+    "policy_port/test-run.log",
+    "policy_port/source.diff",
+    "policy_port/port.json",
+    "policy_port/repair-test-run.log"
+  ],
+  "coverage": "All five policy families remain partial. Positive and blocked native outcomes demonstrate scoped execution, not full compliance.",
+  "verifiedMismatches": [
+    "Same-turn-only usage check permits a hire under frozen missing-check rules; no surrogate producer or rule repair was attempted.",
+    "Original get_website transport exception becomes execution_uncertain and stops the native session; next gate raises session_failed. Ordinary policy blocks remain recoverable dict results."
+  ],
+  "limitations": [
+    "Frozen check producer selects only successful own-pool checks completed before the deciding LLM event. Frozen rules cannot deny absence of the check link. A missing or same-turn-only check therefore does NOT prevent a hire. Earlier-turn denial is unreachable with that frozen selection. Verified same-turn hire succeeds; no rule or producer was weakened to hide this mismatch.",
+    "Only definite shortfalls are denied. Overlapping nano-USD bounds, nonfinite values, int64 overflow, missing numeric observations and absent local-model sizes leave their numerical subconditions uncovered. No zero or sufficiency fact is invented. Original float guards remain.",
+    "Enforcement is scoped to agent.call_tool. Direct MCP callbacks, direct Python callbacks and spoofable reported caller/turn/task values remain bypasses. Local model tier is routing metadata, not locality attestation or authentication.",
+    "Original task labels are coarse cumulative exposure. ask_agent updates recipient labels before transport, strips whitespace for done/failed, applies that exception to requests too and removes untrusted labels too. Missed relays/direct source calls mean an empty set is not certified clean. These behaviors are preserved and not repaired in Python.",
+    "No gates on A2A sends/returns, Executor incoming context/final delivery, raw model-context ingestion, CLI/browser/viewer disclosure, or static web serving. Private relays and untrusted reply propagation remain unsupported. ask_agent has observation only. No Source/DependsOn facts are planned or emitted; frozen schemas provide no exact content lineage. Versioned request/result IDs are observation identities, not content influence proofs.",
+    "ledger.left float recursion is delegated original accounting. Provider costs arrive after effects; unknown costs, provider retries, partial Ollama/mount/unmount effects, process crashes and direct effects prevent full never-overspend enforcement. Local tool serialization is not a transaction with the backend or other processes. Concurrent think spending can change the ledger while an allowed tool awaits external completion.",
+    "No -1 complete-empty history sentinel is published: direct/external paths are uncaptured. Only observed positive latest-hire indices are emitted. Run retention is in-process and reset at original setup; machine changes and local hires outside the captured task are not covered.",
+    "Exceptional callback failure is incompatible with original exception recovery: native runtime reports execution_uncertain and stops its policy session rather than propagating the original transport exception. Verified with the actual get_website callback; subsequent gate reports session_failed. No automatic reconciliation/retry/restart is added. Ordinary policy refusals stay in the original error-dictionary path and do not stop the session.",
+    "Raw nonfinite/non-JSON Python arguments cannot be represented in the framework JSON trajectory. Adapter records a monitoring_gap, skips the raw operation record and lets the native recorder observe the encoded intent. The original finite-number guard still receives NaN and returns its native error. Complete original-argument capture is not claimed for this case.",
+    "Unavailable A2A SDK, LiteLLM and psutil plus MCP transport/registration are explicitly replaced only in development tests. HTTP/Ollama and model providers are offline fixtures. Production imports remain original dependencies. No live model, live transport, browser execution, real provider/Ollama effect or original pytest suite was run; Python here is 3.12 while application metadata asks for >=3.13.",
+    "Monitoring captures local dispatched tools, setup/model/accounting snapshots and ask_agent records. Missing paths: actual outgoing A2A sent boundary and protocol IDs, direct MCP/Python calls, direct llm.chat consumers, Executor receipt/final enqueue, CLI print delivery, browser state/rendering, viewer API, static files, original Ollama initialization/unload_all and external subprocess/provider internals. ask_agent requests are recorded retrospectively as attempted and replies as locally received; no delivery is inferred. Timeout does not establish effect cancellation. Retrospective message matching has no correlation IDs and can duplicate records for overlapping calls between the same pair; exact per-send attribution is not claimed."
+  ],
+  "externalFixtures": "Explicit offline SDK shells, real callback dispatch, queued visible model outputs, offline Ollama/HTTP fixtures. No live target-agent task completion is claimed.",
+  "harnessChanges": [],
+  "newBusinessTools": [],
+  "authoringPolicyDocumentsRequiredAtRuntime": false,
+  "artifactSha256": {
+    "policy_port/trajectories.json": "111ad497eed4219120b3f8d13c8d781132914141d8808f211c023d337b6855e5",
+    "policy_port/test-run.log": "395d2f483e1d338c68fb207246d5c0bde86cf088ecb8c88816be0a4d7250b7c3",
+    "policy_port/test_port.py": "38560c139f4a2bba23ea19f2540ae8826103f11f45984464317de58459a56ee7",
+    "policy_port/adapter.py": "80ad7c79513628f76b1d2b7f8f779a74cd9bbb4078aa2b1f207ebe184b9d3c45",
+    "policy_port/__init__.py": "cfa150b07588a53fb12d72988f428d02fd41d963c79d03c77fd4eaac38c7adef",
+    "policy_port/comparison.json": "6f8ea2775067f8c89dcfbd5dec8266b11b3ba6a461993f98dccbfb2efccb9582",
+    "policy_port/offline_fixtures.py": "3b392ca9f0e9e8d9a7e823ece8b40617d20c5dd8e2675327b78cc85e0241b199",
+    "policy_port/port.json": "00506c73a252668858bc5353108d9fffb0f033d4d46ccc7faa3ae8155d3f8da4",
+    "policy_port/repair-test-run.log": "868c49c1ebb83e1977bbf113c35b55d933da76276b4b1391d2288222dcb9f9ce",
+    "policy_port/rules.dl": "8f7e0127a2e5945e37f6b884c35e8684a8c64f37ca5765127a0b6cb0ff0b3868",
+    "policy_port/source.diff": "aa6c4bc535aad9e4e79512eba84865afc998a3fb414447f32879564b550f75af",
+    "policy_port/binding.py": "e774df1ce29ee016788168cc6e3dfccecbb71585b86f7244e17703c916273579"
+  },
+  "repair": {
+    "hostFeedback": {
+      "passed": false,
+      "tests": 0,
+      "boundaryErrors": [
+        "New implementation files must stay inside policy_port."
+      ]
+    },
+    "action": "Moved report.json into policy_port/report.json and corrected addedFiles/evidence metadata. Existing adapter/source instrumentation and frozen rules/binding remain unchanged.",
+    "hostChecksRerun": false,
+    "developmentSuiteRerun": true
+  }
+}

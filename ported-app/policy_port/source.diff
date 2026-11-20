@@ -1,0 +1,52 @@
+--- original/agent.py
++++ candidate/agent.py
+@@ -20,6 +20,7 @@
+ import ledger
+ import llm
+ import tracelog
++from policy_port.adapter import tool_boundary, model_boundary, message_observer
+ 
+ PORT = int(os.environ.get("PORT", "9100"))
+ BASE = f"http://127.0.0.1:{PORT}"
+@@ -90,6 +91,7 @@
+     return reply
+ 
+ 
++@message_observer
+ async def ask_agent(me: str, task: str, name: str, text: str) -> str:
+     """Message another agent over A2A, tracing both directions and moving labels (rules 2-4)."""
+     target = ledger.AGENTS.get(name)
+@@ -111,6 +113,7 @@
+     return reply
+ 
+ 
++@tool_boundary
+ async def call_tool(session: ClientSession, me: str, task: str, name: str, args: dict,
+                     turn: int | None = None) -> dict:
+     """Run one MCP tool for agent `me`, tracing it and applying rules 1-3.
+@@ -142,6 +145,7 @@
+     return await call_tool(session, me, task, call.function.name, args, turn)
+ 
+ 
++@model_boundary
+ async def think(rec: dict, task: str, messages: list[dict], tools: list[dict] | None):
+     """One LLM call: charge its cost to the agent and trace the thought. Returns (msg, calls, seq)."""
+     msg, cost = await llm.chat(rec["model"], messages, tools)
+--- original/server.py
++++ candidate/server.py
+@@ -22,6 +22,7 @@
+ import ledger
+ import llm
+ import tracelog
++from policy_port.adapter import initialization
+ 
+ DATA = Path(__file__).parent / "data"
+ MODELS = [m.strip() for m in os.environ.get("MODELS", "ollama_chat/qwen3.5:4b").split(",") if m.strip()]
+@@ -202,6 +203,7 @@
+ 
+ # ---- Run lifecycle ----
+ 
++@initialization
+ def setup(task: str, budget_usd: float, ceo_model: str, trace_path: Path | None) -> None:
+     """Fresh run: forget old agents, start the trace and hire the CEO with the whole budget."""
+     llm.check_priced(MODELS + [ceo_model])

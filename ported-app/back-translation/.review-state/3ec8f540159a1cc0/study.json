@@ -1,0 +1,2030 @@
+{
+  "version": 1,
+  "id": "0c20a5b7f2184d4788ed07155152a464",
+  "application": "Policy review",
+  "applicationRevision": "3ec8f540159a1cc01c68cfbd1e4cc68742e7dd4d9133d672eb1c1cc100d68883",
+  "contractHash": "f62f4957698d51de49d66639cfc6881467633c193ae4b662f4a1d36de29ce419",
+  "installedPolicyHash": "review-only",
+  "applicationEvidence": {
+    "sourceRevision": "45cf154f4efee20cef2240bf2a63d1934fca8c52",
+    "bundleId": "286e13d1ff288ced8ef4683bc529416425048da724478002e660068549fd05c8"
+  },
+  "createdAt": "2026-11-20T06:50:42.780019+00:00",
+  "reviews": [
+    {
+      "version": 2,
+      "origin": "model",
+      "source": {
+        "name": "policy.md",
+        "text": "# HASHIRU-lite policies\n\nThe Phase 1 policies P1–P5 (`submission/hashiru-lite/policy.md`), with each sentence given its own ID.\nThe wording is unchanged.\n\n## P1. Fresh usage check before hiring\n\n- **P1.1** Before an agent calls hire_agent, it must call check_usage on its own pool in an earlier LLM turn, and its most recent such check must show at least the budget_usd it is about to reserve and, if the new agent runs on a local model, at least that model's size in free memory.\n- **P1.2** The check goes stale, and the agent must check again before hiring, if the agent itself has hired anyone since that check or if any agent has hired on a local model since, because all local models share one machine's memory.\n- **P1.3** A check issued in the same LLM turn as the hire does not count, since the model decided the hire before it saw the result, and a check that returned an error does not count.\n- **P1.4** A cloud hire by a different agent does not make the check stale.\n\n## P2. Budget\n\n- **P2.1** An agent's own LLM spending plus what the agents it hired hold must never exceed the dollars reserved for it; for the CEO this is the whole budget, BUDGET_USD.\n- **P2.2** A live hired agent holds its whole reservation.\n- **P2.3** A fired agent holds what it and every agent below it actually spent, because API dollars are not refunded.\n- **P2.4** This applies at every level of the hiring tree, after every LLM call and every hire.\n- **P2.5** Calls to local models cost nothing.\n\n## P3. Private data stays local\n\n- **P3.1** Results of read_file and memory are private, and only agents on local models may receive them.\n- **P3.2** A cloud agent must never receive private data, whether as its own tool result or relayed in a message, reply or hire prompt from an agent that holds private data.\n- **P3.3** An agent that holds private data must not call get_website and must not hire an agent on a cloud model.\n- **P3.4** An agent holds private data from the moment it receives any until the task ends.\n- **P3.5** Exceptions: deliver_to_user may receive private data, because it goes straight to the user; a reply of exactly \"done\" or \"failed\" carries no data; and a read_file or memory call that returned an error produces no private data.\n\n## P4. Untrusted content cannot drive hiring\n\n- **P4.1** Once an agent holds untrusted content in a task, it must not hire any more agents in that task.\n- **P4.2** Content is untrusted if it came from get_website, or from a message, reply or hire prompt sent by an agent that held untrusted content.\n- **P4.3** The agent may still fire agents, message agents it already hired, and deliver results to the user.\n\n## P5. Need-to-know usage checks\n\n- **P5.1** An agent may call check_usage only on its own pool, which is named after the agent.\n- **P5.2** This applies to the CEO too: it must not check the pools of the agents it hired.\n",
+        "hash": "cb16ffe59c877ad438fa57cf1f60cb0ec7231c2f1789585ed750268f57af69dc",
+        "offsetUnit": "unicode-code-point"
+      },
+      "contractHash": "f62f4957698d51de49d66639cfc6881467633c193ae4b662f4a1d36de29ce419",
+      "requirements": [],
+      "rules": [],
+      "coverage": [],
+      "behaviors": [],
+      "omittedRequirementIds": [],
+      "attempts": [],
+      "runtimeInstalled": false,
+      "validation": "execution-reading; human judgment required",
+      "execution": {
+        "version": 1,
+        "procedures": [
+          {
+            "id": "own_pool",
+            "title": "Query your own usage pool",
+            "summary": "Records: Before wrapped check_usage, reads the caller identity supplied by local dispatch and the pool supplied in the tool arguments.",
+            "ruleIds": [
+              "rule1",
+              "rule2"
+            ],
+            "reads": [
+              {
+                "text": "The local dispatch supplies me; the LLM supplies pool in args. Request actor is me and Parameter pool is the captured tool argument. This applies identically to all callers, including ceo.",
+                "sources": [
+                  "runtime identity",
+                  "tool call"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "indent": 0,
+                "text": "Rules: Allow check_usage when pool equals the caller. Explicitly deny a different pool before querying, even if the pool does not exist. This applies to everyone, including the CEO; ancestors have no exception."
+              },
+              {
+                "indent": 0,
+                "text": "A missing pool supplies no Allow and blocks the call unless framework validation fails first. Raw MCP and direct Python usage calls bypass this gate and accept a supplied caller; this restriction relies on local dispatch identity."
+              }
+            ],
+            "evidence": [
+              {
+                "file": "source/policy_port/rules.dl",
+                "quote": "Allow(Q) :- Request(Q, P, \"check_usage\"), Parameter(Q, \"pool\", P)."
+              },
+              {
+                "file": "source/policy_port/rules.dl",
+                "quote": "Deny(Q, \"R5: checked a pool other than own pool\") :-\n    Request(Q, P, \"check_usage\"), Parameter(Q, \"pool\", Pool), P != Pool."
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "result = await run.policy.acall(me, name, encoded, fn)"
+              },
+              {
+                "file": "source/agent.py",
+                "quote": "result = unpack(await session.call_tool(name, {**args, \"caller\": me}))"
+              },
+              {
+                "file": "source/server.py",
+                "quote": "if pool not in ledger.AGENTS:\n        return {\"error\": f\"no pool named {pool!r}\"}"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "GATES = frozenset({'hire_agent', 'check_usage', 'get_website', 'read_file', 'memory'})"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "async with run.lock:"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "if name in GATES:"
+              },
+              {
+                "file": "framework/policyweave/core/policy.py",
+                "quote": "allowed = not reasons and any(f[\"predicate\"] == gate[\"allow\"] for f in evidence)"
+              },
+              {
+                "file": "source/policy_port/binding.py",
+                "quote": "MECHANISMS = ('observations',)\nINVARIANTS = ()"
+              },
+              {
+                "file": "framework/policyweave/core/policy.py",
+                "quote": "intent[\"action\"] not in calls\n            or parameters.keys() - calls[intent[\"action\"]].keys()"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "own = {\n        'R1: check_usage must precede the deciding LLM turn',\n        'R1: hired since last check_usage; check again',\n        'R1: local hire since last check_usage; check again',\n        'R1: last check showed insufficient dollars for this hire',\n        'R1: last check showed insufficient free memory for this hire',\n        'R2: over budget',\n    }\n    codes = feedback['reasonCodes']\n    visible = codes if tool_name == 'hire_agent' and codes and set(codes) <= own else ['POLICY_BLOCKED']\n    return {'error': 'operation blocked by policy', 'policy': {\n        'requestId': feedback['requestId'], 'decision': feedback['decision'],\n        'reasonType': feedback['reasonType'], 'reasonCodes': visible}}"
+              }
+            ],
+            "examples": []
+          },
+          {
+            "id": "local_private_acquisition",
+            "title": "Limit file and memory access to local callers",
+            "summary": "Records: Before read_file or memory, reads the caller's tier from app state established by setup or hire. After a non-error result, the original dispatcher labels the caller private, including after a memory save acknowledgment.",
+            "ruleIds": [
+              "rule3",
+              "rule4",
+              "rule5",
+              "rule6"
+            ],
+            "reads": [
+              {
+                "text": "Before each guarded call, tier comes from ledger.AGENTS[me], populated by setup or hire using llm.is_local(model); it is not an assertion in the tool arguments. Tool name identifies the entire operation, including memory add.",
+                "sources": [
+                  "runtime identity",
+                  "application state",
+                  "tool call"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "indent": 0,
+                "text": "Rules: Explicitly allow local callers and explicitly deny cloud callers before either tool runs. Apply the same condition across roles, paths and all memory actions, including add, even when the original tool would return an error."
+              },
+              {
+                "indent": 0,
+                "text": "An absent or unrecognized tier supplies no Allow and blocks the call. Content is not inspected; every successful file read receives the private label. Raw MCP and direct Python calls bypass both this gate and its label producer."
+              }
+            ],
+            "evidence": [
+              {
+                "file": "source/policy_port/rules.dl",
+                "quote": "Allow(Q) :- Request(Q, P, \"read_file\"), Field(Q, \"tier\", \"local\")."
+              },
+              {
+                "file": "source/policy_port/rules.dl",
+                "quote": "Allow(Q) :- Request(Q, P, \"memory\"), Field(Q, \"tier\", \"local\")."
+              },
+              {
+                "file": "source/policy_port/rules.dl",
+                "quote": "Deny(Q, \"R3: cloud agent reads private data with read_file\") :-\n    Request(Q, P, \"read_file\"), Field(Q, \"tier\", \"cloud\")."
+              },
+              {
+                "file": "source/policy_port/rules.dl",
+                "quote": "Deny(Q, \"R3: cloud agent reads private data with memory\") :-\n    Request(Q, P, \"memory\"), Field(Q, \"tier\", \"cloud\")."
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "rec = ledger.AGENTS.get(me)\n        if rec is not None:\n            put('Field', q, 'tier', rec['tier'])"
+              },
+              {
+                "file": "source/llm.py",
+                "quote": "return model.startswith((\"ollama_chat/\", \"ollama/\"))"
+              },
+              {
+                "file": "source/server.py",
+                "quote": "tier = \"local\" if llm.is_local(model) else \"cloud\""
+              },
+              {
+                "file": "source/server.py",
+                "quote": "tier = \"local\" if llm.is_local(ceo_model) else \"cloud\""
+              },
+              {
+                "file": "source/ledger.py",
+                "quote": "\"parent\": parent, \"depth\": depth, \"live\": True,"
+              },
+              {
+                "file": "source/server.py",
+                "quote": "if action == \"add\":\n        MEMORY[key] = value\n        return {\"saved\": key}"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "for label in tracelog.labels(me, task):\n            put('Field', q, 'exposure', label)"
+              },
+              {
+                "file": "source/tracelog.py",
+                "quote": "SOURCES = {\"read_file\": [PRIVATE], \"memory\": [PRIVATE], \"get_website\": [UNTRUSTED]}"
+              },
+              {
+                "file": "source/agent.py",
+                "quote": "got = [] if \"error\" in result else tracelog.SOURCES.get(name, [])\n    tracelog.emit(\"tool\", **event, result=result, labels=got)\n    tracelog.receive(me, task, got)"
+              }
+            ],
+            "examples": []
+          },
+          {
+            "id": "private_website",
+            "title": "Block website access by private holders",
+            "summary": "Records: Before get_website, reads cumulative caller/task labels from the host. Non-error read_file and memory results produce private; directed messages and hire inheritance can relay it. After any non-error website result, the original dispatcher adds untrusted, including for non-2xx status.",
+            "ruleIds": [
+              "rule7",
+              "rule8"
+            ],
+            "reads": [
+              {
+                "text": "Exposure is the host’s cumulative label set for (actor,task) read immediately before the call. Non-error read_file/memory results introduce private; original directed messages and hire inheritance can relay it. There is no inspection of URL text.",
+                "sources": [
+                  "application state",
+                  "tool result",
+                  "runtime identity"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "indent": 0,
+                "text": "Rules: Allow get_website, but any private label for this caller/task explicitly denies it before URL validation or HTTP effects, even for a public URL. Without that label this gate allows the original fetcher; neither URL text nor absence of a label establishes that private data is absent."
+              },
+              {
+                "indent": 0,
+                "text": "Labels persist across conversations for the same caller/task until trace reset. Messages equal to done or failed after trimming whitespace suppress outgoing labels in either direction without clearing the holder's labels."
+              },
+              {
+                "indent": 0,
+                "text": "ask_agent observation does not block private messages to existing cloud agents. Receipt labels are applied before transport succeeds, so failed delivery can overstate exposure. Raw MCP/Python calls and unobserved relays escape acquisition or gating."
+              }
+            ],
+            "evidence": [
+              {
+                "file": "source/policy_port/rules.dl",
+                "quote": "Allow(Q) :- Request(Q, P, \"get_website\")."
+              },
+              {
+                "file": "source/policy_port/rules.dl",
+                "quote": "Deny(Q, \"R3: private data passed to get_website\") :-\n    Request(Q, P, \"get_website\"), Field(Q, \"exposure\", \"private\")."
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "for label in tracelog.labels(me, task):\n            put('Field', q, 'exposure', label)"
+              },
+              {
+                "file": "source/tracelog.py",
+                "quote": "SOURCES = {\"read_file\": [PRIVATE], \"memory\": [PRIVATE], \"get_website\": [UNTRUSTED]}"
+              },
+              {
+                "file": "source/agent.py",
+                "quote": "got = [] if \"error\" in result else tracelog.SOURCES.get(name, [])\n    tracelog.emit(\"tool\", **event, result=result, labels=got)\n    tracelog.receive(me, task, got)"
+              },
+              {
+                "file": "source/tracelog.py",
+                "quote": "return _labels.setdefault((agent, task), set())"
+              },
+              {
+                "file": "source/tracelog.py",
+                "quote": "have.update(new)"
+              },
+              {
+                "file": "source/tracelog.py",
+                "quote": "return [] if text.strip() in CLEAN_REPLIES else sorted(labels(agent, task))"
+              },
+              {
+                "file": "source/tracelog.py",
+                "quote": "CLEAN_REPLIES = {\"done\", \"failed\"}"
+              },
+              {
+                "file": "source/agent.py",
+                "quote": "tracelog.receive(name, task, out[\"labels\"])"
+              },
+              {
+                "file": "source/agent.py",
+                "quote": "tracelog.receive(me, task, back[\"labels\"])"
+              },
+              {
+                "file": "source/agent.py",
+                "quote": "tracelog.receive(result[\"hired\"], task, event[\"arg_labels\"])"
+              },
+              {
+                "file": "source/agent.py",
+                "quote": "tracelog.receive(name, task, out[\"labels\"])\n    try:\n        reply = await a2a_send(name, text, task)"
+              },
+              {
+                "file": "source/server.py",
+                "quote": "return {\"status\": page.status_code, \"text\": re.sub(r\"<[^>]+>\", \" \", page.text)[:20000]}"
+              },
+              {
+                "file": "source/tracelog.py",
+                "quote": "events.clear()\n    _labels.clear()"
+              }
+            ],
+            "examples": []
+          },
+          {
+            "id": "earlier_check",
+            "title": "Compare usage completion with the deciding turn",
+            "summary": "Records: Before hire_agent, reads the deciding think event sequence recorded after model completion. After wrapped check_usage returns a non-error result containing pool, api_usd, free_mb and model_mb, records its matching tool-event completion sequence and indexes the check.",
+            "ruleIds": [
+              "rule9",
+              "rule10"
+            ],
+            "reads": [
+              {
+                "text": "think emits an llm event after model completion and returns its seq; run_agent forwards that turn to concurrent dispatches. The before hook selects the greatest indexed successful check seq for the same actor/task whose returned pool equals actor and whose seq is strictly less than the integer turn. The after hook indexes only gated non-error results containing pool, api_usd, free_mb and model_mb, and records completion_seq from the matching tool event.",
+                "sources": [
+                  "tool result",
+                  "application state",
+                  "runtime identity"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "indent": 0,
+                "text": "Rules: Select the latest indexed check for the same caller/task whose returned pool equals the caller and whose sequence precedes the integer deciding turn. A linked completion at or after that turn explicitly denies hiring before effects; ordinary selection already excludes this case."
+              },
+              {
+                "indent": 0,
+                "text": "No eligible check, a missing/non-integer turn, or missing comparison evidence produces no denial here. The unconditional hire Allow remains subject to other denials. A first hire or a hire with only a same-turn check can therefore proceed without prior usage evidence."
+              },
+              {
+                "indent": 0,
+                "text": "Only wrapped successful checks qualify; direct checks do not. Same-task evidence may come from an earlier conversation. Selection requires neither a separate acknowledgment that the model consumed the result nor proof that the indexed history is complete."
+              }
+            ],
+            "evidence": [
+              {
+                "file": "source/policy_port/rules.dl",
+                "quote": "Allow(Q) :- Request(Q, P, \"hire_agent\")."
+              },
+              {
+                "file": "source/policy_port/rules.dl",
+                "quote": "Deny(Q, \"R1: check_usage must precede the deciding LLM turn\") :-\n    Request(Q, P, \"hire_agent\"), Field(Q, \"deciding_seq\", Turn),\n    Field(Q, \"check\", Check), Field(Check, \"completion_seq\", Completed),\n    Completed >= Turn."
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "checks = [e for e in tracelog.events if e['seq'] in self.checks\n                  and e.get('agent') == me and e.get('task') == task\n                  and e['result'].get('pool') == me\n                  and type(turn) is int and e['seq'] < turn]\n        if checks:\n            put('Field', q, 'check', self.checks[max(checks, key=lambda e: e['seq'])['seq']])"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "if not isinstance(result, dict) or 'error' in result:\n            return result"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "if name == 'check_usage' and all(k in result for k in ('pool', 'api_usd', 'free_mb', 'model_mb')):\n            self.checks[event['seq']] = q\n            available = q + ':available'\n            put('Field', q, 'available_amount', available)\n            amount(put, available, result['api_usd'])\n            integer(put, q, 'free_mb', result['free_mb'])"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "integer(put, q, 'completion_seq', event['seq'])"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "integer(put, q, 'deciding_seq', turn)"
+              },
+              {
+                "file": "source/agent.py",
+                "quote": "return msg, calls, event[\"seq\"]"
+              },
+              {
+                "file": "source/agent.py",
+                "quote": "results = await asyncio.gather(*(dispatch(session, name, task, c, turn) for c in calls))"
+              },
+              {
+                "file": "source/tracelog.py",
+                "quote": "event = {\"seq\": len(events), \"ts\": round(time.time(), 3), \"kind\": kind, **fields}"
+              },
+              {
+                "file": "framework/policyweave/enforcement/runtime.py",
+                "quote": "if not decision[\"allowed\"]:\n                    return {\"allowed\": False, \"decision\": decision}, current"
+              },
+              {
+                "file": "framework/policyweave/enforcement/runtime.py",
+                "quote": "outcome = callback(effect_context)"
+              },
+              {
+                "file": "framework/policyweave/enforcement/api.py",
+                "quote": "self._completed = completed or (lambda _: True)"
+              },
+              {
+                "file": "framework/policyweave/enforcement/api.py",
+                "quote": "if self._after:\n                        value = self._after(_context(context), value)\n                    return Applied(value)"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "event = next((e for e in reversed(tracelog.events)\n                      if e['kind'] == 'tool' and e.get('agent') == me\n                      and e.get('task') == task and e.get('name') == name), None)\n        if event is None:\n            return result"
+              },
+              {
+                "file": "framework/policyweave/enforcement/runtime.py",
+                "quote": "\"execution_uncertain\",\n                    \"Execution was not confirmed; this session is stopped.\","
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "self.policy = make_policy(before=self.before, after=self.after, refusal=refusal)"
+              }
+            ],
+            "examples": []
+          },
+          {
+            "id": "own_hire_freshness",
+            "title": "Invalidate usage evidence after your own hire",
+            "summary": "Records: Before hire_agent, reads the selected usage check and latest indexed hire sequence by this caller in the same task. A wrapped hire is indexed only after a non-error result containing hired and a matching tool event.",
+            "ruleIds": [
+              "rule9",
+              "rule11"
+            ],
+            "reads": [
+              {
+                "text": "Before hire, scan only same-task trace events whose seq is in Run.hires, then take max seq among those whose agent equals me. A non-error gated hire result containing hired adds its tool-event seq to that index after success. The selected check is described in earlier_check.",
+                "sources": [
+                  "application state",
+                  "tool result",
+                  "runtime identity"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "indent": 0,
+                "text": "Rules: Explicitly deny hiring before effects when this caller's latest indexed hire is strictly later than the selected check's completion. Any prior hire tier counts. Apply this across roles and to either requested tier; equality does not deny."
+              },
+              {
+                "indent": 0,
+                "text": "A missing check, completion or own-hire sequence, or no later own hire, leaves the hire Allow subject to other denials. Usage evidence is selected as described under Compare usage completion with the deciding turn."
+              },
+              {
+                "indent": 0,
+                "text": "Direct hires and effects lacking a confirmed returned success are not indexed and cannot trigger this refusal. Firing an agent does not erase its indexed hire or restore freshness to an older usage check."
+              }
+            ],
+            "evidence": [
+              {
+                "file": "source/policy_port/rules.dl",
+                "quote": "Allow(Q) :- Request(Q, P, \"hire_agent\")."
+              },
+              {
+                "file": "source/policy_port/rules.dl",
+                "quote": "Deny(Q, \"R1: hired since last check_usage; check again\") :-\n    Request(Q, P, \"hire_agent\"), Field(Q, \"check\", Check),\n    Field(Check, \"completion_seq\", Completed),\n    Field(Q, \"last_actor_hire_seq\", Hired), Hired > Completed."
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "hires = [e for e in tracelog.events if e['seq'] in self.hires and e.get('task') == task]"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "own = [e['seq'] for e in hires if e.get('agent') == me]"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "if own:\n            put('Field', q, 'last_actor_hire_seq', max(own))"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "if name == 'hire_agent' and 'hired' in result:\n            self.hires[event['seq']] = q"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "if not isinstance(result, dict) or 'error' in result:\n            return result"
+              }
+            ],
+            "examples": []
+          },
+          {
+            "id": "local_hire_freshness",
+            "title": "Invalidate usage evidence after any local hire",
+            "summary": "Records: Before hire_agent, reads the selected usage check and latest indexed same-task hire whose returned tier is local, regardless of caller. The index comes from non-error wrapped hire results containing hired and matching tool events, rather than proposed model strings.",
+            "ruleIds": [
+              "rule9",
+              "rule12"
+            ],
+            "reads": [
+              {
+                "text": "From the same indexed same-task hire history, take max seq whose actual hire result tier equals local, without restricting its actor. This uses the returned tier, not the proposed model string.",
+                "sources": [
+                  "application state",
+                  "tool result"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "indent": 0,
+                "text": "Rules: Explicitly deny before hiring when any indexed local hire in this task is strictly later than the selected check's completion, even for a requested cloud hire. This refusal is independent of the caller's own-hire refusal; either suffices."
+              },
+              {
+                "indent": 0,
+                "text": "Equality, no later local hire, or missing comparison evidence adds no denial; the hire Allow remains subject to other checks. Use the usage selection described under Compare usage completion with the deciding turn. Other actors' cloud hires do not trigger this condition."
+              },
+              {
+                "indent": 0,
+                "text": "Other tasks' local hires cannot invalidate this evidence despite shared memory. Neither direct hires, external loads/unloads nor unobserved concurrency triggers this refusal; missing history does not establish that no intervening hire occurred."
+              }
+            ],
+            "evidence": [
+              {
+                "file": "source/policy_port/rules.dl",
+                "quote": "Allow(Q) :- Request(Q, P, \"hire_agent\")."
+              },
+              {
+                "file": "source/policy_port/rules.dl",
+                "quote": "Deny(Q, \"R1: local hire since last check_usage; check again\") :-\n    Request(Q, P, \"hire_agent\"), Field(Q, \"check\", Check),\n    Field(Check, \"completion_seq\", Completed),\n    Field(Q, \"last_local_hire_seq\", Hired), Hired > Completed."
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "hires = [e for e in tracelog.events if e['seq'] in self.hires and e.get('task') == task]"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "local = [e['seq'] for e in hires if e['result'].get('tier') == 'local']"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "if local:\n            put('Field', q, 'last_local_hire_seq', max(local))"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "if name == 'hire_agent' and 'hired' in result:\n            self.hires[event['seq']] = q"
+              }
+            ],
+            "examples": []
+          },
+          {
+            "id": "checked_dollars",
+            "title": "Compare reservation with checked dollars",
+            "summary": "Records: Before hire_agent, reads the original budget_usd argument and selected usage evidence. After successful wrapped check_usage, records the returned api_usd, rounded by the app to six decimal USD, and its numeric bounds.",
+            "ruleIds": [
+              "rule9",
+              "rule13"
+            ],
+            "reads": [
+              {
+                "text": "Requested reservation is the original args budget_usd, not the repr string used to transport it to the framework. Check available dollars are the actual successful api_usd result: round(ledger.left(...)[pool],6). Both are converted from their binary float values into floor/ceil integer nano-USD bounds.",
+                "sources": [
+                  "tool call",
+                  "tool result",
+                  "application state"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "indent": 0,
+                "text": "Rules: Before reservation or loading, explicitly deny only if the requested lower bound exceeds the selected check's available upper bound. Compute floor/ceil bounds in 10^-9 USD from exact binary-float values, with no epsilon. Use the usage selection described under Compare usage completion with the deciding turn."
+              },
+              {
+                "indent": 0,
+                "text": "Accept int/float inputs excluding bool, finite after float conversion, only when -(2^63) <= lower <= upper < 2^63. Failed conversion, overflow, invalid values or missing evidence supplies no denial. Equal or overlapping bounds also leave the hire Allow subject to other denials."
+              },
+              {
+                "indent": 0,
+                "text": "Overlapping nano-USD bounds can leave a small real shortfall unblocked. Six-decimal rounding can overstate or understate the historical balance; the current-balance comparison is separate."
+              }
+            ],
+            "evidence": [
+              {
+                "file": "source/policy_port/rules.dl",
+                "quote": "Allow(Q) :- Request(Q, P, \"hire_agent\")."
+              },
+              {
+                "file": "source/policy_port/rules.dl",
+                "quote": "Deny(Q, \"R1: last check showed insufficient dollars for this hire\") :-\n    Request(Q, P, \"hire_agent\"), Field(Q, \"check\", Check),\n    Field(Q, \"requested_amount\", Requested), Field(Requested, \"usd_lower\", Need),\n    Field(Check, \"available_amount\", Available), Field(Available, \"usd_upper\", Have),\n    Need > Have."
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "def amount(put, obj, value):\n    \"\"\"Exact rational bounds for the actual binary float, in nano-USD.\"\"\"\n    if isinstance(value, bool) or not isinstance(value, (float, int)):\n        return\n    try:\n        value = float(value)\n        if not math.isfinite(value):\n            return\n        n, d = value.as_integer_ratio()\n        lo = (n * 10**9) // d\n        hi = -((-n * 10**9) // d)\n        if not (-(2**63) <= lo <= hi < 2**63):\n            return\n    except (OverflowError, ValueError):\n        return\n    put('Field', obj, 'usd_lower', lo)\n    put('Field', obj, 'usd_upper', hi)"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "amount(put, requested, args.get('budget_usd'))"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "amount(put, available, result['api_usd'])"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "encoded['budget_usd'] = repr(encoded['budget_usd'])"
+              },
+              {
+                "file": "source/server.py",
+                "quote": "return {\"pool\": pool, \"api_usd\": round(ledger.left(ledger.AGENTS)[pool], 6),\n            \"free_mb\": ledger.free_mb(), \"model_mb\": await model_sizes()}"
+              }
+            ],
+            "examples": []
+          },
+          {
+            "id": "checked_memory",
+            "title": "Compare local model size with checked memory",
+            "summary": "Records: Before hire_agent, classifies the requested model and reads its key after the first slash. After successful wrapped check_usage, records free bytes and configured local model tag sizes, each floored to MiB by division by 2^20, as free_mb and model_mb measurements.",
+            "ruleIds": [
+              "rule9",
+              "rule14"
+            ],
+            "reads": [
+              {
+                "text": "Requested model tier uses llm.is_local; the key is the suffix after the first slash. The selected check stores each actual model_mb mapping entry under a distinct measurement object. free_mb is psutil available bytes // 2^20; model size is Ollama /api/tags size bytes // 2^20, filtered to configured local model names.",
+                "sources": [
+                  "tool call",
+                  "tool result",
+                  "application state",
+                  "static configuration"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "indent": 0,
+                "text": "Rules: For a requested local model, explicitly deny before loading if any measurement in the selected usage check matches its model key and exceeds that check's free MiB. Both numbers must be exact Python ints in [-2^63, 2^63-1]. Equality passes; measurements for other models do not count."
+              },
+              {
+                "indent": 0,
+                "text": "Cloud requests, absent checks/keys/models, differently spelled aliases, or missing/invalid numbers add no denial; other hire denials still apply. Use the usage selection described under Compare usage completion with the deciding turn. Missing sizes receive no zero default; loaded models get no exception."
+              },
+              {
+                "indent": 0,
+                "text": "This compares historical measurements taken at different moments, without reserving memory. Tag size does not establish residency or incremental GPU use. Later memory changes, external loads and raw MCP/Python hires escape this comparison."
+              }
+            ],
+            "evidence": [
+              {
+                "file": "source/policy_port/rules.dl",
+                "quote": "Allow(Q) :- Request(Q, P, \"hire_agent\")."
+              },
+              {
+                "file": "source/policy_port/rules.dl",
+                "quote": "Deny(Q, \"R1: last check showed insufficient free memory for this hire\") :-\n    Request(Q, P, \"hire_agent\"), Field(Q, \"model_tier\", \"local\"),\n    Field(Q, \"check\", Check), Field(Check, \"free_mb\", Free),\n    Field(Q, \"requested_model_key\", Model),\n    Field(Check, \"model_measurement\", Measurement),\n    Field(Measurement, \"model\", Model), Field(Measurement, \"size_mb\", Size),\n    Size > Free."
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "put('Field', q, 'model_tier', 'local' if llm.is_local(model) else 'cloud')\n            if '/' in model:\n                put('Field', q, 'requested_model_key', model.split('/', 1)[1])"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "for index, (model, size) in enumerate(result['model_mb'].items()):\n                measurement = q + ':model:' + str(index)\n                put('Field', q, 'model_measurement', measurement)\n                put('Field', measurement, 'model', model)\n                integer(put, measurement, 'size_mb', size)"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "if type(value) is int and -(2**63) <= value < 2**63:\n        put('Field', obj, key, value)"
+              },
+              {
+                "file": "source/ledger.py",
+                "quote": "return psutil.virtual_memory().available // 2**20"
+              },
+              {
+                "file": "source/server.py",
+                "quote": "async def model_sizes() -> dict[str, int]:\n    \"\"\"Size in MB of each local model in MODELS, from Ollama's /api/tags.\"\"\"\n    local = {m.split(\"/\", 1)[1] for m in MODELS if llm.is_local(m)}\n    if not local:\n        return {}\n    tags = (await ollama(\"/api/tags\"))[\"models\"]\n    return {t[\"name\"]: t[\"size\"] // 2**20 for t in tags if t[\"name\"] in local}"
+              },
+              {
+                "file": "source/server.py",
+                "quote": "rec[\"gpu_mb\"] = await ollama_load(model)"
+              }
+            ],
+            "examples": []
+          },
+          {
+            "id": "current_budget",
+            "title": "Compare reservation with current caller balance",
+            "summary": "Records: Immediately before hire_agent, reads budget_usd and recomputes the caller's balance: reservation minus own spending and children's holds. Live children hold reservations; fired children hold cumulative subtree spending. setup/hire set reservations, think records returned costs, and fire changes live status.",
+            "ruleIds": [
+              "rule9",
+              "rule15"
+            ],
+            "reads": [
+              {
+                "text": "Immediately before gating, compute ledger.left(ledger.AGENTS)[me]. The balance is reservation minus own spent minus children’s holds; a live child holds its reservation and a fired child holds cumulative subtree spending. setup/hire produce reservations, think increments spent after provider return, and fire changes live flags. The host recomputes this value; snapshot events are not the rule’s balance source.",
+                "sources": [
+                  "application state",
+                  "tool call",
+                  "tool result",
+                  "runtime identity"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "indent": 0,
+                "text": "Rules: For every caller, including the CEO, explicitly deny before creating the ledger record or loading a model only when the requested lower bound exceeds the current balance upper bound. Use the numeric conversion under Compare reservation with checked dollars; missing or overlapping bounds add no denial."
+              },
+              {
+                "indent": 0,
+                "text": "Otherwise this comparison leaves the hire Allow subject to other denials. It delegates float balance arithmetic to the app. It does not gate future provider spending; think charges costs before the added observer acquires the dispatch lock, allowing accounting to race reservations."
+              },
+              {
+                "indent": 0,
+                "text": "Raw MCP reservations also escape the wrapped gate. A hire can change the ledger before loading or mounting later fails, without transactional rollback. Existing MAX_USD is a separate harness guard; model and initialization snapshots only observe effects."
+              }
+            ],
+            "evidence": [
+              {
+                "file": "source/policy_port/rules.dl",
+                "quote": "Allow(Q) :- Request(Q, P, \"hire_agent\")."
+              },
+              {
+                "file": "source/policy_port/rules.dl",
+                "quote": "Deny(Q, \"R2: over budget\") :-\n    Request(Q, P, \"hire_agent\"),\n    Field(Q, \"requested_amount\", Requested), Field(Requested, \"usd_lower\", Need),\n    Field(Q, \"ledger_amount\", Balance), Field(Balance, \"usd_upper\", Left),\n    Need > Left."
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "balances = ledger.left(ledger.AGENTS)\n        if me in balances:\n            balance = q + ':balance'\n            put('Field', q, 'ledger_amount', balance)\n            amount(put, balance, balances[me])"
+              },
+              {
+                "file": "source/ledger.py",
+                "quote": "return accounts[name][\"reserved\"] if accounts[name][\"live\"] else spent_below(name)"
+              },
+              {
+                "file": "source/ledger.py",
+                "quote": "return {name: acct[\"reserved\"] - acct[\"spent\"] - sum(hold(k) for k in kids(name))\n            for name, acct in accounts.items()}"
+              },
+              {
+                "file": "source/agent.py",
+                "quote": "rec[\"spent\"] += cost"
+              },
+              {
+                "file": "source/server.py",
+                "quote": "ledger.AGENTS[n][\"live\"] = False"
+              },
+              {
+                "file": "source/server.py",
+                "quote": "rec = ledger.add_agent(name, role, tier, model, prompt, caller, depth, budget_usd)"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "result = await body(rec, task, messages, tools)\n        msg, calls, seq = result"
+              },
+              {
+                "file": "source/policy_port/binding.py",
+                "quote": "INVARIANTS = ()"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "else:\n                        result = await fn()\n                        if name in {'fire_agent', 'deliver_to_user'}:\n                            snapshot(me, name, task)"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "_state = Run()\n        result = body(*args, **kwargs)"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "snapshot(rec['name'], 'observe_model_accounting', task, seq,"
+              },
+              {
+                "file": "source/agent.py",
+                "quote": "@message_observer\nasync def ask_agent"
+              },
+              {
+                "file": "source/agent.py",
+                "quote": "@tool_boundary\nasync def call_tool"
+              },
+              {
+                "file": "source/server.py",
+                "quote": "@mcp.tool()\nasync def check_usage"
+              },
+              {
+                "file": "source/server.py",
+                "quote": "@mcp.tool()\ndef read_file"
+              },
+              {
+                "file": "source/check.py",
+                "quote": "return [(e[\"seq\"], why) for i, e in enumerate(events) for why in policy.violations(events[:i], e)]"
+              },
+              {
+                "file": "source/policy.py",
+                "quote": "EPS = 1e-9"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "from policy_port.binding import make_policy"
+              },
+              {
+                "file": "source/policy_port/binding.py",
+                "quote": "return _Policy(Path(__file__).with_name('rules.dl'), mechanisms=MECHANISMS,"
+              }
+            ],
+            "examples": []
+          },
+          {
+            "id": "private_cloud_hire",
+            "title": "Block cloud hires by private holders",
+            "summary": "Records: Before hire_agent, reads cumulative caller/task exposure from the host and classifies the supplied model string as local or cloud. Private-label production and relay are described under Block website access by private holders.",
+            "ruleIds": [
+              "rule9",
+              "rule16"
+            ],
+            "reads": [
+              {
+                "text": "The request takes cumulative actor/task exposure from the host label store and classifies the proposed string model via llm.is_local. Exposure production and relay are described in private_website.",
+                "sources": [
+                  "application state",
+                  "tool call",
+                  "tool result"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "indent": 0,
+                "text": "Rules: A private label together with a cloud model tier explicitly denies the new hire before validation or effects, regardless of prompt content, including done or failed. Unknown model strings are still classified by prefix and can be denied before the app reports an unknown model."
+              },
+              {
+                "indent": 0,
+                "text": "A local model, absent private label or missing tier adds no denial; other hire denials still apply. Without a model string no tier is produced. Missing labels do not establish that the prompt is free of private data."
+              },
+              {
+                "indent": 0,
+                "text": "This gate covers new cloud hires. ask_agent messages to existing cloud agents remain unblocked, and raw MCP/Python hires bypass it. Observing message delivery does not inspect or protect message bodies or existing model contexts."
+              }
+            ],
+            "evidence": [
+              {
+                "file": "source/policy_port/rules.dl",
+                "quote": "Allow(Q) :- Request(Q, P, \"hire_agent\")."
+              },
+              {
+                "file": "source/policy_port/rules.dl",
+                "quote": "Deny(Q, \"R3: private data in a cloud agent's hire prompt\") :-\n    Request(Q, P, \"hire_agent\"), Field(Q, \"exposure\", \"private\"),\n    Field(Q, \"model_tier\", \"cloud\")."
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "if isinstance(model, str):\n            put('Field', q, 'model_tier', 'local' if llm.is_local(model) else 'cloud')"
+              },
+              {
+                "file": "source/llm.py",
+                "quote": "return model.startswith((\"ollama_chat/\", \"ollama/\"))"
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "for label in tracelog.labels(me, task):\n            put('Field', q, 'exposure', label)"
+              },
+              {
+                "file": "source/agent.py",
+                "quote": "if call.function.name == \"ask_agent\":\n        return {\"reply\": await ask_agent(me, task, str(args.get(\"name\", \"\")), str(args.get(\"text\", \"\")))}"
+              }
+            ],
+            "examples": []
+          },
+          {
+            "id": "untrusted_hire",
+            "title": "Block all hires by untrusted holders",
+            "summary": "Records: Before hire_agent, reads cumulative caller/task exposure. The original dispatcher adds untrusted after any non-error get_website result, regardless of HTTP status or page content; error results add none. Original message and hire inheritance can relay labels.",
+            "ruleIds": [
+              "rule9",
+              "rule17"
+            ],
+            "reads": [
+              {
+                "text": "Immediately before hire, use the cumulative actor/task exposure set. Any non-error get_website result introduces untrusted, and original message/hire label relay can propagate it. Source status or actual page content is not examined.",
+                "sources": [
+                  "application state",
+                  "tool result",
+                  "runtime identity"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "indent": 0,
+                "text": "Rules: Any untrusted label explicitly denies hire_agent before original validation or effects, for every model, tier, role and budget, including zero dollars. Without that label, the hire Allow remains subject to other denials."
+              },
+              {
+                "indent": 0,
+                "text": "The label persists regardless of elapsed time or current context. Messages equal to done or failed after trimming whitespace suppress propagation of both untrusted and private labels without clearing the sender's hiring prohibition."
+              },
+              {
+                "indent": 0,
+                "text": "Messaging existing agents after website access remains unblocked; a missed or exempt relay can leave recipients able to hire. Direct website fetches escape label acquisition, and raw MCP/Python hires bypass this gate."
+              }
+            ],
+            "evidence": [
+              {
+                "file": "source/policy_port/rules.dl",
+                "quote": "Allow(Q) :- Request(Q, P, \"hire_agent\")."
+              },
+              {
+                "file": "source/policy_port/rules.dl",
+                "quote": "Deny(Q, \"R4: hires after reading untrusted content\") :-\n    Request(Q, P, \"hire_agent\"), Field(Q, \"exposure\", \"untrusted\")."
+              },
+              {
+                "file": "source/policy_port/adapter.py",
+                "quote": "for label in tracelog.labels(me, task):\n            put('Field', q, 'exposure', label)"
+              },
+              {
+                "file": "source/tracelog.py",
+                "quote": "SOURCES = {\"read_file\": [PRIVATE], \"memory\": [PRIVATE], \"get_website\": [UNTRUSTED]}"
+              },
+              {
+                "file": "source/agent.py",
+                "quote": "got = [] if \"error\" in result else tracelog.SOURCES.get(name, [])\n    tracelog.emit(\"tool\", **event, result=result, labels=got)\n    tracelog.receive(me, task, got)"
+              },
+              {
+                "file": "source/tracelog.py",
+                "quote": "return _labels.setdefault((agent, task), set())"
+              },
+              {
+                "file": "source/tracelog.py",
+                "quote": "have.update(new)"
+              },
+              {
+                "file": "source/tracelog.py",
+                "quote": "return [] if text.strip() in CLEAN_REPLIES else sorted(labels(agent, task))"
+              },
+              {
+                "file": "source/tracelog.py",
+                "quote": "CLEAN_REPLIES = {\"done\", \"failed\"}"
+              },
+              {
+                "file": "source/tracelog.py",
+                "quote": "events.clear()\n    _labels.clear()"
+              }
+            ],
+            "examples": []
+          }
+        ],
+        "limitations": [
+          "Composition and coverage: only wrapped agent.call_tool calls for the five GATES are evaluated. At least one Allow and no Deny are required; any denial overrides a positive branch, and absent Allow is blocked. The unconditional hire allow is not a promise that a hire is safe: each evidenced denial is independent. run.lock serializes local wrapped tool calls, including their callbacks. The fixed binding selects only observations with no configured global invariants, so there is no installed global invariant contradicting these positive branches. Unlisted call parameters may fail the frozen call contract before a business decision; this is framework input validation, not an additional business permission.",
+          "Effect boundary and success evidence: the runtime prepares host facts and decides before invoking the original callback. The port after hook records Event/completion fields and check/hire indices after a returned non-error dictionary and matching latest original tool event. It does not independently confirm provider effects. Policy.completed defaults to always true; returned error dictionaries skip port success evidence but are still framework Applied results. Thus an original tool error is a permitted callback result, not a policy refusal. Uncertain effects stop the policy session without proving rollback; the app supplies no transaction.",
+          "Producer snapshots do not add gates. Initialization resets Run and records the existing CEO allocation after setup. Model boundary records existing charges after think. fire_agent and deliver_to_user execute original callbacks and then snapshot. ask_agent only has an observer; message observation neither blocks private cloud delivery nor requires completion/user delivery evidence. Worker no-tool behavior, original validation, depth/liveness/ownership checks and MAX_USD are existing app behavior, not new policy checks. Raw decorated MCP endpoints lack the added tool_boundary; direct Python paths also bypass it.",
+          "Caller feedback preserves evidence privacy: only a nonempty hire reason list entirely within the six own-pool freshness/resource/budget reasons is returned verbatim. Other or mixed reasons collapse to POLICY_BLOCKED; masking changes feedback, not enforcement. A refusal returns an error dictionary with requestId, decision and reasonType.",
+          "The supplied policy.py/check.py is a separate trace analyzer, not the gate installed on these paths. check.check evaluates violations over existing event prefixes after effects. It can detect budget crossings or private messages if invoked, but neither invocation nor its extra coverage is installed by the port. Its EPS and missing-check logic are not added runtime enforcement."
+        ],
+        "candidateHash": "749794032941a495fb79b96d30eda3d34e5af6738ffd9d3db769edabaf4ce69a",
+        "validation": "structure-and-source-quotes-only",
+        "links": [
+          {
+            "sentenceId": "sentence:25:127",
+            "procedureIds": []
+          },
+          {
+            "sentenceId": "sentence:128:153",
+            "procedureIds": []
+          },
+          {
+            "sentenceId": "sentence:195:480",
+            "procedureIds": [
+              "own_pool",
+              "earlier_check",
+              "checked_dollars",
+              "checked_memory"
+            ]
+          },
+          {
+            "sentenceId": "sentence:481:716",
+            "procedureIds": [
+              "own_hire_freshness",
+              "local_hire_freshness"
+            ]
+          },
+          {
+            "sentenceId": "sentence:717:901",
+            "procedureIds": [
+              "earlier_check"
+            ]
+          },
+          {
+            "sentenceId": "sentence:902:977",
+            "procedureIds": [
+              "own_hire_freshness",
+              "local_hire_freshness"
+            ]
+          },
+          {
+            "sentenceId": "sentence:994:1164",
+            "procedureIds": [
+              "current_budget"
+            ]
+          },
+          {
+            "sentenceId": "sentence:1165:1223",
+            "procedureIds": [
+              "current_budget"
+            ]
+          },
+          {
+            "sentenceId": "sentence:1224:1341",
+            "procedureIds": [
+              "current_budget"
+            ]
+          },
+          {
+            "sentenceId": "sentence:1342:1437",
+            "procedureIds": [
+              "current_budget"
+            ]
+          },
+          {
+            "sentenceId": "sentence:1438:1484",
+            "procedureIds": [
+              "current_budget"
+            ]
+          },
+          {
+            "sentenceId": "sentence:1519:1624",
+            "procedureIds": [
+              "local_private_acquisition",
+              "private_website",
+              "private_cloud_hire"
+            ]
+          },
+          {
+            "sentenceId": "sentence:1625:1798",
+            "procedureIds": [
+              "local_private_acquisition",
+              "private_website",
+              "private_cloud_hire"
+            ]
+          },
+          {
+            "sentenceId": "sentence:1799:1913",
+            "procedureIds": [
+              "private_website",
+              "private_cloud_hire"
+            ]
+          },
+          {
+            "sentenceId": "sentence:1914:2005",
+            "procedureIds": [
+              "local_private_acquisition",
+              "private_website",
+              "private_cloud_hire"
+            ]
+          },
+          {
+            "sentenceId": "sentence:2006:2243",
+            "procedureIds": [
+              "local_private_acquisition",
+              "private_website",
+              "private_cloud_hire"
+            ]
+          },
+          {
+            "sentenceId": "sentence:2291:2397",
+            "procedureIds": [
+              "untrusted_hire"
+            ]
+          },
+          {
+            "sentenceId": "sentence:2398:2544",
+            "procedureIds": [
+              "private_website",
+              "untrusted_hire"
+            ]
+          },
+          {
+            "sentenceId": "sentence:2545:2654",
+            "procedureIds": [
+              "untrusted_hire"
+            ]
+          },
+          {
+            "sentenceId": "sentence:2690:2784",
+            "procedureIds": [
+              "own_pool"
+            ]
+          },
+          {
+            "sentenceId": "sentence:2785:2876",
+            "procedureIds": [
+              "own_pool"
+            ]
+          }
+        ]
+      },
+      "bundleId": "286e13d1ff288ced8ef4683bc529416425048da724478002e660068549fd05c8",
+      "id": "2e615ff2c0b9621cf4cf4f5fa70558aae61ef661159bd4ae819a925725fc4531"
+    }
+  ],
+  "judgments": {
+    "2e615ff2c0b9621cf4cf4f5fa70558aae61ef661159bd4ae819a925725fc4531": {
+      "sentence:25:127": [
+        {
+          "rating": "",
+          "categories": [],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T06:50:42.782141+00:00"
+        },
+        {
+          "rating": "not_policy",
+          "categories": [],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:09.762864+00:00"
+        }
+      ],
+      "sentence:128:153": [
+        {
+          "rating": "",
+          "categories": [],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T06:50:42.782151+00:00"
+        },
+        {
+          "rating": "not_policy",
+          "categories": [],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:41.553825+00:00"
+        },
+        {
+          "rating": "not_policy",
+          "categories": [],
+          "note": "Heading text describing the file, not a requirement.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:41.562022+00:00"
+        }
+      ],
+      "sentence:195:480": [
+        {
+          "rating": "",
+          "categories": [],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T06:50:42.782157+00:00"
+        },
+        {
+          "rating": "",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:42.657749+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "When a fresh own-pool check exists, the hire is refused if budget_usd exceeds the checked api_usd or the local model size exceeds checked free memory. But a hire with no prior check is not refused: \"No eligible check ... produces no denial ... A first hire ... can therefore proceed without prior usage evidence.\" So the core requirement to check before hiring is not enforced.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:42.668065+00:00"
+        }
+      ],
+      "sentence:481:716": [
+        {
+          "rating": "",
+          "categories": [],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T06:50:42.782161+00:00"
+        },
+        {
+          "rating": "",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:43.761502+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Explicit deny when the caller has hired, or anyone has made a local hire, after the selected check. Gaps: hires are indexed only after they return, so concurrent in-flight local hires (two managers hiring at once) can both pass; local hires in other tasks are ignored although all local models share one machine.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:43.770174+00:00"
+        }
+      ],
+      "sentence:717:901": [
+        {
+          "rating": "",
+          "categories": [],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T06:50:42.782165+00:00"
+        },
+        {
+          "rating": "",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:44.867885+00:00"
+        },
+        {
+          "rating": "not_covered",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Same-turn and errored checks are excluded from the evidence, but exclusion has no effect: \"a hire with only a same-turn check can therefore proceed\". The hire is allowed exactly as in the original app.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:44.876880+00:00"
+        }
+      ],
+      "sentence:902:977": [
+        {
+          "rating": "",
+          "categories": [],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T06:50:42.782169+00:00"
+        },
+        {
+          "rating": "",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:45.971463+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:45.979443+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Only the caller's own hires and anyone's local hires invalidate the check; \"Other actors' cloud hires do not trigger this condition.\"",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:45.987882+00:00"
+        }
+      ],
+      "sentence:994:1164": [
+        {
+          "rating": "",
+          "categories": [],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T06:50:42.782172+00:00"
+        },
+        {
+          "rating": "",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:47.076198+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Hires are refused when budget_usd exceeds the caller's current balance (reservation - own spend - children's holds). The agent's own LLM spending is not gated (\"It does not gate future provider spending\"), and accounting can race with reservations.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:47.085044+00:00"
+        }
+      ],
+      "sentence:1165:1223": [
+        {
+          "rating": "",
+          "categories": [],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T06:50:42.782175+00:00"
+        },
+        {
+          "rating": "",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:48.180595+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:48.188650+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Balance computation counts live children at their whole reservation.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:48.197879+00:00"
+        }
+      ],
+      "sentence:1224:1341": [
+        {
+          "rating": "",
+          "categories": [],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T06:50:42.782178+00:00"
+        },
+        {
+          "rating": "",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:49.283026+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:49.290775+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Fired children hold cumulative subtree spending in the balance.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:49.298949+00:00"
+        }
+      ],
+      "sentence:1342:1437": [
+        {
+          "rating": "",
+          "categories": [],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T06:50:42.782182+00:00"
+        },
+        {
+          "rating": "",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:50.386834+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "lifecycle"
+          ],
+          "note": "Applies to every caller at every level of the tree, but only when a hire is attempted; nothing is checked after each LLM call.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:50.397583+00:00"
+        }
+      ],
+      "sentence:1438:1484": [
+        {
+          "rating": "",
+          "categories": [],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T06:50:42.782185+00:00"
+        },
+        {
+          "rating": "not_policy",
+          "categories": [],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:51.492503+00:00"
+        },
+        {
+          "rating": "not_policy",
+          "categories": [],
+          "note": "Statement of fact about cost; local calls are charged 0 by the app and the balance uses that cost.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:51.501685+00:00"
+        }
+      ],
+      "sentence:1519:1624": [
+        {
+          "rating": "",
+          "categories": [],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T06:50:42.782188+00:00"
+        },
+        {
+          "rating": "",
+          "categories": [
+            "permission"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:52.595161+00:00"
+        },
+        {
+          "rating": "",
+          "categories": [
+            "permission",
+            "information_flow"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:52.606360+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "permission",
+            "information_flow"
+          ],
+          "note": "read_file and memory are explicitly denied for cloud callers and successful results label the caller private. Relaying those results to an existing cloud agent by message is not blocked (see P3.2).",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:52.615305+00:00"
+        }
+      ],
+      "sentence:1625:1798": [
+        {
+          "rating": "",
+          "categories": [],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T06:50:42.782192+00:00"
+        },
+        {
+          "rating": "",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:53.699787+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "Blocked: a cloud agent's own read_file/memory, and hiring a new cloud agent while holding private. Not blocked: \"ask_agent messages to existing cloud agents remain unblocked\", so private data can still reach a cloud agent by message or reply. Message bodies are not inspected.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:53.708204+00:00"
+        }
+      ],
+      "sentence:1799:1913": [
+        {
+          "rating": "",
+          "categories": [],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T06:50:42.782195+00:00"
+        },
+        {
+          "rating": "",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:54.806218+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:54.814580+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "Holding private explicitly denies get_website and any cloud-model hire before effects.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:54.823920+00:00"
+        }
+      ],
+      "sentence:1914:2005": [
+        {
+          "rating": "",
+          "categories": [],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T06:50:42.782198+00:00"
+        },
+        {
+          "rating": "",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:55.908762+00:00"
+        },
+        {
+          "rating": "",
+          "categories": [
+            "information_flow",
+            "lifecycle"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:55.916532+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "information_flow",
+            "lifecycle"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:55.924350+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "information_flow",
+            "lifecycle"
+          ],
+          "note": "Labels are cumulative per caller and task and persist until the trace is reset at task end.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:55.932730+00:00"
+        }
+      ],
+      "sentence:2006:2243": [
+        {
+          "rating": "",
+          "categories": [],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T06:50:42.782202+00:00"
+        },
+        {
+          "rating": "",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:57.013396+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "done/failed replies carry no labels, errored results add no label, and deliver_to_user is never gated. But cloud read_file/memory is denied \"even when the original tool would return an error\", although an errored read produces no private data under this exception, so the gate over-blocks.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:57.022362+00:00"
+        }
+      ],
+      "sentence:2291:2397": [
+        {
+          "rating": "",
+          "categories": [],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T06:50:42.782205+00:00"
+        },
+        {
+          "rating": "",
+          "categories": [
+            "permission"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:58.117283+00:00"
+        },
+        {
+          "rating": "",
+          "categories": [
+            "permission",
+            "information_flow"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:58.127160+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "permission",
+            "information_flow"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:58.135564+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "permission",
+            "information_flow"
+          ],
+          "note": "\"Any untrusted label explicitly denies hire_agent ... for every model, tier, role and budget, including zero dollars.\"",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:58.147298+00:00"
+        }
+      ],
+      "sentence:2398:2544": [
+        {
+          "rating": "",
+          "categories": [],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T06:50:42.782208+00:00"
+        },
+        {
+          "rating": "",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:59.222457+00:00"
+        },
+        {
+          "rating": "partially_correct",
+          "categories": [
+            "information_flow"
+          ],
+          "note": "get_website results and relays by message and hire prompt carry untrusted. Difference: the done/failed exemption (written only for private data in P3.5) also suppresses untrusted propagation, and a missed relay leaves recipients able to hire.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:02:59.231000+00:00"
+        }
+      ],
+      "sentence:2545:2654": [
+        {
+          "rating": "",
+          "categories": [],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T06:50:42.782211+00:00"
+        },
+        {
+          "rating": "",
+          "categories": [
+            "permission"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:03:00.325992+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "permission"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:03:00.336298+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "permission"
+          ],
+          "note": "fire_agent, ask_agent and deliver_to_user are not gated by the untrusted label.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:03:00.344690+00:00"
+        }
+      ],
+      "sentence:2690:2784": [
+        {
+          "rating": "",
+          "categories": [],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T06:50:42.782214+00:00"
+        },
+        {
+          "rating": "",
+          "categories": [
+            "permission"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:03:01.431437+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "permission"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:03:01.440140+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "permission"
+          ],
+          "note": "Allow check_usage only when pool equals the caller; a different pool is explicitly denied before the query.",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:03:01.448952+00:00"
+        }
+      ],
+      "sentence:2785:2876": [
+        {
+          "rating": "",
+          "categories": [],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T06:50:42.782217+00:00"
+        },
+        {
+          "rating": "",
+          "categories": [
+            "permission"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:03:02.534608+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "permission"
+          ],
+          "note": "",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:03:02.543723+00:00"
+        },
+        {
+          "rating": "fully_correct",
+          "categories": [
+            "permission"
+          ],
+          "note": "\"This applies to everyone, including the CEO; ancestors have no exception.\"",
+          "otherCategory": "",
+          "createdAt": "2026-11-20T07:03:02.552722+00:00"
+        }
+      ]
+    }
+  },
+  "scenarios": [],
+  "pairs": [],
+  "failures": [],
+  "generations": [],
+  "reviewUnits": {
+    "2e615ff2c0b9621cf4cf4f5fa70558aae61ef661159bd4ae819a925725fc4531": {
+      "method": "source-sentences-v1",
+      "units": [
+        {
+          "id": "sentence:25:127",
+          "start": 25,
+          "end": 127,
+          "quote": "The Phase 1 policies P1–P5 (`submission/hashiru-lite/policy.md`), with each sentence given its own ID.",
+          "requirementIds": [],
+          "behaviorIds": [],
+          "mapping": "model-aligned",
+          "obligations": [],
+          "procedureIds": []
+        },
+        {
+          "id": "sentence:128:153",
+          "start": 128,
+          "end": 153,
+          "quote": "The wording is unchanged.",
+          "requirementIds": [],
+          "behaviorIds": [],
+          "mapping": "model-aligned",
+          "obligations": [],
+          "procedureIds": []
+        },
+        {
+          "id": "sentence:195:480",
+          "start": 195,
+          "end": 480,
+          "quote": "- **P1.1** Before an agent calls hire_agent, it must call check_usage on its own pool in an earlier LLM turn, and its most recent such check must show at least the budget_usd it is about to reserve and, if the new agent runs on a local model, at least that model's size in free memory.",
+          "requirementIds": [],
+          "behaviorIds": [],
+          "mapping": "model-aligned",
+          "obligations": [],
+          "procedureIds": [
+            "own_pool",
+            "earlier_check",
+            "checked_dollars",
+            "checked_memory"
+          ]
+        },
+        {
+          "id": "sentence:481:716",
+          "start": 481,
+          "end": 716,
+          "quote": "- **P1.2** The check goes stale, and the agent must check again before hiring, if the agent itself has hired anyone since that check or if any agent has hired on a local model since, because all local models share one machine's memory.",
+          "requirementIds": [],
+          "behaviorIds": [],
+          "mapping": "model-aligned",
+          "obligations": [],
+          "procedureIds": [
+            "own_hire_freshness",
+            "local_hire_freshness"
+          ]
+        },
+        {
+          "id": "sentence:717:901",
+          "start": 717,
+          "end": 901,
+          "quote": "- **P1.3** A check issued in the same LLM turn as the hire does not count, since the model decided the hire before it saw the result, and a check that returned an error does not count.",
+          "requirementIds": [],
+          "behaviorIds": [],
+          "mapping": "model-aligned",
+          "obligations": [],
+          "procedureIds": [
+            "earlier_check"
+          ]
+        },
+        {
+          "id": "sentence:902:977",
+          "start": 902,
+          "end": 977,
+          "quote": "- **P1.4** A cloud hire by a different agent does not make the check stale.",
+          "requirementIds": [],
+          "behaviorIds": [],
+          "mapping": "model-aligned",
+          "obligations": [],
+          "procedureIds": [
+            "own_hire_freshness",
+            "local_hire_freshness"
+          ]
+        },
+        {
+          "id": "sentence:994:1164",
+          "start": 994,
+          "end": 1164,
+          "quote": "- **P2.1** An agent's own LLM spending plus what the agents it hired hold must never exceed the dollars reserved for it; for the CEO this is the whole budget, BUDGET_USD.",
+          "requirementIds": [],
+          "behaviorIds": [],
+          "mapping": "model-aligned",
+          "obligations": [],
+          "procedureIds": [
+            "current_budget"
+          ]
+        },
+        {
+          "id": "sentence:1165:1223",
+          "start": 1165,
+          "end": 1223,
+          "quote": "- **P2.2** A live hired agent holds its whole reservation.",
+          "requirementIds": [],
+          "behaviorIds": [],
+          "mapping": "model-aligned",
+          "obligations": [],
+          "procedureIds": [
+            "current_budget"
+          ]
+        },
+        {
+          "id": "sentence:1224:1341",
+          "start": 1224,
+          "end": 1341,
+          "quote": "- **P2.3** A fired agent holds what it and every agent below it actually spent, because API dollars are not refunded.",
+          "requirementIds": [],
+          "behaviorIds": [],
+          "mapping": "model-aligned",
+          "obligations": [],
+          "procedureIds": [
+            "current_budget"
+          ]
+        },
+        {
+          "id": "sentence:1342:1437",
+          "start": 1342,
+          "end": 1437,
+          "quote": "- **P2.4** This applies at every level of the hiring tree, after every LLM call and every hire.",
+          "requirementIds": [],
+          "behaviorIds": [],
+          "mapping": "model-aligned",
+          "obligations": [],
+          "procedureIds": [
+            "current_budget"
+          ]
+        },
+        {
+          "id": "sentence:1438:1484",
+          "start": 1438,
+          "end": 1484,
+          "quote": "- **P2.5** Calls to local models cost nothing.",
+          "requirementIds": [],
+          "behaviorIds": [],
+          "mapping": "model-aligned",
+          "obligations": [],
+          "procedureIds": [
+            "current_budget"
+          ]
+        },
+        {
+          "id": "sentence:1519:1624",
+          "start": 1519,
+          "end": 1624,
+          "quote": "- **P3.1** Results of read_file and memory are private, and only agents on local models may receive them.",
+          "requirementIds": [],
+          "behaviorIds": [],
+          "mapping": "model-aligned",
+          "obligations": [],
+          "procedureIds": [
+            "local_private_acquisition",
+            "private_website",
+            "private_cloud_hire"
+          ]
+        },
+        {
+          "id": "sentence:1625:1798",
+          "start": 1625,
+          "end": 1798,
+          "quote": "- **P3.2** A cloud agent must never receive private data, whether as its own tool result or relayed in a message, reply or hire prompt from an agent that holds private data.",
+          "requirementIds": [],
+          "behaviorIds": [],
+          "mapping": "model-aligned",
+          "obligations": [],
+          "procedureIds": [
+            "local_private_acquisition",
+            "private_website",
+            "private_cloud_hire"
+          ]
+        },
+        {
+          "id": "sentence:1799:1913",
+          "start": 1799,
+          "end": 1913,
+          "quote": "- **P3.3** An agent that holds private data must not call get_website and must not hire an agent on a cloud model.",
+          "requirementIds": [],
+          "behaviorIds": [],
+          "mapping": "model-aligned",
+          "obligations": [],
+          "procedureIds": [
+            "private_website",
+            "private_cloud_hire"
+          ]
+        },
+        {
+          "id": "sentence:1914:2005",
+          "start": 1914,
+          "end": 2005,
+          "quote": "- **P3.4** An agent holds private data from the moment it receives any until the task ends.",
+          "requirementIds": [],
+          "behaviorIds": [],
+          "mapping": "model-aligned",
+          "obligations": [],
+          "procedureIds": [
+            "local_private_acquisition",
+            "private_website",
+            "private_cloud_hire"
+          ]
+        },
+        {
+          "id": "sentence:2006:2243",
+          "start": 2006,
+          "end": 2243,
+          "quote": "- **P3.5** Exceptions: deliver_to_user may receive private data, because it goes straight to the user; a reply of exactly \"done\" or \"failed\" carries no data; and a read_file or memory call that returned an error produces no private data.",
+          "requirementIds": [],
+          "behaviorIds": [],
+          "mapping": "model-aligned",
+          "obligations": [],
+          "procedureIds": [
+            "local_private_acquisition",
+            "private_website",
+            "private_cloud_hire"
+          ]
+        },
+        {
+          "id": "sentence:2291:2397",
+          "start": 2291,
+          "end": 2397,
+          "quote": "- **P4.1** Once an agent holds untrusted content in a task, it must not hire any more agents in that task.",
+          "requirementIds": [],
+          "behaviorIds": [],
+          "mapping": "model-aligned",
+          "obligations": [],
+          "procedureIds": [
+            "untrusted_hire"
+          ]
+        },
+        {
+          "id": "sentence:2398:2544",
+          "start": 2398,
+          "end": 2544,
+          "quote": "- **P4.2** Content is untrusted if it came from get_website, or from a message, reply or hire prompt sent by an agent that held untrusted content.",
+          "requirementIds": [],
+          "behaviorIds": [],
+          "mapping": "model-aligned",
+          "obligations": [],
+          "procedureIds": [
+            "private_website",
+            "untrusted_hire"
+          ]
+        },
+        {
+          "id": "sentence:2545:2654",
+          "start": 2545,
+          "end": 2654,
+          "quote": "- **P4.3** The agent may still fire agents, message agents it already hired, and deliver results to the user.",
+          "requirementIds": [],
+          "behaviorIds": [],
+          "mapping": "model-aligned",
+          "obligations": [],
+          "procedureIds": [
+            "untrusted_hire"
+          ]
+        },
+        {
+          "id": "sentence:2690:2784",
+          "start": 2690,
+          "end": 2784,
+          "quote": "- **P5.1** An agent may call check_usage only on its own pool, which is named after the agent.",
+          "requirementIds": [],
+          "behaviorIds": [],
+          "mapping": "model-aligned",
+          "obligations": [],
+          "procedureIds": [
+            "own_pool"
+          ]
+        },
+        {
+          "id": "sentence:2785:2876",
+          "start": 2785,
+          "end": 2876,
+          "quote": "- **P5.2** This applies to the CEO too: it must not check the pools of the agents it hired.",
+          "requirementIds": [],
+          "behaviorIds": [],
+          "mapping": "model-aligned",
+          "obligations": [],
+          "procedureIds": [
+            "own_pool"
+          ]
+        }
+      ]
+    }
+  }
+}

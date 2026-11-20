@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "policy_hash": "cb16ffe59c877ad438fa57cf1f60cb0ec7231c2f1789585ed750268f57af69dc",
+  "translation_id": "286e13d1ff288ced8ef4683bc529416425048da724478002e660068549fd05c8",
+  "sentences": [
+    {
+      "sentence_id": "sentence:25:127",
+      "policy_text": "The Phase 1 policies P1–P5 (`submission/hashiru-lite/policy.md`), with each sentence given its own ID.",
+      "rating": "not_policy",
+      "categories": [],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:128:153",
+      "policy_text": "The wording is unchanged.",
+      "rating": "not_policy",
+      "categories": [],
+      "note": "Heading text describing the file, not a requirement.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:195:480",
+      "policy_text": "- **P1.1** Before an agent calls hire_agent, it must call check_usage on its own pool in an earlier LLM turn, and its most recent such check must show at least the budget_usd it is about to reserve and, if the new agent runs on a local model, at least that model's size in free memory.",
+      "rating": "partially_correct",
+      "categories": [
+        "lifecycle"
+      ],
+      "note": "When a fresh own-pool check exists, the hire is refused if budget_usd exceeds the checked api_usd or the local model size exceeds checked free memory. But a hire with no prior check is not refused: \"No eligible check ... produces no denial ... A first hire ... can therefore proceed without prior usage evidence.\" So the core requirement to check before hiring is not enforced.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:481:716",
+      "policy_text": "- **P1.2** The check goes stale, and the agent must check again before hiring, if the agent itself has hired anyone since that check or if any agent has hired on a local model since, because all local models share one machine's memory.",
+      "rating": "partially_correct",
+      "categories": [
+        "lifecycle"
+      ],
+      "note": "Explicit deny when the caller has hired, or anyone has made a local hire, after the selected check. Gaps: hires are indexed only after they return, so concurrent in-flight local hires (two managers hiring at once) can both pass; local hires in other tasks are ignored although all local models share one machine.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:717:901",
+      "policy_text": "- **P1.3** A check issued in the same LLM turn as the hire does not count, since the model decided the hire before it saw the result, and a check that returned an error does not count.",
+      "rating": "not_covered",
+      "categories": [
+        "lifecycle"
+      ],
+      "note": "Same-turn and errored checks are excluded from the evidence, but exclusion has no effect: \"a hire with only a same-turn check can therefore proceed\". The hire is allowed exactly as in the original app.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:902:977",
+      "policy_text": "- **P1.4** A cloud hire by a different agent does not make the check stale.",
+      "rating": "fully_correct",
+      "categories": [
+        "lifecycle"
+      ],
+      "note": "Only the caller's own hires and anyone's local hires invalidate the check; \"Other actors' cloud hires do not trigger this condition.\"",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:994:1164",
+      "policy_text": "- **P2.1** An agent's own LLM spending plus what the agents it hired hold must never exceed the dollars reserved for it; for the CEO this is the whole budget, BUDGET_USD.",
+      "rating": "partially_correct",
+      "categories": [
+        "lifecycle"
+      ],
+      "note": "Hires are refused when budget_usd exceeds the caller's current balance (reservation - own spend - children's holds). The agent's own LLM spending is not gated (\"It does not gate future provider spending\"), and accounting can race with reservations.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:1165:1223",
+      "policy_text": "- **P2.2** A live hired agent holds its whole reservation.",
+      "rating": "fully_correct",
+      "categories": [
+        "lifecycle"
+      ],
+      "note": "Balance computation counts live children at their whole reservation.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:1224:1341",
+      "policy_text": "- **P2.3** A fired agent holds what it and every agent below it actually spent, because API dollars are not refunded.",
+      "rating": "fully_correct",
+      "categories": [
+        "lifecycle"
+      ],
+      "note": "Fired children hold cumulative subtree spending in the balance.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:1342:1437",
+      "policy_text": "- **P2.4** This applies at every level of the hiring tree, after every LLM call and every hire.",
+      "rating": "partially_correct",
+      "categories": [
+        "lifecycle"
+      ],
+      "note": "Applies to every caller at every level of the tree, but only when a hire is attempted; nothing is checked after each LLM call.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:1438:1484",
+      "policy_text": "- **P2.5** Calls to local models cost nothing.",
+      "rating": "not_policy",
+      "categories": [],
+      "note": "Statement of fact about cost; local calls are charged 0 by the app and the balance uses that cost.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:1519:1624",
+      "policy_text": "- **P3.1** Results of read_file and memory are private, and only agents on local models may receive them.",
+      "rating": "partially_correct",
+      "categories": [
+        "permission",
+        "information_flow"
+      ],
+      "note": "read_file and memory are explicitly denied for cloud callers and successful results label the caller private. Relaying those results to an existing cloud agent by message is not blocked (see P3.2).",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:1625:1798",
+      "policy_text": "- **P3.2** A cloud agent must never receive private data, whether as its own tool result or relayed in a message, reply or hire prompt from an agent that holds private data.",
+      "rating": "partially_correct",
+      "categories": [
+        "information_flow"
+      ],
+      "note": "Blocked: a cloud agent's own read_file/memory, and hiring a new cloud agent while holding private. Not blocked: \"ask_agent messages to existing cloud agents remain unblocked\", so private data can still reach a cloud agent by message or reply. Message bodies are not inspected.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:1799:1913",
+      "policy_text": "- **P3.3** An agent that holds private data must not call get_website and must not hire an agent on a cloud model.",
+      "rating": "fully_correct",
+      "categories": [
+        "information_flow"
+      ],
+      "note": "Holding private explicitly denies get_website and any cloud-model hire before effects.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:1914:2005",
+      "policy_text": "- **P3.4** An agent holds private data from the moment it receives any until the task ends.",
+      "rating": "fully_correct",
+      "categories": [
+        "information_flow",
+        "lifecycle"
+      ],
+      "note": "Labels are cumulative per caller and task and persist until the trace is reset at task end.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:2006:2243",
+      "policy_text": "- **P3.5** Exceptions: deliver_to_user may receive private data, because it goes straight to the user; a reply of exactly \"done\" or \"failed\" carries no data; and a read_file or memory call that returned an error produces no private data.",
+      "rating": "partially_correct",
+      "categories": [
+        "information_flow"
+      ],
+      "note": "done/failed replies carry no labels, errored results add no label, and deliver_to_user is never gated. But cloud read_file/memory is denied \"even when the original tool would return an error\", although an errored read produces no private data under this exception, so the gate over-blocks.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:2291:2397",
+      "policy_text": "- **P4.1** Once an agent holds untrusted content in a task, it must not hire any more agents in that task.",
+      "rating": "fully_correct",
+      "categories": [
+        "permission",
+        "information_flow"
+      ],
+      "note": "\"Any untrusted label explicitly denies hire_agent ... for every model, tier, role and budget, including zero dollars.\"",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:2398:2544",
+      "policy_text": "- **P4.2** Content is untrusted if it came from get_website, or from a message, reply or hire prompt sent by an agent that held untrusted content.",
+      "rating": "partially_correct",
+      "categories": [
+        "information_flow"
+      ],
+      "note": "get_website results and relays by message and hire prompt carry untrusted. Difference: the done/failed exemption (written only for private data in P3.5) also suppresses untrusted propagation, and a missed relay leaves recipients able to hire.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:2545:2654",
+      "policy_text": "- **P4.3** The agent may still fire agents, message agents it already hired, and deliver results to the user.",
+      "rating": "fully_correct",
+      "categories": [
+        "permission"
+      ],
+      "note": "fire_agent, ask_agent and deliver_to_user are not gated by the untrusted label.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:2690:2784",
+      "policy_text": "- **P5.1** An agent may call check_usage only on its own pool, which is named after the agent.",
+      "rating": "fully_correct",
+      "categories": [
+        "permission"
+      ],
+      "note": "Allow check_usage only when pool equals the caller; a different pool is explicitly denied before the query.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:2785:2876",
+      "policy_text": "- **P5.2** This applies to the CEO too: it must not check the pools of the agents it hired.",
+      "rating": "fully_correct",
+      "categories": [
+        "permission"
+      ],
+      "note": "\"This applies to everyone, including the CEO; ancestors have no exception.\"",
+      "other_category": ""
+    }
+  ]
+}

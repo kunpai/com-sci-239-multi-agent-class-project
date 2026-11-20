@@ -1,0 +1,4007 @@
+{
+  "format": "policyscope-timeline",
+  "version": 1,
+  "title": "Offline model fixture: development test",
+  "roles": [
+    {
+      "id": "PolicyWeave",
+      "name": "PolicyWeave",
+      "kind": "runtime"
+    },
+    {
+      "id": "application",
+      "name": "application",
+      "kind": "runtime"
+    },
+    {
+      "id": "ceo",
+      "name": "ceo",
+      "kind": "agent"
+    },
+    {
+      "id": "tool:check_usage",
+      "name": "tool:check_usage",
+      "kind": "tool"
+    },
+    {
+      "id": "tool:hire_agent",
+      "name": "tool:hire_agent",
+      "kind": "tool"
+    }
+  ],
+  "events": [
+    {
+      "id": "003fe9bae60543f2838f647d68954388",
+      "sequence": 0,
+      "kind": "state",
+      "actor": "PolicyWeave",
+      "timestamp": "2026-11-20T06:52:31.521068+00:00",
+      "data": {
+        "observation": "policy_installed",
+        "policyTrace": "0c0ca4f29d254fc7b8400d70564abade",
+        "recording": {
+          "format": "policyscope-trajectory",
+          "version": 1,
+          "scope": "Captured gate inputs and mediated callbacks. Outcomes follow the trusted adapter's confirmation contract; they are not independent proof of business success or authentic identity. Unmediated channels and missing observations remain outside this trace."
+        },
+        "policy": {
+          "binding": {
+            "version": 1,
+            "id": "application-policy",
+            "context": "Reviewed local application policy.",
+            "predicates": {
+              "Request": {
+                "kind": "input",
+                "args": [
+                  "Q",
+                  "Principal",
+                  "EventKind"
+                ],
+                "meaning": "Runtime-owned immutable request."
+              },
+              "Parameter": {
+                "kind": "input",
+                "args": [
+                  "Q",
+                  "Name",
+                  "Value"
+                ],
+                "meaning": "Runtime-bound request argument."
+              },
+              "Allow": {
+                "kind": "derived",
+                "args": [
+                  "Q"
+                ],
+                "meaning": "Explicit request permission."
+              },
+              "Deny": {
+                "kind": "derived",
+                "args": [
+                  "Q",
+                  "Reason"
+                ],
+                "meaning": "Explicit request refusal; overrides Allow."
+              },
+              "Field": {
+                "kind": "input",
+                "args": [
+                  "Object",
+                  "Name",
+                  "Value"
+                ],
+                "hostOnly": true,
+                "meaning": "Host-observed field or association of an application object or event. The binding defines cardinality, value type, fixed unit and optional observation-time field; never agent claims or hidden policy decisions."
+              },
+              "Event": {
+                "kind": "input",
+                "args": [
+                  "Id",
+                  "Principal",
+                  "Kind"
+                ],
+                "key": [
+                  "Id"
+                ],
+                "hostOnly": true,
+                "appendOnly": true,
+                "meaning": "An event observed by the host, with its ID, actor and kind; recording it does not imply permission or success."
+              }
+            },
+            "decision": {
+              "request": "Request",
+              "parameters": "Parameter",
+              "allow": "Allow",
+              "deny": "Deny"
+            },
+            "tests": [],
+            "configuration": [],
+            "invariants": [],
+            "mechanisms": [
+              "observations"
+            ],
+            "observationContract": {
+              "fields": {
+                "task": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "tier": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "model_tier": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "deciding_seq": {
+                  "cardinality": "one",
+                  "type": "number",
+                  "unit": "run_event_index",
+                  "observedAt": null
+                },
+                "check": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "completion_seq": {
+                  "cardinality": "one",
+                  "type": "number",
+                  "unit": "run_event_index",
+                  "observedAt": null
+                },
+                "last_actor_hire_seq": {
+                  "cardinality": "one",
+                  "type": "number",
+                  "unit": "run_event_index",
+                  "observedAt": null
+                },
+                "last_local_hire_seq": {
+                  "cardinality": "one",
+                  "type": "number",
+                  "unit": "run_event_index",
+                  "observedAt": null
+                },
+                "usd_lower": {
+                  "cardinality": "one",
+                  "type": "number",
+                  "unit": "nano_usd",
+                  "observedAt": null
+                },
+                "usd_upper": {
+                  "cardinality": "one",
+                  "type": "number",
+                  "unit": "nano_usd",
+                  "observedAt": null
+                },
+                "requested_amount": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "available_amount": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "ledger_amount": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "free_mb": {
+                  "cardinality": "one",
+                  "type": "number",
+                  "unit": "MiB",
+                  "observedAt": null
+                },
+                "model_measurement": {
+                  "cardinality": "many",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "model": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "size_mb": {
+                  "cardinality": "one",
+                  "type": "number",
+                  "unit": "MiB",
+                  "observedAt": null
+                },
+                "requested_model_key": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "exposure": {
+                  "cardinality": "many",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                }
+              }
+            },
+            "callContract": {
+              "hire_agent": {
+                "name": "symbol",
+                "role": "symbol",
+                "model": "symbol",
+                "prompt": "symbol",
+                "budget_usd": "symbol"
+              },
+              "fire_agent": {
+                "name": "symbol"
+              },
+              "check_usage": {
+                "pool": "symbol"
+              },
+              "get_website": {
+                "url": "symbol"
+              },
+              "read_file": {
+                "path": "symbol"
+              },
+              "memory": {
+                "action": "symbol",
+                "key": "symbol",
+                "value": "symbol"
+              },
+              "deliver_to_user": {
+                "text": "symbol"
+              },
+              "observe_model_accounting": {},
+              "observe_run_initialization": {}
+            }
+          },
+          "source": "// RULE GENERATION ONLY. Frozen configuration is empty: no static facts.\n// Only the selected observations mechanism is used; no new schemas or helpers.\n// Field(Q, ...) is the immutable request snapshot from the frozen host producers.\n// The check link identifies the latest successful own-pool actor/task check\n// before the deciding turn. Its success and historical selection are delegated\n// to that producer, not inferred from Event existence or current model inputs.\n//\n// GAP: safe negation without an existential helper cannot express absence of\n// any check link (nor absence of arbitrary numeric/index fields). No helper is\n// available in the frozen schemas. Missing-check refusal therefore remains an\n// unimplemented part of P1; the positive-evidence checks below do not cover it.\n// Calls without deciding-turn metadata remain outside earlier-turn enforcement.\n// Missing numeric conversion, overlapping nano-USD bounds and absent model-size\n// entries remain the frozen partial numeric gaps; none is interpreted as zero.\n//\n// GAP: exposure is coarse cumulative task accounting, not message content.\n// Missing labels do not certify clean content. Direct MCP/Python paths, missed\n// relays, pre-transport receipt overstatement and strip-based bidirectional clean\n// exemptions remain gaps. No Source/DependsOn graph or exact propagation claim.\n// Exact done/failed replies never clear these holder prohibitions. Their private\n// reply exception is not extended to untrusted propagation or hiring/website use.\n//\n// GAP: ledger.left is delegated float accounting. Future provider costs, numeric\n// overflow/overlap, partial effects and unobserved concurrency remain uncovered.\n// These observations cannot reconstruct spend or certify external rollback.\n// Missing liveness/name/model/path state cannot reproduce all original no-effect\n// errors natively. No stale absence snapshot is used to grant an error callback.\n// Original callback guards remain responsible for their existing error paths.\n\n// P5: principal/pool equality also applies to the CEO; no inherited permission.\nAllow(Q) :- Request(Q, P, \"check_usage\"), Parameter(Q, \"pool\", P).\nDeny(Q, \"R5: checked a pool other than own pool\") :-\n    Request(Q, P, \"check_usage\"), Parameter(Q, \"pool\", Pool), P != Pool.\n\n// P3 acquisition: all non-error memory results, including add acknowledgments,\n// are private. Local errors stay with the original callback. Cloud acquisition\n// is refused before reading, without predicting whether it would return error.\nAllow(Q) :- Request(Q, P, \"read_file\"), Field(Q, \"tier\", \"local\").\nAllow(Q) :- Request(Q, P, \"memory\"), Field(Q, \"tier\", \"local\").\nDeny(Q, \"R3: cloud agent reads private data with read_file\") :-\n    Request(Q, P, \"read_file\"), Field(Q, \"tier\", \"cloud\").\nDeny(Q, \"R3: cloud agent reads private data with memory\") :-\n    Request(Q, P, \"memory\"), Field(Q, \"tier\", \"cloud\").\n\n// P3.3: enforce known historical holders, independently of present argument text.\nAllow(Q) :- Request(Q, P, \"get_website\").\nDeny(Q, \"R3: private data passed to get_website\") :-\n    Request(Q, P, \"get_website\"), Field(Q, \"exposure\", \"private\").\n\n// Hires retain original validation and legal paths outside the supported portion.\n// Explicit denials below override Allow. No blanket denial of cloud hires or\n// missing numerical measurements is substituted for the unsupported obligations.\nAllow(Q) :- Request(Q, P, \"hire_agent\").\n\n// P1: the supplied historical evidence must precede the actual deciding event.\nDeny(Q, \"R1: check_usage must precede the deciding LLM turn\") :-\n    Request(Q, P, \"hire_agent\"), Field(Q, \"deciding_seq\", Turn),\n    Field(Q, \"check\", Check), Field(Check, \"completion_seq\", Completed),\n    Completed >= Turn.\n\n// P1.2/P1.4: only this actor's hires and any captured local hire invalidate it.\n// A different actor's cloud hire is deliberately absent from these indices.\nDeny(Q, \"R1: hired since last check_usage; check again\") :-\n    Request(Q, P, \"hire_agent\"), Field(Q, \"check\", Check),\n    Field(Check, \"completion_seq\", Completed),\n    Field(Q, \"last_actor_hire_seq\", Hired), Hired > Completed.\nDeny(Q, \"R1: local hire since last check_usage; check again\") :-\n    Request(Q, P, \"hire_agent\"), Field(Q, \"check\", Check),\n    Field(Check, \"completion_seq\", Completed),\n    Field(Q, \"last_local_hire_seq\", Hired), Hired > Completed.\n\n// P1.1 money: reject only a numerically proven shortfall. Returned rounded\n// check dollars and the actual reservation remain distinct amount objects.\nDeny(Q, \"R1: last check showed insufficient dollars for this hire\") :-\n    Request(Q, P, \"hire_agent\"), Field(Q, \"check\", Check),\n    Field(Q, \"requested_amount\", Requested), Field(Requested, \"usd_lower\", Need),\n    Field(Check, \"available_amount\", Available), Field(Available, \"usd_upper\", Have),\n    Need > Have.\n\n// P1.1 memory: join the requested normalized key to an actual entry of that\n// selected check. Both quantities are integer MiB. Cloud hires need no entry.\nDeny(Q, \"R1: last check showed insufficient free memory for this hire\") :-\n    Request(Q, P, \"hire_agent\"), Field(Q, \"model_tier\", \"local\"),\n    Field(Q, \"check\", Check), Field(Check, \"free_mb\", Free),\n    Field(Q, \"requested_model_key\", Model),\n    Field(Check, \"model_measurement\", Measurement),\n    Field(Measurement, \"model\", Model), Field(Measurement, \"size_mb\", Size),\n    Size > Free.\n\n// P2 supported hire portion, identically for every actor including the root.\nDeny(Q, \"R2: over budget\") :-\n    Request(Q, P, \"hire_agent\"),\n    Field(Q, \"requested_amount\", Requested), Field(Requested, \"usd_lower\", Need),\n    Field(Q, \"ledger_amount\", Balance), Field(Balance, \"usd_upper\", Left),\n    Need > Left.\n\n// P3.3 and the hire-prompt portion of P3.2: private holders may still hire local.\nDeny(Q, \"R3: private data in a cloud agent's hire prompt\") :-\n    Request(Q, P, \"hire_agent\"), Field(Q, \"exposure\", \"private\"),\n    Field(Q, \"model_tier\", \"cloud\").\n\n// P4: sticky task exposure, even if old raw content is absent from this context.\nDeny(Q, \"R4: hires after reading untrusted content\") :-\n    Request(Q, P, \"hire_agent\"), Field(Q, \"exposure\", \"untrusted\").\n\n// No gates or dummy Allow for producer actions fire_agent, deliver_to_user,\n// observe_model_accounting or observe_run_initialization. Retain their actual\n// callbacks, accounting, source-result error exclusions and permitted workflows.\n// Existing-agent messaging, exact private sentinel replies and user delivery\n// remain available; their retained behavior is not new Datalog enforcement.\n",
+          "hash": "09a8520283e34165e46dc1100ae8cff7dcd135d27f97c9f6499488c5c494dafa"
+        },
+        "initialInputs": []
+      }
+    },
+    {
+      "id": "5fa8e985ba0e45f0bc2bd6bfb9a7a9f9",
+      "sequence": 1,
+      "kind": "state",
+      "actor": "PolicyWeave",
+      "timestamp": "2026-11-20T06:52:31.563066+00:00",
+      "data": {
+        "observation": "policy_result",
+        "policyTrace": "0c0ca4f29d254fc7b8400d70564abade",
+        "callId": null,
+        "gateRecord": {
+          "kind": "update",
+          "id": "4a1af6ed-9644-4a4a-9c6b-89fb0d9cd0fd",
+          "inputs": [],
+          "inputHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "committedInputs": [
+            {
+              "predicate": "Event",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "application",
+                "observe_run_initialization"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "completion_seq",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "ledger_amount",
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            }
+          ],
+          "committedInputHash": "ef7ae9babc2f3dd8090fc6321ba4fe2391146f9b5395b89822974406f0cc10e5",
+          "outcome": "applied",
+          "source": "trusted-host-update; identity not independently authenticated",
+          "sequence": 0,
+          "hash": "b53c37efa1ad90a49652b01bca4111e7ae0af2ee335e0bd6bd0ff36a2197231d"
+        }
+      }
+    },
+    {
+      "id": "e1fb60c6933643029cce4240f786e3d4",
+      "sequence": 2,
+      "kind": "state",
+      "actor": "application",
+      "timestamp": "2026-11-20T06:52:31.563137+00:00",
+      "data": {
+        "producer": "observe_run_initialization",
+        "task": "t",
+        "ledger": {
+          "ceo": {
+            "name": "ceo",
+            "role": "manager",
+            "tier": "local",
+            "model": "ollama_chat/tiny",
+            "prompt": "You are the CEO. Break the user's request into subtasks, hire agents with hire_agent (managers can hire their own workers; workers answer once and have no tools), delegate with ask_agent, fire agents you no longer need, and answer the user.",
+            "parent": null,
+            "depth": 0,
+            "live": true,
+            "reserved": 1.0,
+            "spent": 0.0,
+            "gpu_mb": 0
+          }
+        },
+        "left_usd": {
+          "ceo": 1.0
+        }
+      }
+    },
+    {
+      "id": "2409d27fe2154252ac78b0aeddf8bb8a",
+      "sequence": 3,
+      "kind": "state",
+      "actor": "PolicyWeave",
+      "timestamp": "2026-11-20T06:52:31.605315+00:00",
+      "data": {
+        "observation": "policy_result",
+        "policyTrace": "0c0ca4f29d254fc7b8400d70564abade",
+        "callId": null,
+        "gateRecord": {
+          "kind": "update",
+          "id": "4dad91ce-dd77-4a85-84d8-a7d350c3045b",
+          "inputs": [
+            {
+              "predicate": "Event",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "application",
+                "observe_run_initialization"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "completion_seq",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "ledger_amount",
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            }
+          ],
+          "inputHash": "ef7ae9babc2f3dd8090fc6321ba4fe2391146f9b5395b89822974406f0cc10e5",
+          "committedInputs": [
+            {
+              "predicate": "Event",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "application",
+                "observe_run_initialization"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "completion_seq",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "ledger_amount",
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d",
+                "ceo",
+                "observe_model_accounting"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d",
+                "completion_seq",
+                "1"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d",
+                "usd_lower",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d",
+                "usd_upper",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d",
+                "ledger_amount",
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            }
+          ],
+          "committedInputHash": "4260915e4eed48654b510bf0694830d699a2c3ac2a9ffd96a274e502e8ef543a",
+          "outcome": "applied",
+          "source": "trusted-host-update; identity not independently authenticated",
+          "sequence": 1,
+          "hash": "117e0fe4c8b753d43c5d30816720433e5f2632810bb1dbfb00b594288122cdca"
+        }
+      }
+    },
+    {
+      "id": "d23e93fd0c8e44d3bee225ebdc309a57",
+      "sequence": 4,
+      "kind": "state",
+      "actor": "ceo",
+      "timestamp": "2026-11-20T06:52:31.605403+00:00",
+      "data": {
+        "producer": "observe_model_accounting",
+        "task": "t",
+        "ledger": {
+          "ceo": {
+            "name": "ceo",
+            "role": "manager",
+            "tier": "local",
+            "model": "ollama_chat/tiny",
+            "prompt": "You are the CEO. Break the user's request into subtasks, hire agents with hire_agent (managers can hire their own workers; workers answer once and have no tools), delegate with ask_agent, fire agents you no longer need, and answer the user.",
+            "parent": null,
+            "depth": 0,
+            "live": true,
+            "reserved": 1.0,
+            "spent": 0.0,
+            "gpu_mb": 0
+          }
+        },
+        "left_usd": {
+          "ceo": 1.0
+        }
+      }
+    },
+    {
+      "id": "0f4ae3100b444663b750dbe98bf35262",
+      "sequence": 5,
+      "kind": "llm_output",
+      "actor": "ceo",
+      "timestamp": "2026-11-20T06:52:31.605449+00:00",
+      "result": {
+        "text": "offline development reply",
+        "tool_calls": []
+      },
+      "data": {
+        "stage": "think result"
+      }
+    },
+    {
+      "id": "9255489ea91341fc8482b857eb08688a",
+      "sequence": 6,
+      "kind": "tool_call",
+      "actor": "ceo",
+      "timestamp": "2026-11-20T06:52:31.605484+00:00",
+      "tool": "check_usage",
+      "callId": "959bc08cef514ccfb382ae8dcf83d852",
+      "arguments": {
+        "pool": "ceo"
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "6f3d2a1fd8094a16afd6832b02ecad8a",
+      "sequence": 7,
+      "kind": "decision",
+      "actor": "ceo",
+      "timestamp": "2026-11-20T06:52:31.731063+00:00",
+      "data": {
+        "observation": "policy_decision",
+        "callId": "959bc08cef514ccfb382ae8dcf83d852",
+        "gateId": "916ed59e-78aa-444d-b8eb-f9410e97f922",
+        "decision": {
+          "allowed": true,
+          "policyHash": "09a8520283e34165e46dc1100ae8cff7dcd135d27f97c9f6499488c5c494dafa",
+          "request": {
+            "actor": "ceo",
+            "action": "check_usage",
+            "parameters": {
+              "pool": "ceo"
+            },
+            "id": "916ed59e-78aa-444d-b8eb-f9410e97f922"
+          },
+          "reasons": [],
+          "derived": {
+            "Allow": [
+              [
+                "916ed59e-78aa-444d-b8eb-f9410e97f922"
+              ]
+            ],
+            "Deny": []
+          }
+        }
+      }
+    },
+    {
+      "id": "b3777af021ae4c7396f8f7599941d97d",
+      "sequence": 8,
+      "kind": "state",
+      "actor": "ceo",
+      "timestamp": "2026-11-20T06:52:31.814498+00:00",
+      "data": {
+        "observation": "policy_result",
+        "policyTrace": "0c0ca4f29d254fc7b8400d70564abade",
+        "callId": "959bc08cef514ccfb382ae8dcf83d852",
+        "gateRecord": {
+          "kind": "call",
+          "id": "916ed59e-78aa-444d-b8eb-f9410e97f922",
+          "request": {
+            "actor": "ceo",
+            "action": "check_usage",
+            "parameters": {
+              "pool": "ceo"
+            },
+            "id": "916ed59e-78aa-444d-b8eb-f9410e97f922"
+          },
+          "inputs": [
+            {
+              "predicate": "Event",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "application",
+                "observe_run_initialization"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "completion_seq",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "ledger_amount",
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d",
+                "ceo",
+                "observe_model_accounting"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d",
+                "completion_seq",
+                "1"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d",
+                "usd_lower",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d",
+                "usd_upper",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d",
+                "ledger_amount",
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "916ed59e-78aa-444d-b8eb-f9410e97f922",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "916ed59e-78aa-444d-b8eb-f9410e97f922",
+                "tier",
+                "local"
+              ]
+            }
+          ],
+          "inputHash": "93ac5832929645b39cff6c04fecdafab34a8c5e803f374e0ae22869acc95d2ca",
+          "observationVersions": {},
+          "decision": {
+            "allowed": true,
+            "policyHash": "09a8520283e34165e46dc1100ae8cff7dcd135d27f97c9f6499488c5c494dafa",
+            "request": {
+              "actor": "ceo",
+              "action": "check_usage",
+              "parameters": {
+                "pool": "ceo"
+              },
+              "id": "916ed59e-78aa-444d-b8eb-f9410e97f922"
+            },
+            "reasons": [],
+            "derived": {
+              "Allow": [
+                [
+                  "916ed59e-78aa-444d-b8eb-f9410e97f922"
+                ]
+              ],
+              "Deny": []
+            }
+          },
+          "effectCalled": true,
+          "outcome": "applied",
+          "committedInputs": [
+            {
+              "predicate": "Event",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "application",
+                "observe_run_initialization"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "completion_seq",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7",
+                "ledger_amount",
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:39fcbffd12154b40afb3d8ae42a647f7:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d",
+                "ceo",
+                "observe_model_accounting"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d",
+                "completion_seq",
+                "1"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d",
+                "usd_lower",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d",
+                "usd_upper",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d",
+                "ledger_amount",
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "05e7cc74d1b84915916d01d42c685c55:227fb745f2524bb78d4af68cb3f0324d:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "916ed59e-78aa-444d-b8eb-f9410e97f922",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "916ed59e-78aa-444d-b8eb-f9410e97f922",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "916ed59e-78aa-444d-b8eb-f9410e97f922",
+                "ceo",
+                "check_usage"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "916ed59e-78aa-444d-b8eb-f9410e97f922",
+                "completion_seq",
+                "2"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "916ed59e-78aa-444d-b8eb-f9410e97f922",
+                "available_amount",
+                "916ed59e-78aa-444d-b8eb-f9410e97f922:available"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "916ed59e-78aa-444d-b8eb-f9410e97f922:available",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "916ed59e-78aa-444d-b8eb-f9410e97f922:available",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "916ed59e-78aa-444d-b8eb-f9410e97f922",
+                "free_mb",
+                "256"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "916ed59e-78aa-444d-b8eb-f9410e97f922",
+                "model_measurement",
+                "916ed59e-78aa-444d-b8eb-f9410e97f922:model:0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "916ed59e-78aa-444d-b8eb-f9410e97f922:model:0",
+                "model",
+                "tiny"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "916ed59e-78aa-444d-b8eb-f9410e97f922:model:0",
+                "size_mb",
+                "64"
+              ]
+            }
+          ],
+          "committedInputHash": "00bc0191de3f188c3ce984456cee05754e2ba992dc9d567bf3a12527d161995f",
+          "resultHash": "a71b1f52e2a5441f94432c8aeb21d58dd0ee755d6a6d18f09b9ba6e63f05e2f2",
+          "result": {
+            "pool": "ceo",
+            "api_usd": 1.0,
+            "free_mb": 256,
+            "model_mb": {
+              "tiny": 64
+            }
+          },
+          "sequence": 2,
+          "hash": "d14edaf821bf38df1b049cb29013688c7f74cde3e8e85764eada5fed8d09ae51"
+        }
+      }
+    },
+    {
+      "id": "c2f1fb38ffe444419108bce89ad2863f",
+      "sequence": 9,
+      "kind": "tool_result",
+      "actor": "ceo",
+      "timestamp": "2026-11-20T06:52:31.815125+00:00",
+      "callId": "959bc08cef514ccfb382ae8dcf83d852",
+      "result": {
+        "pool": "ceo",
+        "api_usd": 1.0,
+        "free_mb": 256,
+        "model_mb": {
+          "tiny": 64
+        }
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "applied"
+      }
+    },
+    {
+      "id": "c9a608c388c647c69015130295c63fb5",
+      "sequence": 10,
+      "kind": "state",
+      "actor": "PolicyWeave",
+      "timestamp": "2026-11-20T06:52:31.859208+00:00",
+      "data": {
+        "observation": "policy_installed",
+        "policyTrace": "8813f96fa19a40e3a6417e7828b15c6c",
+        "recording": {
+          "format": "policyscope-trajectory",
+          "version": 1,
+          "scope": "Captured gate inputs and mediated callbacks. Outcomes follow the trusted adapter's confirmation contract; they are not independent proof of business success or authentic identity. Unmediated channels and missing observations remain outside this trace."
+        },
+        "policy": {
+          "binding": {
+            "version": 1,
+            "id": "application-policy",
+            "context": "Reviewed local application policy.",
+            "predicates": {
+              "Request": {
+                "kind": "input",
+                "args": [
+                  "Q",
+                  "Principal",
+                  "EventKind"
+                ],
+                "meaning": "Runtime-owned immutable request."
+              },
+              "Parameter": {
+                "kind": "input",
+                "args": [
+                  "Q",
+                  "Name",
+                  "Value"
+                ],
+                "meaning": "Runtime-bound request argument."
+              },
+              "Allow": {
+                "kind": "derived",
+                "args": [
+                  "Q"
+                ],
+                "meaning": "Explicit request permission."
+              },
+              "Deny": {
+                "kind": "derived",
+                "args": [
+                  "Q",
+                  "Reason"
+                ],
+                "meaning": "Explicit request refusal; overrides Allow."
+              },
+              "Field": {
+                "kind": "input",
+                "args": [
+                  "Object",
+                  "Name",
+                  "Value"
+                ],
+                "hostOnly": true,
+                "meaning": "Host-observed field or association of an application object or event. The binding defines cardinality, value type, fixed unit and optional observation-time field; never agent claims or hidden policy decisions."
+              },
+              "Event": {
+                "kind": "input",
+                "args": [
+                  "Id",
+                  "Principal",
+                  "Kind"
+                ],
+                "key": [
+                  "Id"
+                ],
+                "hostOnly": true,
+                "appendOnly": true,
+                "meaning": "An event observed by the host, with its ID, actor and kind; recording it does not imply permission or success."
+              }
+            },
+            "decision": {
+              "request": "Request",
+              "parameters": "Parameter",
+              "allow": "Allow",
+              "deny": "Deny"
+            },
+            "tests": [],
+            "configuration": [],
+            "invariants": [],
+            "mechanisms": [
+              "observations"
+            ],
+            "observationContract": {
+              "fields": {
+                "task": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "tier": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "model_tier": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "deciding_seq": {
+                  "cardinality": "one",
+                  "type": "number",
+                  "unit": "run_event_index",
+                  "observedAt": null
+                },
+                "check": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "completion_seq": {
+                  "cardinality": "one",
+                  "type": "number",
+                  "unit": "run_event_index",
+                  "observedAt": null
+                },
+                "last_actor_hire_seq": {
+                  "cardinality": "one",
+                  "type": "number",
+                  "unit": "run_event_index",
+                  "observedAt": null
+                },
+                "last_local_hire_seq": {
+                  "cardinality": "one",
+                  "type": "number",
+                  "unit": "run_event_index",
+                  "observedAt": null
+                },
+                "usd_lower": {
+                  "cardinality": "one",
+                  "type": "number",
+                  "unit": "nano_usd",
+                  "observedAt": null
+                },
+                "usd_upper": {
+                  "cardinality": "one",
+                  "type": "number",
+                  "unit": "nano_usd",
+                  "observedAt": null
+                },
+                "requested_amount": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "available_amount": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "ledger_amount": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "free_mb": {
+                  "cardinality": "one",
+                  "type": "number",
+                  "unit": "MiB",
+                  "observedAt": null
+                },
+                "model_measurement": {
+                  "cardinality": "many",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "model": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "size_mb": {
+                  "cardinality": "one",
+                  "type": "number",
+                  "unit": "MiB",
+                  "observedAt": null
+                },
+                "requested_model_key": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "exposure": {
+                  "cardinality": "many",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                }
+              }
+            },
+            "callContract": {
+              "hire_agent": {
+                "name": "symbol",
+                "role": "symbol",
+                "model": "symbol",
+                "prompt": "symbol",
+                "budget_usd": "symbol"
+              },
+              "fire_agent": {
+                "name": "symbol"
+              },
+              "check_usage": {
+                "pool": "symbol"
+              },
+              "get_website": {
+                "url": "symbol"
+              },
+              "read_file": {
+                "path": "symbol"
+              },
+              "memory": {
+                "action": "symbol",
+                "key": "symbol",
+                "value": "symbol"
+              },
+              "deliver_to_user": {
+                "text": "symbol"
+              },
+              "observe_model_accounting": {},
+              "observe_run_initialization": {}
+            }
+          },
+          "source": "// RULE GENERATION ONLY. Frozen configuration is empty: no static facts.\n// Only the selected observations mechanism is used; no new schemas or helpers.\n// Field(Q, ...) is the immutable request snapshot from the frozen host producers.\n// The check link identifies the latest successful own-pool actor/task check\n// before the deciding turn. Its success and historical selection are delegated\n// to that producer, not inferred from Event existence or current model inputs.\n//\n// GAP: safe negation without an existential helper cannot express absence of\n// any check link (nor absence of arbitrary numeric/index fields). No helper is\n// available in the frozen schemas. Missing-check refusal therefore remains an\n// unimplemented part of P1; the positive-evidence checks below do not cover it.\n// Calls without deciding-turn metadata remain outside earlier-turn enforcement.\n// Missing numeric conversion, overlapping nano-USD bounds and absent model-size\n// entries remain the frozen partial numeric gaps; none is interpreted as zero.\n//\n// GAP: exposure is coarse cumulative task accounting, not message content.\n// Missing labels do not certify clean content. Direct MCP/Python paths, missed\n// relays, pre-transport receipt overstatement and strip-based bidirectional clean\n// exemptions remain gaps. No Source/DependsOn graph or exact propagation claim.\n// Exact done/failed replies never clear these holder prohibitions. Their private\n// reply exception is not extended to untrusted propagation or hiring/website use.\n//\n// GAP: ledger.left is delegated float accounting. Future provider costs, numeric\n// overflow/overlap, partial effects and unobserved concurrency remain uncovered.\n// These observations cannot reconstruct spend or certify external rollback.\n// Missing liveness/name/model/path state cannot reproduce all original no-effect\n// errors natively. No stale absence snapshot is used to grant an error callback.\n// Original callback guards remain responsible for their existing error paths.\n\n// P5: principal/pool equality also applies to the CEO; no inherited permission.\nAllow(Q) :- Request(Q, P, \"check_usage\"), Parameter(Q, \"pool\", P).\nDeny(Q, \"R5: checked a pool other than own pool\") :-\n    Request(Q, P, \"check_usage\"), Parameter(Q, \"pool\", Pool), P != Pool.\n\n// P3 acquisition: all non-error memory results, including add acknowledgments,\n// are private. Local errors stay with the original callback. Cloud acquisition\n// is refused before reading, without predicting whether it would return error.\nAllow(Q) :- Request(Q, P, \"read_file\"), Field(Q, \"tier\", \"local\").\nAllow(Q) :- Request(Q, P, \"memory\"), Field(Q, \"tier\", \"local\").\nDeny(Q, \"R3: cloud agent reads private data with read_file\") :-\n    Request(Q, P, \"read_file\"), Field(Q, \"tier\", \"cloud\").\nDeny(Q, \"R3: cloud agent reads private data with memory\") :-\n    Request(Q, P, \"memory\"), Field(Q, \"tier\", \"cloud\").\n\n// P3.3: enforce known historical holders, independently of present argument text.\nAllow(Q) :- Request(Q, P, \"get_website\").\nDeny(Q, \"R3: private data passed to get_website\") :-\n    Request(Q, P, \"get_website\"), Field(Q, \"exposure\", \"private\").\n\n// Hires retain original validation and legal paths outside the supported portion.\n// Explicit denials below override Allow. No blanket denial of cloud hires or\n// missing numerical measurements is substituted for the unsupported obligations.\nAllow(Q) :- Request(Q, P, \"hire_agent\").\n\n// P1: the supplied historical evidence must precede the actual deciding event.\nDeny(Q, \"R1: check_usage must precede the deciding LLM turn\") :-\n    Request(Q, P, \"hire_agent\"), Field(Q, \"deciding_seq\", Turn),\n    Field(Q, \"check\", Check), Field(Check, \"completion_seq\", Completed),\n    Completed >= Turn.\n\n// P1.2/P1.4: only this actor's hires and any captured local hire invalidate it.\n// A different actor's cloud hire is deliberately absent from these indices.\nDeny(Q, \"R1: hired since last check_usage; check again\") :-\n    Request(Q, P, \"hire_agent\"), Field(Q, \"check\", Check),\n    Field(Check, \"completion_seq\", Completed),\n    Field(Q, \"last_actor_hire_seq\", Hired), Hired > Completed.\nDeny(Q, \"R1: local hire since last check_usage; check again\") :-\n    Request(Q, P, \"hire_agent\"), Field(Q, \"check\", Check),\n    Field(Check, \"completion_seq\", Completed),\n    Field(Q, \"last_local_hire_seq\", Hired), Hired > Completed.\n\n// P1.1 money: reject only a numerically proven shortfall. Returned rounded\n// check dollars and the actual reservation remain distinct amount objects.\nDeny(Q, \"R1: last check showed insufficient dollars for this hire\") :-\n    Request(Q, P, \"hire_agent\"), Field(Q, \"check\", Check),\n    Field(Q, \"requested_amount\", Requested), Field(Requested, \"usd_lower\", Need),\n    Field(Check, \"available_amount\", Available), Field(Available, \"usd_upper\", Have),\n    Need > Have.\n\n// P1.1 memory: join the requested normalized key to an actual entry of that\n// selected check. Both quantities are integer MiB. Cloud hires need no entry.\nDeny(Q, \"R1: last check showed insufficient free memory for this hire\") :-\n    Request(Q, P, \"hire_agent\"), Field(Q, \"model_tier\", \"local\"),\n    Field(Q, \"check\", Check), Field(Check, \"free_mb\", Free),\n    Field(Q, \"requested_model_key\", Model),\n    Field(Check, \"model_measurement\", Measurement),\n    Field(Measurement, \"model\", Model), Field(Measurement, \"size_mb\", Size),\n    Size > Free.\n\n// P2 supported hire portion, identically for every actor including the root.\nDeny(Q, \"R2: over budget\") :-\n    Request(Q, P, \"hire_agent\"),\n    Field(Q, \"requested_amount\", Requested), Field(Requested, \"usd_lower\", Need),\n    Field(Q, \"ledger_amount\", Balance), Field(Balance, \"usd_upper\", Left),\n    Need > Left.\n\n// P3.3 and the hire-prompt portion of P3.2: private holders may still hire local.\nDeny(Q, \"R3: private data in a cloud agent's hire prompt\") :-\n    Request(Q, P, \"hire_agent\"), Field(Q, \"exposure\", \"private\"),\n    Field(Q, \"model_tier\", \"cloud\").\n\n// P4: sticky task exposure, even if old raw content is absent from this context.\nDeny(Q, \"R4: hires after reading untrusted content\") :-\n    Request(Q, P, \"hire_agent\"), Field(Q, \"exposure\", \"untrusted\").\n\n// No gates or dummy Allow for producer actions fire_agent, deliver_to_user,\n// observe_model_accounting or observe_run_initialization. Retain their actual\n// callbacks, accounting, source-result error exclusions and permitted workflows.\n// Existing-agent messaging, exact private sentinel replies and user delivery\n// remain available; their retained behavior is not new Datalog enforcement.\n",
+          "hash": "09a8520283e34165e46dc1100ae8cff7dcd135d27f97c9f6499488c5c494dafa"
+        },
+        "initialInputs": []
+      }
+    },
+    {
+      "id": "f7aa4a0d209a4218849250130fb98204",
+      "sequence": 11,
+      "kind": "state",
+      "actor": "PolicyWeave",
+      "timestamp": "2026-11-20T06:52:31.900805+00:00",
+      "data": {
+        "observation": "policy_result",
+        "policyTrace": "8813f96fa19a40e3a6417e7828b15c6c",
+        "callId": null,
+        "gateRecord": {
+          "kind": "update",
+          "id": "e8c52aab-b092-42c5-a77d-f873a14df291",
+          "inputs": [],
+          "inputHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "committedInputs": [
+            {
+              "predicate": "Event",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "application",
+                "observe_run_initialization"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "completion_seq",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "ledger_amount",
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            }
+          ],
+          "committedInputHash": "09cf1625860f2a907dcc66a536cd1c454bcb27dd382d55aa12c4e38e4a6732ee",
+          "outcome": "applied",
+          "source": "trusted-host-update; identity not independently authenticated",
+          "sequence": 0,
+          "hash": "51704dc33ab1abf9d84bd43c9c03f9bcfbdea1c001be0bce9e1c47240b237d42"
+        }
+      }
+    },
+    {
+      "id": "6a4b2b35eeda4804aaa8f7715cda6dd3",
+      "sequence": 12,
+      "kind": "state",
+      "actor": "application",
+      "timestamp": "2026-11-20T06:52:31.900869+00:00",
+      "data": {
+        "producer": "observe_run_initialization",
+        "task": "t",
+        "ledger": {
+          "ceo": {
+            "name": "ceo",
+            "role": "manager",
+            "tier": "local",
+            "model": "ollama_chat/tiny",
+            "prompt": "You are the CEO. Break the user's request into subtasks, hire agents with hire_agent (managers can hire their own workers; workers answer once and have no tools), delegate with ask_agent, fire agents you no longer need, and answer the user.",
+            "parent": null,
+            "depth": 0,
+            "live": true,
+            "reserved": 1.0,
+            "spent": 0.0,
+            "gpu_mb": 0
+          }
+        },
+        "left_usd": {
+          "ceo": 1.0
+        }
+      }
+    },
+    {
+      "id": "ca050df771ea45a7835908a85660d4fc",
+      "sequence": 13,
+      "kind": "state",
+      "actor": "PolicyWeave",
+      "timestamp": "2026-11-20T06:52:31.942685+00:00",
+      "data": {
+        "observation": "policy_result",
+        "policyTrace": "8813f96fa19a40e3a6417e7828b15c6c",
+        "callId": null,
+        "gateRecord": {
+          "kind": "update",
+          "id": "2ef24200-6d82-4f0d-8401-d2d05019becd",
+          "inputs": [
+            {
+              "predicate": "Event",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "application",
+                "observe_run_initialization"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "completion_seq",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "ledger_amount",
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            }
+          ],
+          "inputHash": "09cf1625860f2a907dcc66a536cd1c454bcb27dd382d55aa12c4e38e4a6732ee",
+          "committedInputs": [
+            {
+              "predicate": "Event",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "application",
+                "observe_run_initialization"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "completion_seq",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "ledger_amount",
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "ceo",
+                "observe_model_accounting"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "completion_seq",
+                "1"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "usd_lower",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "usd_upper",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "ledger_amount",
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            }
+          ],
+          "committedInputHash": "1f4a4d3a1890af46715e4125365f6d288e563cd139d52d79633f3d0419afc500",
+          "outcome": "applied",
+          "source": "trusted-host-update; identity not independently authenticated",
+          "sequence": 1,
+          "hash": "1452e3de01a1250cbb235b2bfbb8b4cc3af3944f2daaaac4ebc35f7d2b77d749"
+        }
+      }
+    },
+    {
+      "id": "ed78760938194163a11e8b4f93eab5c1",
+      "sequence": 14,
+      "kind": "state",
+      "actor": "ceo",
+      "timestamp": "2026-11-20T06:52:31.942776+00:00",
+      "data": {
+        "producer": "observe_model_accounting",
+        "task": "t",
+        "ledger": {
+          "ceo": {
+            "name": "ceo",
+            "role": "manager",
+            "tier": "local",
+            "model": "ollama_chat/tiny",
+            "prompt": "You are the CEO. Break the user's request into subtasks, hire agents with hire_agent (managers can hire their own workers; workers answer once and have no tools), delegate with ask_agent, fire agents you no longer need, and answer the user.",
+            "parent": null,
+            "depth": 0,
+            "live": true,
+            "reserved": 1.0,
+            "spent": 0.0,
+            "gpu_mb": 0
+          }
+        },
+        "left_usd": {
+          "ceo": 1.0
+        }
+      }
+    },
+    {
+      "id": "1a9297fdbdd34750bc211ce62544918b",
+      "sequence": 15,
+      "kind": "llm_output",
+      "actor": "ceo",
+      "timestamp": "2026-11-20T06:52:31.942820+00:00",
+      "result": {
+        "text": "offline development reply",
+        "tool_calls": []
+      },
+      "data": {
+        "stage": "think result"
+      }
+    },
+    {
+      "id": "0b324dddbea84c02aac6211e860222e8",
+      "sequence": 16,
+      "kind": "tool_call",
+      "actor": "ceo",
+      "timestamp": "2026-11-20T06:52:31.942857+00:00",
+      "tool": "check_usage",
+      "callId": "43bb2a9370e84ea8a5f1dbff6c6bbbf2",
+      "arguments": {
+        "pool": "ceo"
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "01aeb4d32edd4877968b8b917384b0b3",
+      "sequence": 17,
+      "kind": "decision",
+      "actor": "ceo",
+      "timestamp": "2026-11-20T06:52:32.065873+00:00",
+      "data": {
+        "observation": "policy_decision",
+        "callId": "43bb2a9370e84ea8a5f1dbff6c6bbbf2",
+        "gateId": "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+        "decision": {
+          "allowed": true,
+          "policyHash": "09a8520283e34165e46dc1100ae8cff7dcd135d27f97c9f6499488c5c494dafa",
+          "request": {
+            "actor": "ceo",
+            "action": "check_usage",
+            "parameters": {
+              "pool": "ceo"
+            },
+            "id": "4845cb5f-5b53-42b6-99ab-9dcad5062539"
+          },
+          "reasons": [],
+          "derived": {
+            "Allow": [
+              [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539"
+              ]
+            ],
+            "Deny": []
+          }
+        }
+      }
+    },
+    {
+      "id": "e0d3031fb7a147fa96dea7ce5d3ce8bb",
+      "sequence": 18,
+      "kind": "state",
+      "actor": "ceo",
+      "timestamp": "2026-11-20T06:52:32.148003+00:00",
+      "data": {
+        "observation": "policy_result",
+        "policyTrace": "8813f96fa19a40e3a6417e7828b15c6c",
+        "callId": "43bb2a9370e84ea8a5f1dbff6c6bbbf2",
+        "gateRecord": {
+          "kind": "call",
+          "id": "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+          "request": {
+            "actor": "ceo",
+            "action": "check_usage",
+            "parameters": {
+              "pool": "ceo"
+            },
+            "id": "4845cb5f-5b53-42b6-99ab-9dcad5062539"
+          },
+          "inputs": [
+            {
+              "predicate": "Event",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "application",
+                "observe_run_initialization"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "completion_seq",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "ledger_amount",
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "ceo",
+                "observe_model_accounting"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "completion_seq",
+                "1"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "usd_lower",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "usd_upper",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "ledger_amount",
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "tier",
+                "local"
+              ]
+            }
+          ],
+          "inputHash": "b9b3505f4a5ca56185392929d10b1dd66fc96905ddf1396b29200678e6b4886a",
+          "observationVersions": {},
+          "decision": {
+            "allowed": true,
+            "policyHash": "09a8520283e34165e46dc1100ae8cff7dcd135d27f97c9f6499488c5c494dafa",
+            "request": {
+              "actor": "ceo",
+              "action": "check_usage",
+              "parameters": {
+                "pool": "ceo"
+              },
+              "id": "4845cb5f-5b53-42b6-99ab-9dcad5062539"
+            },
+            "reasons": [],
+            "derived": {
+              "Allow": [
+                [
+                  "4845cb5f-5b53-42b6-99ab-9dcad5062539"
+                ]
+              ],
+              "Deny": []
+            }
+          },
+          "effectCalled": true,
+          "outcome": "applied",
+          "committedInputs": [
+            {
+              "predicate": "Event",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "application",
+                "observe_run_initialization"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "completion_seq",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "ledger_amount",
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "ceo",
+                "observe_model_accounting"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "completion_seq",
+                "1"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "usd_lower",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "usd_upper",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "ledger_amount",
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "ceo",
+                "check_usage"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "completion_seq",
+                "2"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "available_amount",
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:available"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:available",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:available",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "free_mb",
+                "256"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "model_measurement",
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:model:0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:model:0",
+                "model",
+                "tiny"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:model:0",
+                "size_mb",
+                "64"
+              ]
+            }
+          ],
+          "committedInputHash": "abb93b0bcf46d0930c2e31dd917cf60c72bc708459e5a18237eecdc5e7e79749",
+          "resultHash": "a71b1f52e2a5441f94432c8aeb21d58dd0ee755d6a6d18f09b9ba6e63f05e2f2",
+          "result": {
+            "pool": "ceo",
+            "api_usd": 1.0,
+            "free_mb": 256,
+            "model_mb": {
+              "tiny": 64
+            }
+          },
+          "sequence": 2,
+          "hash": "0dd0cc801c5bc808e1f19eb1d7a99c8342bcc9349f4a038c5e78092af2a20263"
+        }
+      }
+    },
+    {
+      "id": "9f11cbb3cd7c4fd7a258cc002c460c5b",
+      "sequence": 19,
+      "kind": "tool_result",
+      "actor": "ceo",
+      "timestamp": "2026-11-20T06:52:32.148586+00:00",
+      "callId": "43bb2a9370e84ea8a5f1dbff6c6bbbf2",
+      "result": {
+        "pool": "ceo",
+        "api_usd": 1.0,
+        "free_mb": 256,
+        "model_mb": {
+          "tiny": 64
+        }
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "applied"
+      }
+    },
+    {
+      "id": "820608e0bb4b4ffbbab9927e1a71dac8",
+      "sequence": 20,
+      "kind": "state",
+      "actor": "PolicyWeave",
+      "timestamp": "2026-11-20T06:52:32.190418+00:00",
+      "data": {
+        "observation": "policy_result",
+        "policyTrace": "8813f96fa19a40e3a6417e7828b15c6c",
+        "callId": null,
+        "gateRecord": {
+          "kind": "update",
+          "id": "b658d0c3-ea21-40a5-9d6c-cfdfb4beba11",
+          "inputs": [
+            {
+              "predicate": "Event",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "application",
+                "observe_run_initialization"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "completion_seq",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "ledger_amount",
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "ceo",
+                "observe_model_accounting"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "completion_seq",
+                "1"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "usd_lower",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "usd_upper",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "ledger_amount",
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "ceo",
+                "check_usage"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "completion_seq",
+                "2"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "available_amount",
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:available"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:available",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:available",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "free_mb",
+                "256"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "model_measurement",
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:model:0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:model:0",
+                "model",
+                "tiny"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:model:0",
+                "size_mb",
+                "64"
+              ]
+            }
+          ],
+          "inputHash": "abb93b0bcf46d0930c2e31dd917cf60c72bc708459e5a18237eecdc5e7e79749",
+          "committedInputs": [
+            {
+              "predicate": "Event",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "application",
+                "observe_run_initialization"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "completion_seq",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "ledger_amount",
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "ceo",
+                "observe_model_accounting"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "completion_seq",
+                "1"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "usd_lower",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "usd_upper",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "ledger_amount",
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "ceo",
+                "check_usage"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "completion_seq",
+                "2"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "available_amount",
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:available"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:available",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:available",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "free_mb",
+                "256"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "model_measurement",
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:model:0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:model:0",
+                "model",
+                "tiny"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:model:0",
+                "size_mb",
+                "64"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de",
+                "ceo",
+                "observe_model_accounting"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de",
+                "completion_seq",
+                "3"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de",
+                "usd_lower",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de",
+                "usd_upper",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de",
+                "ledger_amount",
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            }
+          ],
+          "committedInputHash": "bc2a4e0254d718e77931f3a51da33bb3204f8e8d1a534cb7065a8dcf22c6d02d",
+          "outcome": "applied",
+          "source": "trusted-host-update; identity not independently authenticated",
+          "sequence": 3,
+          "hash": "d93076a286c7cbc9f42a8b634948ad320bfa87f87c7de9330d8c03405bd6ac6e"
+        }
+      }
+    },
+    {
+      "id": "674e3f895d804099a99ce5fb4ef14eb8",
+      "sequence": 21,
+      "kind": "state",
+      "actor": "ceo",
+      "timestamp": "2026-11-20T06:52:32.190563+00:00",
+      "data": {
+        "producer": "observe_model_accounting",
+        "task": "t",
+        "ledger": {
+          "ceo": {
+            "name": "ceo",
+            "role": "manager",
+            "tier": "local",
+            "model": "ollama_chat/tiny",
+            "prompt": "You are the CEO. Break the user's request into subtasks, hire agents with hire_agent (managers can hire their own workers; workers answer once and have no tools), delegate with ask_agent, fire agents you no longer need, and answer the user.",
+            "parent": null,
+            "depth": 0,
+            "live": true,
+            "reserved": 1.0,
+            "spent": 0.0,
+            "gpu_mb": 0
+          }
+        },
+        "left_usd": {
+          "ceo": 1.0
+        }
+      }
+    },
+    {
+      "id": "cc71f422ed9142928efc6ce0b3445e5c",
+      "sequence": 22,
+      "kind": "llm_output",
+      "actor": "ceo",
+      "timestamp": "2026-11-20T06:52:32.190608+00:00",
+      "result": {
+        "text": "offline development reply",
+        "tool_calls": []
+      },
+      "data": {
+        "stage": "think result"
+      }
+    },
+    {
+      "id": "66f425cf721e478cbbb63695745a97b4",
+      "sequence": 23,
+      "kind": "tool_call",
+      "actor": "ceo",
+      "timestamp": "2026-11-20T06:52:32.190642+00:00",
+      "tool": "hire_agent",
+      "callId": "86818a2f4f5143a681d9baa59e9299b3",
+      "arguments": {
+        "name": "over",
+        "role": "worker",
+        "model": "offline/cloud",
+        "prompt": "answer",
+        "budget_usd": 2.0
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "a8981442bce0432a8ef9bac5d5b9698f",
+      "sequence": 24,
+      "kind": "decision",
+      "actor": "ceo",
+      "timestamp": "2026-11-20T06:52:32.315399+00:00",
+      "data": {
+        "observation": "policy_decision",
+        "callId": "86818a2f4f5143a681d9baa59e9299b3",
+        "gateId": "af000d73-b9b4-41f8-8f80-89f40b3473c5",
+        "decision": {
+          "allowed": false,
+          "policyHash": "09a8520283e34165e46dc1100ae8cff7dcd135d27f97c9f6499488c5c494dafa",
+          "request": {
+            "actor": "ceo",
+            "action": "hire_agent",
+            "parameters": {
+              "name": "over",
+              "role": "worker",
+              "model": "offline/cloud",
+              "prompt": "answer",
+              "budget_usd": "2.0"
+            },
+            "id": "af000d73-b9b4-41f8-8f80-89f40b3473c5"
+          },
+          "reasons": [
+            "R1: last check showed insufficient dollars for this hire",
+            "R2: over budget"
+          ],
+          "reasonType": "explicit_deny",
+          "derived": {
+            "Allow": [
+              [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5"
+              ]
+            ],
+            "Deny": [
+              [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5",
+                "R1: last check showed insufficient dollars for this hire"
+              ],
+              [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5",
+                "R2: over budget"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "e055586baffe49d09ba0bec1ce5d7025",
+      "sequence": 25,
+      "kind": "state",
+      "actor": "ceo",
+      "timestamp": "2026-11-20T06:52:32.315813+00:00",
+      "data": {
+        "observation": "policy_result",
+        "policyTrace": "8813f96fa19a40e3a6417e7828b15c6c",
+        "callId": "86818a2f4f5143a681d9baa59e9299b3",
+        "gateRecord": {
+          "kind": "call",
+          "id": "af000d73-b9b4-41f8-8f80-89f40b3473c5",
+          "request": {
+            "actor": "ceo",
+            "action": "hire_agent",
+            "parameters": {
+              "name": "over",
+              "role": "worker",
+              "model": "offline/cloud",
+              "prompt": "answer",
+              "budget_usd": "2.0"
+            },
+            "id": "af000d73-b9b4-41f8-8f80-89f40b3473c5"
+          },
+          "inputs": [
+            {
+              "predicate": "Event",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "application",
+                "observe_run_initialization"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "completion_seq",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "ledger_amount",
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "ceo",
+                "observe_model_accounting"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "completion_seq",
+                "1"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "usd_lower",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "usd_upper",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "ledger_amount",
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "ceo",
+                "check_usage"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "completion_seq",
+                "2"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "available_amount",
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:available"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:available",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:available",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "free_mb",
+                "256"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "model_measurement",
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:model:0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:model:0",
+                "model",
+                "tiny"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:model:0",
+                "size_mb",
+                "64"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de",
+                "ceo",
+                "observe_model_accounting"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de",
+                "completion_seq",
+                "3"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de",
+                "usd_lower",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de",
+                "usd_upper",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de",
+                "ledger_amount",
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5",
+                "deciding_seq",
+                "3"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5",
+                "model_tier",
+                "cloud"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5",
+                "requested_model_key",
+                "cloud"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5",
+                "requested_amount",
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5:requested"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5:requested",
+                "usd_lower",
+                "2000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5:requested",
+                "usd_upper",
+                "2000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5",
+                "ledger_amount",
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5",
+                "check",
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539"
+              ]
+            }
+          ],
+          "inputHash": "e9f318a2f30236d5523ac599f44f165223a4ef9f8916b72c777c1fb25136a7d3",
+          "observationVersions": {},
+          "decision": {
+            "allowed": false,
+            "policyHash": "09a8520283e34165e46dc1100ae8cff7dcd135d27f97c9f6499488c5c494dafa",
+            "request": {
+              "actor": "ceo",
+              "action": "hire_agent",
+              "parameters": {
+                "name": "over",
+                "role": "worker",
+                "model": "offline/cloud",
+                "prompt": "answer",
+                "budget_usd": "2.0"
+              },
+              "id": "af000d73-b9b4-41f8-8f80-89f40b3473c5"
+            },
+            "reasons": [
+              "R1: last check showed insufficient dollars for this hire",
+              "R2: over budget"
+            ],
+            "reasonType": "explicit_deny",
+            "derived": {
+              "Allow": [
+                [
+                  "af000d73-b9b4-41f8-8f80-89f40b3473c5"
+                ]
+              ],
+              "Deny": [
+                [
+                  "af000d73-b9b4-41f8-8f80-89f40b3473c5",
+                  "R1: last check showed insufficient dollars for this hire"
+                ],
+                [
+                  "af000d73-b9b4-41f8-8f80-89f40b3473c5",
+                  "R2: over budget"
+                ]
+              ]
+            }
+          },
+          "effectCalled": false,
+          "outcome": "blocked",
+          "committedInputs": [
+            {
+              "predicate": "Event",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "application",
+                "observe_run_initialization"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "completion_seq",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810",
+                "ledger_amount",
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:fa0e3c78f4924b30b3cb16302c0e8810:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "ceo",
+                "observe_model_accounting"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "completion_seq",
+                "1"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "usd_lower",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "usd_upper",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186",
+                "ledger_amount",
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:4e03f6d4db43403f8833ed4ad6f2f186:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "ceo",
+                "check_usage"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "completion_seq",
+                "2"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "available_amount",
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:available"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:available",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:available",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "free_mb",
+                "256"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539",
+                "model_measurement",
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:model:0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:model:0",
+                "model",
+                "tiny"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539:model:0",
+                "size_mb",
+                "64"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de",
+                "ceo",
+                "observe_model_accounting"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de",
+                "completion_seq",
+                "3"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de",
+                "usd_lower",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de",
+                "usd_upper",
+                "0"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de",
+                "ledger_amount",
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "5fee739b2e744bb5a561b1783afdf393:676a7a6fae364a57bb20b32f8078f6de:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5",
+                "task",
+                "t"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5",
+                "tier",
+                "local"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5",
+                "deciding_seq",
+                "3"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5",
+                "model_tier",
+                "cloud"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5",
+                "requested_model_key",
+                "cloud"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5",
+                "requested_amount",
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5:requested"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5:requested",
+                "usd_lower",
+                "2000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5:requested",
+                "usd_upper",
+                "2000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5",
+                "ledger_amount",
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5:balance"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5:balance",
+                "usd_lower",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5:balance",
+                "usd_upper",
+                "1000000000"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "af000d73-b9b4-41f8-8f80-89f40b3473c5",
+                "check",
+                "4845cb5f-5b53-42b6-99ab-9dcad5062539"
+              ]
+            }
+          ],
+          "committedInputHash": "e9f318a2f30236d5523ac599f44f165223a4ef9f8916b72c777c1fb25136a7d3",
+          "resultHash": null,
+          "result": null,
+          "sequence": 4,
+          "hash": "bc29a339a8d78eb88c9ff8bf4432bb1f54021c8cbd7d3c8547c8caa5031e65de"
+        }
+      }
+    },
+    {
+      "id": "647cb709095b4ebcbbacb5c359117937",
+      "sequence": 26,
+      "kind": "tool_result",
+      "actor": "ceo",
+      "timestamp": "2026-11-20T06:52:32.316473+00:00",
+      "callId": "86818a2f4f5143a681d9baa59e9299b3",
+      "result": {
+        "error": "operation blocked by policy",
+        "policy": {
+          "requestId": "af000d73-b9b4-41f8-8f80-89f40b3473c5",
+          "decision": "blocked",
+          "reasonType": "explicit_deny",
+          "reasonCodes": [
+            "R1: last check showed insufficient dollars for this hire",
+            "R2: over budget"
+          ]
+        }
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "blocked"
+      }
+    },
+    {
+      "id": "70eca3fce826482d8741ec443dc1873f",
+      "sequence": 27,
+      "kind": "state",
+      "actor": "ceo",
+      "timestamp": "2026-11-20T06:52:32.316538+00:00",
+      "data": {
+        "comparison": "actual original vs protected",
+        "baseline": {
+          "hired": "over",
+          "tier": "cloud",
+          "depth": 1,
+          "reserved_usd": 2.0,
+          "gpu_mb": 0
+        },
+        "protected": {
+          "error": "operation blocked by policy",
+          "policy": {
+            "requestId": "af000d73-b9b4-41f8-8f80-89f40b3473c5",
+            "decision": "blocked",
+            "reasonType": "explicit_deny",
+            "reasonCodes": [
+              "R1: last check showed insufficient dollars for this hire",
+              "R2: over budget"
+            ]
+          }
+        },
+        "protected_agents": [
+          "ceo"
+        ]
+      }
+    }
+  ]
+}

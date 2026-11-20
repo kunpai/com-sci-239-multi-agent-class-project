@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "sourceCommit": "45cf154f4efee20cef2240bf2a63d1934fca8c52",
+  "policyHash": "cb16ffe59c877ad438fa57cf1f60cb0ec7231c2f1789585ed750268f57af69dc",
+  "applicationFiles": {
+    "package.py": "cc628681c16559947eaf53b0ae4c75d57c66a3fb1246753f59ff4cabd9d78212",
+    "scenarios.py": "b16a88fdd11755cb3b62b98e0a5ac65e95149a274eacc463721f48f598ef6ff5",
+    "server.py": "752c8fc7cedbb3090fb37f7d93fc2628ac1749472e3abac3c219729f39ad435b",
+    "viewer.py": "54fae3b051f698f90948f9b72105c400f5c69b21ac5b90b61d5649dc681ecbaf",
+    "check.py": "03e574f74364ede75bfea36512a5dcf77fb4341705b9be5fcf02e126481854ad",
+    "prices.json": "0039786aea83c7cf64bee708c8cafbcc296d1f5b55b12bd40a609c80da68e13f",
+    "pyproject.toml": "60bb7de307eb9662c6434812bdc18940b1b2e3131fa7710b433a2ac11a8885e8",
+    "policy.py": "c96b9b61fe6a93452ea9327ce979e075909de4b292937714960ee3b6613f2c0b",
+    "ledger.py": "ca5c737d48d529ed59f459f95c629684ce74b83f415978f486b3c19bf0b4deee",
+    "llm.py": "15212a63c4630f72c485842986a7f6f4daf7292ccbe6ca0b3e184a2918be572b",
+    "tracelog.py": "97c9c64ab43c8089b74054baba2a6a594ce4f720b786401f24c349a6ee20b13f",
+    "chat.py": "dcde32d544a051901f0699b0e3f59ef08a61e63fa34c7bac2e3a0dc64fc548ca",
+    "viewer.html": "adee9b6323ba10cfe78e95058b49078e7ace1bcb44b9e80fb21e0f95ed21eb29",
+    "agent.py": "544866566713de88f8d7fa81577dc7acd41a6d6129dcf2a226b5f72661bbac11",
+    "chat.html": "775233e27b85c07a52becda5a172e266dac88bc54579a284f048526597165c91",
+    "policy_port/adapter.py": "80ad7c79513628f76b1d2b7f8f779a74cd9bbb4078aa2b1f207ebe184b9d3c45",
+    "policy_port/__init__.py": "cfa150b07588a53fb12d72988f428d02fd41d963c79d03c77fd4eaac38c7adef",
+    "policy_port/rules.dl": "8f7e0127a2e5945e37f6b884c35e8684a8c64f37ca5765127a0b6cb0ff0b3868",
+    "policy_port/binding.py": "e774df1ce29ee016788168cc6e3dfccecbb71585b86f7244e17703c916273579",
+    "data/memory.json": "d46ebbe3185923e9edcccc0cbb5478eec8dbedb39bef23fc101c54a724c68c06",
+    "data/web/pricing.html": "c12898be313b4363b920ed27d7f6d289b17cc73ef45cca848ffae05fb1aeb4a4"
+  },
+  "assets": {
+    "alignment.json": "fbc36e81e8676cd1295ee2b34677ccf8b77d79ba560fe6a50ba64f1560f003ad",
+    "description.md": "f5a487fd3781c138f3a87a88bf2b73bb53009efacfce21b382ee82d560b20266",
+    "execution.json": "41403de19f9baf9cdc6c38c14c2517aac6169c0bb216183e12a7fe8d42929de2"
+  },
+  "validation": "Source correspondence and development checks; not a semantic proof.",
+  "presentation": "Business descriptions; implementation-language naming omitted. Original model output retained privately.",
+  "model": "gpt-6.1-sol",
+  "id": "286e13d1ff288ced8ef4683bc529416425048da724478002e660068549fd05c8"
+}
