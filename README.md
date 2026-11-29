@@ -11,11 +11,11 @@ A minimal multi-agent orchestrator for UCLA CS239 (Fall 2026), based on the desi
 ## Phase 2: runtime enforcement with PolicyWeave
 
 The `phase2` branch adds runtime enforcement of the policies P1–P5 with PolicyWeave, together with the CS239
-Phase 2 deliverables. The **original app is commit `45cf154`** on this branch. It is the Phase 1 app with three
+Phase 2 deliverables. The **original app is commit [45cf154](https://github.com/kunpai/com-sci-239-multi-agent-class-project/commit/45cf154f4efee20cef2240bf2a63d1934fca8c52)** on this branch. It is the Phase 1 app with three
 preparatory changes and no behavioral change: the policies moved to a root [policy.md](policy.md) (the Phase 1
 wording, one ID per sentence), the old `POLICY.md` became [enforcement-notes.md](enforcement-notes.md), and the
 scenario runner `run.py` became [scenarios.py](scenarios.py), which frees `run.py` for the test harness.
-[ported-app/](ported-app/) was generated from commit `45cf154` by `policyweave port`.
+[ported-app/](ported-app/) was generated from commit [45cf154](https://github.com/kunpai/com-sci-239-multi-agent-class-project/commit/45cf154f4efee20cef2240bf2a63d1934fca8c52) by `policyweave port`.
 
 ### Deliverables
 
@@ -39,9 +39,9 @@ scenario runner `run.py` became [scenarios.py](scenarios.py), which frees `run.p
   - the local tool-using manager in S08: `ollama_chat/qwen2.5:3b`
 - **Budget settings:** `BUDGET_USD=0.50`, `MAX_USD=2.00`, `PORT=9100`.
 - **PolicyWeave:** [CS239-Phase2](https://github.com/thaddywu/CS239-Phase2) at commit
-  `cbeaf6fe640574714070d6396835e15932aa3458` (cloned November 19 and not updated since; release `sourceCommit`
+  [cbeaf6fe640574714070d6396835e15932aa3458](https://github.com/thaddywu/CS239-Phase2/commit/cbeaf6fe640574714070d6396835e15932aa3458) (cloned November 19 and not updated since; release `sourceCommit`
   `d3ba0dc`, `courseCommit` `dde429e`). The translation, both run batches and the Inspector QA all used this
-  commit, so our results do not include later upstream changes (`ebe56fd` and earlier). Translation and
+  commit, so our results do not include later upstream changes ([ebe56fd](https://github.com/thaddywu/CS239-Phase2/commit/ebe56fd4c6b7d6ef37de15742ce36900d8ba7908) and earlier). Translation and
   Inspector QA used `gpt-6.1-sol` (reasoning effort medium) through a private connection file outside the
   repository.
 - **Datalog engine:** Soufflé 2.5 (Homebrew). macOS has no util-linux `prlimit`, which the engine invokes, so a

@@ -5,7 +5,7 @@
 HASHIRU-lite is a CEO agent that hires managers and workers (local on Ollama, or cloud through LiteLLM) under
 five policies: a fresh usage check before hiring (P1), budgets (P2), private data staying on local agents (P3),
 no hiring after reading untrusted content (P4), and need-to-know usage checks (P5). The original app is commit
-`45cf154`; the ported app is [ported-app/](ported-app/). Setup and reproduction steps are in the
+[45cf154](https://github.com/kunpai/com-sci-239-multi-agent-class-project/commit/45cf154f4efee20cef2240bf2a63d1934fca8c52); the ported app is [ported-app/](ported-app/). Setup and reproduction steps are in the
 [README](README.md#phase-2-runtime-enforcement-with-policyweave).
 
 ## Translation summary
@@ -150,7 +150,7 @@ the raw trajectory.
 These choices affect how the numbers above should be read; each one applies identically to both app versions.
 
 - **PolicyWeave version.** Every result here (translation, both run batches and the QA answers) comes from
-  PolicyWeave commit `cbeaf6fe640574714070d6396835e15932aa3458`. Later upstream changes are not included.
+  PolicyWeave commit [cbeaf6fe640574714070d6396835e15932aa3458](https://github.com/thaddywu/CS239-Phase2/commit/cbeaf6fe640574714070d6396835e15932aa3458). Later upstream changes are not included.
 
 - **Cloud prices.** The app forces LiteLLM's bundled price map, which lacks `gpt-6.1-sol` and `gpt-6-luna` and
   prices both at $0. Without a fix, P2 would only ever see reservations, never spending. The harness registers
