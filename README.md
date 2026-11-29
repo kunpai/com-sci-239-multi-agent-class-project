@@ -38,9 +38,12 @@ scenario runner `run.py` became [scenarios.py](scenarios.py), which frees `run.p
   - local workers: `ollama_chat/gemma3:270m`
   - the local tool-using manager in S08: `ollama_chat/qwen2.5:3b`
 - **Budget settings:** `BUDGET_USD=0.50`, `MAX_USD=2.00`, `PORT=9100`.
-- **PolicyWeave:** [CS239-Phase2](https://github.com/thaddywu/CS239-Phase2) at `cbeaf6f` (release `sourceCommit`
-  `d3ba0dc`, `courseCommit` `dde429e`). Translation and Inspector QA used `gpt-6.1-sol` (reasoning effort
-  medium) through a private connection file outside the repository.
+- **PolicyWeave:** [CS239-Phase2](https://github.com/thaddywu/CS239-Phase2) at commit
+  `cbeaf6fe640574714070d6396835e15932aa3458` (cloned November 19 and not updated since; release `sourceCommit`
+  `d3ba0dc`, `courseCommit` `dde429e`). The translation, both run batches and the Inspector QA all used this
+  commit, so our results do not include later upstream changes (`ebe56fd` and earlier). Translation and
+  Inspector QA used `gpt-6.1-sol` (reasoning effort medium) through a private connection file outside the
+  repository.
 - **Datalog engine:** Soufflé 2.5 (Homebrew). macOS has no util-linux `prlimit`, which the engine invokes, so a
   shim applies the CPU and file-size limits with `ulimit` (see below).
 

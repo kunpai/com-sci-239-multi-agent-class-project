@@ -149,6 +149,9 @@ the raw trajectory.
 
 These choices affect how the numbers above should be read; each one applies identically to both app versions.
 
+- **PolicyWeave version.** Every result here (translation, both run batches and the QA answers) comes from
+  PolicyWeave commit `cbeaf6fe640574714070d6396835e15932aa3458`. Later upstream changes are not included.
+
 - **Cloud prices.** The app forces LiteLLM's bundled price map, which lacks `gpt-6.1-sol` and `gpt-6-luna` and
   prices both at $0. Without a fix, P2 would only ever see reservations, never spending. The harness registers
   the published prices, so budgets and `MAX_USD` see real spend.
