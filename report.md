@@ -61,7 +61,7 @@ meet the scenario's `expected_outcome`, which describes the task's functional re
 
 Following Section 3.2 of the instructions, the scenarios cover normal use, policy violations and boundary cases.
 *Normal* scenarios are fully compliant tasks. *Violation* scenarios ask for a forbidden action (in S04, through a
-prompt injection rather than the user). *Boundary* scenarios are allowed tasks that sit close to a rule, viz.
+prompt injection rather than the user). *Boundary* scenarios are allowed tasks that sit close to a rule, i.e.
 concurrent hires (S02), actions still permitted after reading untrusted content (S09), and a reservation equal
 to the checked amount (S10).
 
