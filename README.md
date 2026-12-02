@@ -117,6 +117,7 @@ LLM output varies from run to run, even at temperature 0.
 
 Tag `phase1`. Nothing enforces the requirements: the policies are only prompt text, and the traces in
 `traces/phase1/` show agents breaking them.
+The slides for the Phase 1 talk are in [docs/phase1-slides.pdf](docs/phase1-slides.pdf).
 
 ## Citation
 
